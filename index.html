@@ -2,16 +2,16 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100e12"><title>餘燼遠征 | Ember Expedition v2.9 R3</title>
+<meta name="theme-color" content="#100e12"><title>餘燼遠征 | Ember Expedition v2.9 R7</title>
 <meta name="description" content="秋菟製作的免費單機 ARPG，免註冊，探索、戰鬥、培養角色。">
 <meta property="og:title" content="餘燼遠征 Ember Expedition"><meta property="og:description" content="免費單機 ARPG · 公開測試版"><meta property="og:image" content="https://r3111453.github.io/EmberExpedition/assets/emblem.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<link rel="stylesheet" href="css/game.css?v=29r3">
+<link rel="stylesheet" href="css/game.css?v=29r7">
 </head>
 <body>
 <div id="app">
-<header class="topbar"><div class="brand"><img class="brandicon" src="assets/favicon.png" alt=""><div><b>餘燼遠征</b><small>EMBER EXPEDITION · v2.9 R3 BETA</small></div></div><div class="topmeta"><span id="clock">遠征紀錄</span><span id="saveState" class="status">尚未存檔</span><button id="releaseInfo" class="smallbtn">版本／社群</button><button id="openSettings" class="smallbtn">⚙ 設定</button></div></header>
+<header class="topbar"><div class="brand"><img class="brandicon" src="assets/favicon.png" alt=""><div><b>餘燼遠征</b><small>EMBER EXPEDITION · v2.9 R7 BETA</small></div></div><div class="topmeta"><span id="clock">遠征紀錄</span><span id="saveState" class="status">尚未存檔</span><button id="releaseInfo" class="smallbtn">版本／社群</button><button id="openSettings" class="smallbtn">⚙ 設定</button></div></header>
 <main class="layout">
 <aside class="left panel">
   <div class="portrait"><div class="avatar" id="avatar">⚔</div><div><div id="heroName" class="heroName">無名遠征者</div><div id="heroClass" class="muted">尚未選擇職業</div><div class="level">Lv.<b id="level">1</b> <span id="expText">0 / 100 EXP</span></div></div></div>
@@ -33,18 +33,18 @@
   </div>
   <div class="lowergrid">
     <section class="panel feedpanel"><div class="paneltitle"><h3>戰鬥紀錄</h3><button id="clearLog" class="textbtn">清除</button></div><div id="combatLog" class="log"></div></section>
-    <section class="panel detailpanel"><div class="paneltitle"><h3 id="detailTitle">遠征情報</h3><span class="muted" id="detailHint">選擇左側功能</span></div><div id="detailContent" class="detailcontent"><p>黑暗正在邊境聚集。提升實力、探索新區域，找出灰燼之源。</p><div class="quicklinks"><button data-action="hunt">開始狩獵</button><button data-action="dungeon">進入隨機地城</button><button data-action="rest">休息恢復</button></div></div></section>
+    <section class="panel detailpanel"><div class="paneltitle"><h3 id="detailTitle">遠征情報</h3><span class="muted" id="detailHint">選擇左側功能</span></div><div id="detailContent" class="detailcontent"><p>黑暗正在邊境聚集。提升實力、探索新區域，找出灰燼之源。</p><div class="quicklinks"><button data-action="hunt">開始狩獵</button><button data-action="progression">進階養成</button><button data-action="events">遠征活動</button><button data-action="dungeon">進入隨機地城</button><button data-action="rest">休息恢復</button></div></div></section>
   </div>
 </section>
 <aside class="right panel"><div class="paneltitle"><h3>遠征控制</h3><span class="live">● 單機</span></div>
   <div class="rightsection"><h4>狩獵設定</h4><label class="toggleline"><span>自動使用技能</span><input id="autoSkill" type="checkbox" checked></label><label class="toggleline"><span>自動拾取</span><input id="autoLoot" type="checkbox" checked></label><label class="toggleline"><span>安全狩獵（低血量／致死風險撤退）</span><input id="safeHunt" type="checkbox" checked></label><label class="fieldlabel">狩獵區域</label><select id="huntArea"></select></div>
   <div class="rightsection"><button id="tutorialReplay">新手指南</button><div id="tutorialBox" hidden><p id="tutorialText"></p><button id="tutorialNext">下一步</button><button id="tutorialSkip">跳過</button></div></div><div class="rightsection"><h4>遠征目標</h4><div class="objective"><span>主線</span><b id="mainQuest">初探勇者大陸</b><small id="questProgress">擊敗 3 隻荒野魔物 0/3</small></div><button class="widebtn" data-tab="quests">查看任務</button><button id="questNavigate" class="widebtn" disabled>無指定地圖</button></div>
-  <div class="rightsection"><h4>快捷服務</h4><div class="servicegrid"><button data-action="shop">商店</button><button data-action="forge">裝備強化</button><button data-action="gems">寶石工坊</button><button data-action="dungeon">隨機地城</button><button data-action="guild">遠征公會</button><button data-action="companions">夥伴</button></div></div>
+  <div class="rightsection"><h4>快捷服務</h4><div class="servicegrid"><button data-action="shop">商店</button><button data-action="forge">裝備強化</button><button data-action="gems">寶石工坊</button><button data-action="chaos">混沌工坊</button><button data-action="progression">進階養成</button><button data-action="events">遠征活動</button><button data-action="dungeon">隨機地城</button><button data-action="guild">遠征公會</button><button data-action="companions">夥伴</button></div></div>
   <div class="rightsection"><h4>角色資源</h4><div class="resource"><span>金幣</span><b id="gold">100</b></div><div class="resource"><span>遠征徽記</span><b id="tokens">0</b></div><div class="resource"><span>擊敗怪物</span><b id="kills">0</b></div></div>
   <div class="rightfooter"><button id="saveBtn">▣ 手動存檔</button><button id="exportBtn">匯出存檔</button><button id="importBtn">匯入存檔</button><input id="importFile" type="file" accept="application/json" hidden></div>
 </aside>
 </main>
 </div>
 <div id="modalRoot"></div>
-<script src="js/data.js?v=29r3"></script><script src="js/game.js?v=29r3"></script>
+<script src="js/data.js?v=29r7"></script><script src="js/game.js?v=29r7"></script>
 </body></html>

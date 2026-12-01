@@ -54,3 +54,16 @@ for(const spec of [
  }
  DATA.sets[spec.id]={name:spec.name,pieces,tiers:spec.tiers};
 }
+
+// R4: original recipes inspired by MU's Chaos Machine and invitation crafting.
+Object.assign(DATA.items,{chaosCrystal:{name:'混沌結晶',type:'material',rarity:'rare',price:90,desc:'混沌工坊合成材料'},trialSeal:{name:'血色試煉入場券',type:'quest',rarity:'rare',price:0,desc:'用於召喚血色試煉守衛'},chaosBlade:{name:'混沌破曉刃',type:'weapon',slot:'武器',rarity:'epic',atk:28,price:450},chaosStaff:{name:'混沌星火杖',type:'weapon',slot:'武器',rarity:'epic',atk:20,int:8,price:450}});
+DATA.loot.elite.push('chaosCrystal');DATA.loot.boss.push('chaosCrystal');
+
+Object.assign(DATA.items,{blessingJewel:{name:"祝福寶石",type:"material",rarity:"rare",price:100,desc:"+0 至 +5 裝備必成強化"},soulJewel:{name:"靈魂寶石",type:"material",rarity:"epic",price:150,desc:"+6 至 +11 裝備強化，70% 成功"},lifeJewel:{name:"生命寶石",type:"material",rarity:"epic",price:150,desc:"裝備追加生命 +10，最多五次"}});DATA.loot.elite.push("blessingJewel","soulJewel");DATA.loot.boss.push("blessingJewel","soulJewel","lifeJewel");
+
+DATA.items.goldenBox={name:"黃金寶箱",type:"quest",rarity:"legendary",price:0,desc:"遠征活動中開啟，取得區域專屬掉落"};
+
+// R7: complete the existing six-class advancement tree; retain original skills.
+[['ranger','windwarden','疾風遊俠','windBurst','疾風穿刺',null],['cleric','luminary','聖輝祭司','holyBurst','聖輝裁決','holy'],['assassin','nightblade','暗影刃客','shadowBurst','暗影裂擊',null],['summoner','soulkeeper','魂界使者','soulBurst','魂界爆發','arcane']].forEach(function(r){let c=DATA.classes.find(x=>x.id===r[0]);DATA.skills[r[3]]={name:r[4],icon:'✦',cost:24,cd:10,power:3.8,element:r[5],desc:'造成 380% 傷害。'};DATA.classes.push(Object.assign({},c,{id:r[1],parent:c.id,name:r[2],skills:c.skills.concat(r[3])}));});
+DATA.classes.filter(c=>c.parent).forEach(c=>{let base=DATA.classes.find(x=>x.id===c.parent);c.skills=Array.from(new Set(base.skills.concat(c.skills)));});
+DATA.skills.emberStrike.desc='造成 320% 物理傷害。';DATA.skills.starFlare.desc='造成 320% 火焰傷害。';
