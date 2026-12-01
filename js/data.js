@@ -67,3 +67,7 @@ DATA.items.goldenBox={name:"黃金寶箱",type:"quest",rarity:"legendary",price:
 [['ranger','windwarden','疾風遊俠','windBurst','疾風穿刺',null],['cleric','luminary','聖輝祭司','holyBurst','聖輝裁決','holy'],['assassin','nightblade','暗影刃客','shadowBurst','暗影裂擊',null],['summoner','soulkeeper','魂界使者','soulBurst','魂界爆發','arcane']].forEach(function(r){let c=DATA.classes.find(x=>x.id===r[0]);DATA.skills[r[3]]={name:r[4],icon:'✦',cost:24,cd:10,power:3.8,element:r[5],desc:'造成 380% 傷害。'};DATA.classes.push(Object.assign({},c,{id:r[1],parent:c.id,name:r[2],skills:c.skills.concat(r[3])}));});
 DATA.classes.filter(c=>c.parent).forEach(c=>{let base=DATA.classes.find(x=>x.id===c.parent);c.skills=Array.from(new Set(base.skills.concat(c.skills)));});
 DATA.skills.emberStrike.desc='造成 320% 物理傷害。';DATA.skills.starFlare.desc='造成 320% 火焰傷害。';
+
+DATA.items.kalimaSeal={name:'卡利瑪封印',type:'material',rarity:'epic',price:500,desc:'Lv.45 起首領機率掉落，用於卡利瑪入場。'};
+DATA.items.kalimaBlade={name:'深淵王者之刃',type:'weapon',slot:'武器',rarity:'legendary',atk:140,crit:8,mastery:8,price:6000,desc:'卡利瑪通關專屬卓越武器。'};
+DATA.monsters.kalimaLord=['卡利瑪深淵之王',65,30000,320,180,'首領','♛',25000,'dark'];
