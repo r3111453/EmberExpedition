@@ -1,0 +1,56 @@
+/* 餘燼遠征：離線遊戲資料 */
+const DATA={
+ maps:[
+ {id:'lorencia',name:'勇者大陸',level:1,desc:'被餘燼與古老誓約守護的邊境。',terrain:'grass',monsters:['slime','goblin','wolf','orc','ashKnight'],boss:'ancientGuardian',drops:['woodSword','leatherArmor','herb','ironOre']},
+ {id:'elfland',name:'仙蹤林',level:8,desc:'古樹低語，迷霧中藏著森林精靈與腐化生物。',terrain:'forest',monsters:['thornSprite','mushroom','forestStalker','venomDryad'],boss:'elderTreant',drops:['elfBow','moonHerb','livingBark']},
+ {id:'ice',name:'冰風谷',level:16,desc:'永凍風暴吞噬道路，冰霜魔物守著失落的聖壇。',terrain:'ice',monsters:['frostBat','iceWolf','snowGhoul','frostKnight'],boss:'glacierWyrm',drops:['frostBlade','iceCrystal','frozenCore']},
+ {id:'dungeon',name:'地下城',level:24,desc:'古王朝的地下墓穴，亡者仍遵守著最後一道命令。',terrain:'dungeon',monsters:['boneSoldier','cryptMage','plagueHound','abyssGuard'],boss:'cryptLord',drops:['graveScepter','soulShard','ancientSeal']},
+ {id:'tower',name:'失落之塔',level:34,desc:'破碎高塔直抵雲端，時間與重力在此失序。',terrain:'tower',monsters:['chaosImp','voidArcher','fallenAngel','towerWarden'],boss:'astralSentinel',drops:['starSpear','voidEssence','celestialRune']},
+ {id:'desert',name:'死亡沙漠',level:45,desc:'黃沙掩埋古文明，沙暴深處沉睡著巨大的災厄。',terrain:'desert',monsters:['sandCrawler','scorpion','duneReaver','sunCultist'],boss:'sandColossus',drops:['sunCrescent','sunstone','desertRelic']}
+ ],
+ classes:[
+ {id:'knight',name:'騎士',icon:'⚔',role:'近戰防禦',desc:'高生命與格擋，擅長穩定迎戰。',stats:{str:9,agi:5,int:2,vit:9,spi:3},skills:['slash','shield','whirlwind','lastStand']},
+ {id:'wizard',name:'魔法師',icon:'✧',role:'元素爆發',desc:'以火焰與冰霜控制戰場。',stats:{str:2,agi:4,int:11,vit:4,spi:8},skills:['fireball','frost','arcane','meteor']},
+ {id:'ranger',name:'弓箭手',icon:'➶',role:'遠程敏捷',desc:'高命中與暴擊，擅長弱點打擊。',stats:{str:4,agi:11,int:4,vit:5,spi:5},skills:['shot','multiShot','mark','rain']},
+ {id:'cleric',name:'聖職者',icon:'✚',role:'治療支援',desc:'恢復生命並以神聖力量制裁敵人。',stats:{str:4,agi:4,int:8,vit:7,spi:9},skills:['smite','heal','blessing','judgment']},
+ {id:'assassin',name:'刺客',icon:'♢',role:'爆擊連擊',desc:'迅捷致命，善用流血與閃避。',stats:{str:6,agi:12,int:3,vit:5,spi:5},skills:['ambush','poison','evasion','execution']},
+ {id:'summoner',name:'召喚師',icon:'☽',role:'召喚與詛咒',desc:'召喚靈體協助戰鬥並削弱敵人。',stats:{str:3,agi:5,int:10,vit:5,spi:9},skills:['spirit','curse','siphon','soulStorm']}
+ ],
+ skills:{slash:{name:'裂甲斬',icon:'⚔',cost:5,cd:3,power:1.8,desc:'造成 180% 物理傷害。'},shield:{name:'盾勢',icon:'⛨',cost:8,cd:8,guard:3,desc:'獲得 3 回合減傷。'},whirlwind:{name:'旋風斬',icon:'✥',cost:15,cd:9,power:2.4,aoe:true,stagger:true,desc:'造成 240% 傷害並震懾敵人 1 回合。'},lastStand:{name:'不屈意志',icon:'✦',cost:22,cd:18,power:3.2,desperate:true,desc:'生命不高於 30% 時傷害 ×1.5。'},fireball:{name:'火球術',icon:'🔥',cost:9,cd:4,power:2.0,element:'fire',desc:'火焰傷害，對冰霜敵人更有效。'},frost:{name:'寒霜束縛',icon:'❄',cost:12,cd:7,power:1.3,element:'ice',freeze:true,desc:'冰霜傷害並有機率凍結。'},arcane:{name:'秘能彈',icon:'✧',cost:14,cd:6,power:2.5,element:'arcane',desc:'高倍率秘能打擊。'},meteor:{name:'隕星天降',icon:'☄',cost:30,cd:20,power:4.5,element:'fire',desc:'召喚隕星造成巨大火焰傷害。'},shot:{name:'精準射擊',icon:'➶',cost:4,cd:2,power:1.7,desc:'命中弱點的精準攻擊。'},multiShot:{name:'多重箭',icon:'➴',cost:12,cd:6,power:2.2,desc:'連續箭雨打擊。'},mark:{name:'獵人印記',icon:'◎',cost:8,cd:8,mark:true,desc:'標記敵人，使其受到傷害增加。'},rain:{name:'箭雨',icon:'☄',cost:24,cd:18,power:4.0,desc:'大範圍箭雨。'},smite:{name:'聖光打擊',icon:'✚',cost:7,cd:3,power:1.8,element:'holy',desc:'神聖傷害。'},heal:{name:'聖療術',icon:'✧',cost:12,cd:8,heal:0.38,desc:'恢復 38% 最大生命。'},blessing:{name:'祝福護盾',icon:'◇',cost:14,cd:12,guard:3,heal:0.12,desc:'恢復生命並獲得護盾。'},judgment:{name:'神罰',icon:'☼',cost:28,cd:18,power:4.2,element:'holy',desc:'降下神聖裁決。'},ambush:{name:'背刺',icon:'♢',cost:6,cd:3,power:2.0,crit:0.35,desc:'高暴擊率的背刺。'},poison:{name:'淬毒刃',icon:'☠',cost:10,cd:7,power:1.2,dot:3,desc:'造成傷害並中毒 3 回合，每回合造成初始傷害 25%。'},evasion:{name:'影步',icon:'〰',cost:8,cd:8,guard:2,desc:'獲得 2 回合減傷。'},execution:{name:'終結技',icon:'✦',cost:25,cd:17,power:4.3,execute:true,desc:'敵人生命不高於 30% 時傷害 ×1.5。'},spirit:{name:'靈體突襲',icon:'☽',cost:8,cd:4,power:1.9,element:'arcane',desc:'召喚靈體攻擊。'},curse:{name:'衰弱詛咒',icon:'☾',cost:10,cd:8,mark:true,desc:'降低敵人防禦並提高受到傷害。'},siphon:{name:'靈魂汲取',icon:'♧',cost:14,cd:9,power:1.8,leech:.5,desc:'造成傷害並吸取生命。'},soulStorm:{name:'魂能風暴',icon:'☄',cost:30,cd:20,power:4.4,element:'arcane',desc:'爆發魂能風暴。'}},
+ monsters:{
+ slime:['泥沼史萊姆',1,42,7,2,'普通','🌑',30,''],goblin:['荒野哥布林',2,55,9,3,'普通','👺',38,''],wolf:['灰牙野狼',3,68,11,4,'普通','🐺',45,''],orc:['荒原獸人',5,110,15,7,'強力','👹',75,''],ashKnight:['灰燼騎士',7,165,20,11,'精英','♞',140,'fire'],
+ thornSprite:['荊棘精怪',8,130,19,8,'普通','🌿',100,''],mushroom:['迷霧菇妖',10,155,21,10,'普通','🍄',120,''],forestStalker:['林間獵手',12,230,28,14,'強力','🐾',190,''],venomDryad:['劇毒樹妖',14,300,33,18,'精英','🌳',280,'poison'],
+ frostBat:['冰翼蝠',16,270,32,16,'普通','🦇',220,'ice'],iceWolf:['霜原巨狼',18,350,38,20,'強力','🐺',300,'ice'],snowGhoul:['雪葬食屍鬼',20,420,44,24,'強力','☠',370,'ice'],frostKnight:['冰封守衛',22,560,50,30,'精英','♞',520,'ice'],
+ boneSoldier:['墓穴骷髏兵',24,520,52,28,'普通','💀',500,'dark'],cryptMage:['亡語術士',27,680,62,34,'強力','🧙',650,'dark'],plagueHound:['瘟疫獵犬',29,760,68,38,'強力','🐕',730,'poison'],abyssGuard:['深淵守衛',32,1050,78,50,'精英','🛡',980,'dark'],
+ chaosImp:['混沌小鬼',34,900,76,44,'普通','👿',850,'fire'],voidArcher:['虛空射手',37,1100,88,50,'強力','🏹',1050,'arcane'],fallenAngel:['墮落天使',40,1400,98,60,'精英','👼',1400,'dark'],towerWarden:['高塔監察者',42,1650,108,70,'精英','♟',1650,'arcane'],
+ sandCrawler:['沙穴潛伏者',45,1500,105,65,'普通','🦂',1500,'earth'],scorpion:['赤沙蠍',48,1850,116,75,'強力','🦂',1800,'poison'],duneReaver:['沙丘掠奪者',51,2200,128,85,'強力','⚔',2200,'earth'],sunCultist:['烈陽祭司',54,2800,140,100,'精英','☀',2800,'fire'],
+ ancientGuardian:['遠古守護者',9,1200,38,20,'首領','🗿',850,'earth'],elderTreant:['森古樹靈',17,2600,65,35,'首領','🌲',1800,'nature'],glacierWyrm:['冰川巨龍',25,5200,105,55,'首領','🐉',3800,'ice'],cryptLord:['墓王阿瑟隆',34,8500,145,85,'首領','👑',6500,'dark'],astralSentinel:['星界監察者',45,14000,195,120,'首領','🛡',11000,'arcane'],sandColossus:['黃沙巨像',58,22000,260,160,'首領','🗿',18000,'earth']
+ },
+ items:{woodSword:{name:'旅人短劍',type:'weapon',slot:'武器',rarity:'common',atk:5,price:30,desc:'簡單但可靠的短劍。'},leatherArmor:{name:'粗皮護甲',type:'armor',slot:'盔甲',rarity:'common',def:4,hp:12,price:35},herb:{name:'療癒草藥',type:'consumable',price:12,desc:'恢復 35 點生命。'},ironOre:{name:'鐵礦',type:'material',price:8},elfBow:{name:'月影長弓',type:'weapon',slot:'武器',rarity:'rare',atk:17,agi:3,price:180},moonHerb:{name:'月露草',type:'material',price:18},livingBark:{name:'活木核心',type:'material',price:35},frostBlade:{name:'霜痕長刃',type:'weapon',slot:'武器',rarity:'epic',atk:36,int:3,price:600},iceCrystal:{name:'冰晶',type:'material',price:45},frozenCore:{name:'凍結核心',type:'material',price:110},graveScepter:{name:'墓語權杖',type:'weapon',slot:'武器',rarity:'epic',atk:48,int:7,price:900},soulShard:{name:'靈魂碎片',type:'material',price:120},ancientSeal:{name:'古代封印',type:'material',price:180},starSpear:{name:'星隕長槍',type:'weapon',slot:'武器',rarity:'legendary',atk:75,agi:5,price:2200},voidEssence:{name:'虛空精華',type:'material',price:260},celestialRune:{name:'天界符文',type:'material',price:380},sunCrescent:{name:'烈日彎刀',type:'weapon',slot:'武器',rarity:'legendary',atk:105,str:8,price:3800},sunstone:{name:'日耀石',type:'material',price:420},desertRelic:{name:'沙漠古遺物',type:'material',price:600},healthPotion:{name:'生命藥水',type:'consumable',price:25,desc:'恢復 80 點生命。'},manaPotion:{name:'魔力藥水',type:'consumable',price:25,desc:'恢復 50 點魔力。'},ironSword:{name:'鍛鐵長劍',type:'weapon',slot:'武器',rarity:'uncommon',atk:12,price:100},ironHelm:{name:'鐵衛頭盔',type:'armor',slot:'頭盔',rarity:'uncommon',def:7,hp:10,price:100},ironGloves:{name:'鐵衛手套',type:'armor',slot:'手套',rarity:'uncommon',def:3,agi:2,price:80},ironBoots:{name:'鐵衛長靴',type:'armor',slot:'鞋子',rarity:'uncommon',def:4,vit:2,price:80},ruby:{name:'赤焰寶石 Lv.1',type:'gem',rarity:'rare',price:100,atk:3},sapphire:{name:'湛藍寶石 Lv.1',type:'gem',rarity:'rare',price:100,mp:8},bossEmber:{name:'首領餘燼',type:'material',rarity:'epic',price:500}},
+ loot:{ordinary:['healthPotion','herb','ironOre','woodSword','leatherArmor'],strong:['healthPotion','manaPotion','ironSword','ironHelm','iceCrystal','soulShard'],elite:['ironGloves','ironBoots','ruby','frozenCore','ancientSeal','voidEssence'],boss:['bossEmber','ruby','sapphire','celestialRune','desertRelic']}
+};
+
+DATA.skills.emberStrike={name:'餘燼重擊',icon:'⚔',cost:18,cd:8,power:3.2};
+DATA.skills.starFlare={name:'星火爆發',icon:'✧',cost:22,cd:8,power:3.2,element:'fire'};
+DATA.classes.push(Object.assign({},DATA.classes[0],{id:'guardian',parent:'knight',name:'餘燼守衛',skills:['slash','shield','whirlwind','emberStrike']}),Object.assign({},DATA.classes[1],{id:'archmage',parent:'wizard',name:'星火法師',skills:['fireball','frost','arcane','starFlare']}));
+
+// 套裝資料：門檻效果累加，所有介面共用。
+DATA.sets={iron:{name:'鐵衛',pieces:['ironHelm','ironGloves','ironBoots'],tiers:{2:{def:5},3:{hp:30}}},moon:{name:'月影',pieces:['moonHelm','moonGloves','moonBoots'],tiers:{2:{agi:5},3:{crit:4}}},frost:{name:'霜痕',pieces:['frostHelm','frostGloves','frostBoots'],tiers:{2:{int:7},3:{mp:40}}}};
+for(const spec of [{id:'moon',name:'月影',map:'elfland',rarity:'rare',def:9,stat:'agi',value:3,price:220},{id:'frost',name:'霜痕',map:'ice',rarity:'epic',def:15,stat:'int',value:5,price:550}]){
+ for(const [suffix,slot] of [['Helm','頭盔'],['Gloves','手套'],['Boots','鞋子']]){const id=spec.id+suffix;DATA.items[id]={name:spec.name+slot,type:'armor',slot,rarity:spec.rarity,def:spec.def,price:spec.price,[spec.stat]:spec.value};DATA.maps.find(m=>m.id===spec.map).drops.push(id);}
+}
+
+// 後期地圖套裝，共用既有套裝與掉落機制。
+for(const spec of [
+ {id:'crypt',name:'冥衛',map:'dungeon',rarity:'epic',def:23,stat:'vit',value:6,price:950,tiers:{2:{def:12},3:{hp:90}}},
+ {id:'astral',name:'星界',map:'tower',rarity:'legendary',def:32,stat:'int',value:8,price:2100,tiers:{2:{int:12},3:{mastery:8,mp:60}}},
+ {id:'solar',name:'烈陽',map:'desert',rarity:'legendary',def:43,stat:'str',value:10,price:3500,tiers:{2:{str:15},3:{crit:8,hp:100}}}
+]){
+ const pieces=[];
+ for(const [suffix,slot] of [['Helm','頭盔'],['Gloves','手套'],['Boots','鞋子']]){
+  const id=spec.id+suffix; pieces.push(id);
+  DATA.items[id]={name:spec.name+slot,type:'armor',slot,rarity:spec.rarity,def:spec.def,price:spec.price,[spec.stat]:spec.value};
+  DATA.maps.find(m=>m.id===spec.map).drops.push(id);
+ }
+ DATA.sets[spec.id]={name:spec.name,pieces,tiers:spec.tiers};
+}
