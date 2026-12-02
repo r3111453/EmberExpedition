@@ -77,3 +77,6 @@ DATA.items.kalimaHelm={name:'深淵王冠',type:'armor',slot:'頭盔',rarity:'le
 DATA.items.kalimaArmor={name:'深淵王鎧',type:'armor',slot:'盔甲',rarity:'legendary',def:65,hp:180,price:4000};
 DATA.items.kalimaBoots={name:'深淵王靴',type:'armor',slot:'鞋子',rarity:'legendary',def:25,agi:10,price:3000};
 DATA.sets.kalima={name:'深淵王者',pieces:['kalimaBlade','kalimaHelm','kalimaArmor','kalimaBoots'],tiers:{2:{def:15},3:{hp:150},4:{atk:30,mastery:10}}};
+
+// R16: align advanced burst skill resource efficiency.
+[['emberStrike',20,10],['starFlare',20,10],['windBurst',24,12],['holyBurst',24,12],['shadowBurst',24,12],['soulBurst',24,12]].forEach(function(r){DATA.skills[r[0]].cost=r[1];DATA.skills[r[0]].cd=r[2]});
