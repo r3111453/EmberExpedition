@@ -22,3 +22,9 @@ s=create();s.spawn=10;s.shot=10;s.flash=[{x:0,y:0,life:.01}];step(s,0,0,.05,()=>
 s=create();s.time=69.99;s.eliteWave=2;s.spawn=10;step(s,0,0,.05,()=>.5);assert(s.bossSpawned);assert.equal(s.enemies.filter(e=>e.kind==='boss').length,1);step(s,0,0,.05,()=>.5);assert.equal(s.enemies.filter(e=>e.kind==='boss').length,1);console.log('PASS boss spawns once');
 s=create();s.spawn=10;s.damage=100;s.enemies=[enemy('boss',330,180,70)];step(s,0,0,.05,()=>.5);assert.equal(s.bossKills,1);assert.equal(s.eliteKills,0);assert.equal(create().bossKills,0);console.log('PASS boss kill and reset');
 assert(enemy('boss',0,0,70).hp>enemy('elite',0,0,70).hp);console.log('PASS boss strength');
+
+const {bossAttack}=require('../js/survivors.js');
+s=create();s.enemies=[enemy('boss',0,0,70)];s.bossCooldown=0;bossAttack(s,.05);assert.equal(s.bossCast.x,320);assert.equal(s.hp,130);console.log('PASS boss warning locks position');
+s.bossCast.left=.01;bossAttack(s,.05);assert(Math.abs(s.hp-(130-28*.9))<.0001);assert.equal(s.bossCast,null);console.log('PASS boss area damage once');
+s=create();s.enemies=[enemy('boss',0,0,70)];s.bossCooldown=0;bossAttack(s,.05);s.x+=100;s.bossCast.left=.01;bossAttack(s,.05);assert.equal(s.hp,130);console.log('PASS dodge boss area');
+s.bossCooldown=0;bossAttack(s,.05);s.enemies=[];bossAttack(s,.05);assert.equal(s.bossCast,null);assert.equal(create().bossCast,null);console.log('PASS boss death cancels warning');
