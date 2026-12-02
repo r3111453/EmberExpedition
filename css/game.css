@@ -57,3 +57,27 @@
 .inventory-layout .inv-tools label{display:inline-flex;align-items:center;gap:5px}
 @media(max-width:600px){.inventory-layout .inv-section{padding:8px}.inventory-layout .inv-actions button{min-height:44px}.inventory-layout .inv-tools{align-items:stretch}.inventory-layout #bagSearch{width:100%}}
 .inventory-layout .inv-rating-part{display:inline-block;margin:2px 8px 2px 0;max-width:100%;overflow-wrap:break-word}
+/* R85 consistent management rows; preserve existing event bindings. */
+.manage-row{border:1px solid var(--line);border-radius:6px;margin:6px 0;padding:10px;gap:8px;align-items:center;flex-wrap:wrap}
+.manage-row>.manage-info,.manage-row>span{flex:1 1 220px;min-width:0;line-height:1.65}
+.manage-row .manage-name{display:block;font-size:15px;line-height:1.65;margin-bottom:4px}
+.manage-row small{font-size:12px;line-height:1.65;margin:4px 0;color:var(--muted)}
+.manage-row .manage-score,.manage-row .forge-advice{color:var(--gold2);overflow-wrap:break-word}
+.manage-row .manage-cost{color:var(--text)}
+.manage-row .tag{display:inline-block;font-size:11px;margin:2px 3px;white-space:normal}
+.manage-row button{font-size:12px;padding:6px 10px}
+.manage-row select{max-width:100%;min-width:0}
+.manage-row .shop-amount{flex:1 1 240px;margin:0;min-width:0}
+@media(max-width:600px){.manage-row>.manage-info,.manage-row>span{flex-basis:100%}.manage-row button,.manage-row select{min-height:44px}.manage-row .shop-amount{flex-basis:100%}}
+
+/* R86 character and combat readability */
+#statGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:12px 0}
+#statGrid .stat-heading{grid-column:1/-1;margin:8px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--line);font-size:12px;color:var(--gold2)}
+#statGrid .stat{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:baseline;font-size:12px;line-height:1.5;min-width:0}
+#statGrid .stat b{margin-left:auto;text-align:right;overflow-wrap:break-word;max-width:100%;font-variant-numeric:tabular-nums}
+#statSources .stat{display:block;margin:5px 0;padding:7px 9px;font-size:12px;line-height:1.65}
+#statSources .stat span{display:block;color:var(--muted);margin-bottom:2px}
+#statSources .stat b{display:block;overflow-wrap:break-word}
+#combatLog{font-size:12px;line-height:1.6;overflow-wrap:break-word}
+#combatLog p{padding:5px 3px}
+#combatStatus{font-size:13px;line-height:1.6}
