@@ -64,3 +64,10 @@ const {movementVector}=require('../js/survivors.js');assert.deepEqual(movementVe
 s=create();s.speed=295;s.range=735;s.choices=['speed'];assert(choose(s,'speed'));assert.equal(s.speed,300);s.choices=['range'];assert(choose(s,'range'));assert.equal(s.range,740);s.armor=.7;s.interval=.08;s.xp=4;gain(s,()=>.5);assert.deepEqual(new Set(s.choices),new Set(['power','life']));console.log('PASS R68 capped movement and range, short choice pool');
 s=create();s.spawn=100;s.xp=4;s.bossCast={x:320,y:180,radius:65,left:1};s.enemies=[{kind:'boss',x:330,y:180,hp:1}];step(s,0,0,.05,()=>.5);assert(s.choices.length);assert.equal(s.bossCast,null);console.log('PASS R68 boss warning cleared before upgrade pause');
 s=create();s.time=89.99;s.spawn=100;s.xp=4;s.enemies=[{x:330,y:180,hp:1}];step(s,0,0,.05,()=>.5);assert(s.ended);assert.equal(s.choices.length,0);assert.equal(s.kills,1);console.log('PASS R68 final attack settles without stale choices');
+
+{
+const {casterAttack}=require('../js/survivors.js');
+s=create('knight','hell');let caster=spawnEnemy(s,'caster',400,180);caster.cooldown=0;assert(casterAttack(s,caster,.05));assert(caster.cast);let hp=s.hp;casterAttack(s,caster,1);assert(Math.abs(s.hp-(hp-12*1.7*.9))<1e-8);assert(!caster.cast);console.log('PASS R72 caster warning and scaled damage');
+s=create();caster=spawnEnemy(s,'caster',400,180);caster.cooldown=0;casterAttack(s,caster,.05);hp=s.hp;s.y+=50;casterAttack(s,caster,1);assert.equal(s.hp,hp);console.log('PASS R72 caster warning can be dodged');
+s=create();s.time=40;s.spawn=0;step(s,0,0,.05,()=>.9);assert(s.enemies.some(e=>e.kind==='caster'));console.log('PASS R72 caster spawn after 40 seconds');
+}
