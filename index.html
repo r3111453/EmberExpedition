@@ -2,16 +2,16 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100e12"><title>餘燼遠征 | Ember Expedition v2.9 R38</title>
+<meta name="theme-color" content="#100e12"><title>餘燼遠征 | Ember Expedition v2.9 R41</title>
 <meta name="description" content="秋菟製作的免費單機 ARPG，免註冊，探索、戰鬥、培養角色。">
 <meta property="og:title" content="餘燼遠征 Ember Expedition"><meta property="og:description" content="免費單機 ARPG · 公開測試版"><meta property="og:image" content="https://r3111453.github.io/EmberExpedition/assets/emblem.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<link rel="stylesheet" href="css/game.css?v=29r38">
+<link rel="stylesheet" href="css/game.css?v=29r41">
 </head>
 <body>
 <div id="app">
-<header class="topbar"><div class="brand"><img class="brandicon" src="assets/favicon.png" alt=""><div><b>餘燼遠征</b><small>EMBER EXPEDITION · v2.9 R38 BETA</small></div></div><div class="topmeta"><span id="clock">遠征紀錄</span><span id="saveState" class="status">尚未存檔</span><button id="releaseInfo" class="smallbtn">版本／社群</button><button id="openSettings" class="smallbtn">⚙ 設定</button></div></header><div id="updateNotice" class="notice" role="status" hidden><span id="updateMessage"></span> <button id="updateNow" class="smallbtn">保存並更新</button></div>
+<header class="topbar"><div class="brand"><img class="brandicon" src="assets/favicon.png" alt=""><div><b>餘燼遠征</b><small>EMBER EXPEDITION · v2.9 R41 BETA</small></div></div><div class="topmeta"><span id="clock">遠征紀錄</span><span id="saveState" class="status">尚未存檔</span><button id="releaseInfo" class="smallbtn">版本／社群</button><button id="openSettings" class="smallbtn">⚙ 設定</button></div></header><div id="updateNotice" class="notice" role="status" hidden><span id="updateMessage"></span> <button id="updateNow" class="smallbtn">保存並更新</button></div>
 <main class="layout">
 <aside class="left panel">
   <div class="portrait"><div class="avatar" id="avatar">⚔</div><div><div id="heroName" class="heroName">無名遠征者</div><div id="heroClass" class="muted">尚未選擇職業</div><div class="level">Lv.<b id="level">1</b> <span id="expText">0 / 100 EXP</span></div></div></div>
@@ -20,7 +20,7 @@
   <div class="barline"><label>經驗</label><div class="bar xp"><i id="xpBar"></i></div></div>
   <div class="statgrid" id="statGrid"></div>
   <details><summary>屬性加成來源</summary><div id="statSources"></div></details>
-  <div class="sideactions"><button data-tab="character">角色</button><button data-tab="inventory">背包</button><button data-tab="skills">技能</button><button data-tab="quests">任務</button><button data-tab="collection">收藏</button><button data-tab="journal">紀錄</button></div>
+  <div class="sideactions"><button data-tab="character">角色</button><button data-tab="inventory">背包</button><button data-tab="skills">技能</button><button data-tab="quests">任務</button><button data-tab="collection">收藏</button><button data-tab="journal">紀錄</button><button data-tab="trade">交易</button></div>
   <div class="equipment"><h3>裝備欄</h3><div id="equipSlots" class="equipgrid"></div></div>
 </aside>
 <section class="center">
@@ -28,7 +28,7 @@
     <div class="worldhead"><div><div class="eyebrow">CURRENT REGION</div><h2 id="mapName">勇者大陸</h2><p id="mapDesc">被餘燼與古老誓約守護的邊境。</p></div><div class="weather" id="weather">☁ 晴朗</div></div>
     <div class="scene" id="scene"><div id="weatherLayer" aria-hidden="true"></div><div class="moon"></div><div class="mountains"></div><div class="ground"></div><div id="sceneActors" class="actors"></div><div class="sceneOverlay" id="sceneOverlay">選擇目標，開始你的遠征。</div></div>
     <div class="mapstrip" id="mapStrip"></div><details><summary>區域探索進度與怪物情報</summary><div id="regionProgress"></div><div id="regionMonsters"></div></details>
-    <div class="combatrow"><div class="targetbox"><div class="targeticon" id="targetIcon">☠</div><div class="targetinfo"><b id="targetName">荒野魔物</b><small id="targetMeta">普通怪物 · Lv.1</small><div class="bar enemy"><i id="enemyBar"></i></div></div><span id="targetHp">--</span></div><div class="combatbuttons"><button id="attackBtn" class="goldbtn">⚔ 普通攻擊</button><button id="autoBtn" class="autobtn">▶ 自動狩獵：關</button></div></div>
+    <div id="combatStatus" class="combat-status">安全區域</div><div class="combatrow"><div class="targetbox"><div class="targeticon" id="targetIcon">☠</div><div class="targetinfo"><b id="targetName">荒野魔物</b><small id="targetMeta">普通怪物 · Lv.1</small><div class="bar enemy"><i id="enemyBar"></i></div></div><span id="targetHp">--</span></div><div class="combatbuttons"><button id="attackBtn" class="goldbtn">⚔ 普通攻擊</button><button id="autoBtn" class="autobtn">▶ 自動狩獵：關</button></div></div>
     <div class="skillbar" id="quickSkills"></div>
   </div>
   <div class="lowergrid">
@@ -46,5 +46,5 @@
 </main>
 </div>
 <nav class="mobile-nav" aria-label="手機快捷導覽"><button data-mobiletab="battle">戰鬥</button><button data-mobiletab="character">角色</button><button data-mobiletab="inventory">背包</button><button data-mobiletab="skills">技能</button><button data-mobiletab="quests">任務</button><button data-mobiletab="services">服務</button></nav><div id="modalRoot"></div>
-<script src="js/data.js?v=29r38"></script><script src="js/game.js?v=29r38"></script>
+<script src="js/data.js?v=29r41"></script><script src="js/game.js?v=29r41"></script>
 </body></html>

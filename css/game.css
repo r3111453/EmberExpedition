@@ -29,3 +29,9 @@
 .pending-tools{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.pending-tools button{min-width:48px}.itemrow:focus-within{outline:1px solid #a88a57;outline-offset:-1px}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #d6b478;outline-offset:2px}@media(max-width:760px){.pending-row{flex-wrap:wrap}.pending-tools{flex:1 1 100%}.pending-tools button{flex:1;min-height:44px}}
 /* R36 inventory overview */
 .inventory-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.inventory-metric{border:1px solid #59483b;border-radius:6px;background:#18151b;padding:9px 7px;min-width:0}.inventory-metric small{display:block;color:#b9ac9c;margin-bottom:4px}.inventory-metric b{color:var(--gold2);overflow-wrap:break-word}.inventory-metric.full{border-color:#b66b52}.inventory-metric.full b{color:#f0a58b}@media(max-width:380px){.inventory-metric{padding:7px 4px;font-size:12px}}
+
+/* R39 combat status */
+.combat-status{margin:6px 0;padding:6px 9px;border:1px solid var(--line);border-radius:5px;color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:break-word}.combat-status.danger{color:#ffd0b5;border-color:#b96a50;background:#392321}
+
+/* R41: keep trade entry aligned with the existing navigation grid. */
+.sideactions button:last-child:nth-child(odd){grid-column:1/-1}
