@@ -28,3 +28,30 @@ s=create();s.enemies=[enemy('boss',0,0,70)];s.bossCooldown=0;bossAttack(s,.05);a
 s.bossCast.left=.01;bossAttack(s,.05);assert(Math.abs(s.hp-(130-28*.9))<.0001);assert.equal(s.bossCast,null);console.log('PASS boss area damage once');
 s=create();s.enemies=[enemy('boss',0,0,70)];s.bossCooldown=0;bossAttack(s,.05);s.x+=100;s.bossCast.left=.01;bossAttack(s,.05);assert.equal(s.hp,130);console.log('PASS dodge boss area');
 s.bossCooldown=0;bossAttack(s,.05);s.enemies=[];bossAttack(s,.05);assert.equal(s.bossCast,null);assert.equal(create().bossCast,null);console.log('PASS boss death cancels warning');
+const {readRecords,recordRun,RECORD_KEY}=require('../js/survivors.js');
+let mem=new Map(),storage={getItem:k=>mem.has(k)?mem.get(k):null,setItem:(k,v)=>mem.set(k,v)};
+s=create();assert(!recordRun(storage,s));s.ended=true;s.time=90;s.kills=20;assert(recordRun(storage,s));assert(!recordRun(storage,s));assert.equal(readRecords(storage).knight.wins,1);console.log('PASS completed run recorded once');
+s=create();s.ended=true;s.hp=0;s.time=30;s.kills=5;recordRun(storage,s);assert.equal(readRecords(storage).knight.kills,20);assert.equal(readRecords(storage).knight.runs,2);assert.equal(readRecords(storage).knight.wins,1);console.log('PASS weaker run preserves best');
+s=create('mage');s.ended=true;s.hp=0;recordRun(storage,s);assert.equal(readRecords(storage).mage.runs,1);assert.equal(mem.size,1);console.log('PASS separate role and storage key');
+mem.set(RECORD_KEY,'bad');s=create();s.ended=true;assert.throws(()=>recordRun(storage,s));assert.equal(mem.get(RECORD_KEY),'bad');console.log('PASS corrupt records preserved');
+
+s=create();s.time=89.99;step(s,0,0,.05,()=>.5);assert.equal(s.time,90);console.log('PASS exact duration cap');
+s=create();s.time=70;s.spawn=0;s.eliteWave=2;s.enemies=Array.from({length:59},()=>enemy('normal',0,0,70));step(s,0,0,.05,()=>.5);assert(s.bossSpawned);assert.equal(s.enemies.length,60);console.log('PASS reserved boss slot');
+s=create();s.xp=4;s.spawn=10;s.enemies=[{x:321,y:180,hp:1},{x:320,y:180,hp:99,contact:100}];step(s,0,0,.05,()=>.5);assert(s.choices.length);assert.equal(s.hp,130);console.log('PASS immediate upgrade pause');
+const {backupRecords,mergeRecords}=require('../js/survivors.js');
+mem.clear();s=create();s.ended=true;s.time=90;s.kills=25;recordRun(storage,s);let b=backupRecords(storage);mem.clear();mergeRecords(storage,b);assert.equal(readRecords(storage).knight.kills,25);console.log('PASS backup restores fresh storage');
+mergeRecords(storage,b);assert.equal(readRecords(storage).knight.runs,1);console.log('PASS repeated backup does not inflate runs');
+s=create();s.ended=true;s.time=90;s.kills=50;recordRun(storage,s);mergeRecords(storage,b);assert.equal(readRecords(storage).knight.kills,50);assert.equal(readRecords(storage).knight.runs,2);console.log('PASS older backup preserves newer best');
+let backupBefore=mem.get(RECORD_KEY);assert.throws(()=>mergeRecords(storage,{format:b.format,version:1,records:{mage:{runs:0}}}));assert.equal(mem.get(RECORD_KEY),backupBefore);console.log('PASS invalid backup preserves records');
+const {spawnEnemy}=require('../js/survivors.js');
+s=create('knight','hell');let e=spawnEnemy(s,'normal',0,0);assert.equal(e.hp,4);assert.equal(e.speed,1.3);assert.equal(e.contact,13.6);console.log('PASS hell enemy scaling');
+s=create('mage','hard');s.ended=true;s.time=90;mem.clear();recordRun(storage,s);assert.equal(readRecords(storage)['mage-hard'].wins,1);assert.equal(readRecords(storage).mage,undefined);console.log('PASS difficulty records isolated');
+let db=backupRecords(storage);mem.clear();mergeRecords(storage,db);assert.equal(readRecords(storage)['mage-hard'].runs,1);console.log('PASS difficulty backup');
+assert.equal(create('knight','__proto__').difficulty,'normal');console.log('PASS invalid difficulty fallback');
+function picks(s,ids){for(let id of ids){s.choices=[id];assert(choose(s,id));}return s;}
+s=picks(create(),['haste','haste']);assert(!s.swift);picks(s,['speed']);assert(s.swift);s.spawn=10;s.enemies=[{x:330,y:180,hp:99}];step(s,0,0,.05,()=>.5);assert(Math.abs(s.shot-s.interval*.8)<1e-9);console.log('PASS swift evolution affects attack interval');
+s=picks(create(),['life','life','armor']);assert(s.ward);s.hp=50;s.spawn=10;s.enemies=[{x:330,y:180,hp:1}];step(s,0,0,.05,()=>.5);assert.equal(s.hp,52);console.log('PASS ward evolution heals on kill');
+s=picks(create(),['life','life','armor','haste','haste','speed','power','power','range']);assert(s.ward&&s.swift&&s.evolved);s.hp=s.maxHp-1;s.spawn=10;s.enemies=[{x:330,y:180,hp:1}];step(s,0,0,.05,()=>.5);assert.equal(s.hp,s.maxHp);assert(!create().ward&&!create().swift);console.log('PASS evolutions coexist and reset, healing capped');
+s=create();s.armor=.7;s.interval=.08;s.xp=4;gain(s,()=>.99);assert.equal(s.choices.length,3);assert(!s.choices.includes('armor')&&!s.choices.includes('haste'));console.log('PASS capped upgrades excluded');
+s.choices=['armor'];assert(!choose(s,'armor'));console.log('PASS capped upgrade rejected');
+s=create();s.spawn=100;s.interval=.08;s.swift=true;s.enemies=[{x:330,y:180,hp:9999}];for(let i=0;i<20;i++)step(s,0,0,.05,()=>.5);assert(9999-s.enemies[0].hp>=15);console.log('PASS attack timing retains fractional remainder');
