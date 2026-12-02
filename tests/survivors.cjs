@@ -77,3 +77,8 @@ assert.equal(monsterKind(30,.6,'forest'),'runner');assert.equal(monsterKind(30,.
 assert.equal(recordKey(create('mage','hard','waste')),'mage-hard');assert.equal(recordKey(create('mage','hard','forest')),'mage-hard@forest');assert.equal(create('mage','hard','invalid').arena,'waste');console.log('PASS R73 legacy and independent arena keys');
 let data=new Map(),storage={getItem:k=>data.has(k)?data.get(k):null,setItem:(k,v)=>data.set(k,v)};for(let arena of ['waste','forest','ruins','altar']){let run=create('mage','hard',arena);run.ended=true;run.time=90;assert(recordRun(storage,run));}assert.equal(Object.keys(readRecords(storage)).length,4);assert.equal(Object.keys(backupRecords(storage).records).length,4);console.log('PASS R73 independent arena records and backup');
 }
+{
+ const {choiceHotkey}=require('../js/survivors.js');let s=create();s.choices=['power','life','armor'];
+ for(let i=1;i<=3;i++)assert.equal(choiceHotkey(s,{key:String(i),target:{tagName:'BUTTON'}},true),s.choices[i-1]);
+ assert.equal(choiceHotkey(s,{key:'2'},false),null);assert.equal(choiceHotkey(s,{key:'2',repeat:true},true),null);assert.equal(choiceHotkey(s,{key:'2',ctrlKey:true},true),null);assert.equal(choiceHotkey(s,{key:'2',target:{tagName:'SELECT'}},true),null);assert.equal(choiceHotkey(s,{key:'4'},true),null);s.choices=['life'];assert.equal(choiceHotkey(s,{key:'3'},true),null);s.ended=true;assert.equal(choiceHotkey(s,{key:'1'},true),null);console.log('PASS R116 choice hotkey guards and mapping');
+}
