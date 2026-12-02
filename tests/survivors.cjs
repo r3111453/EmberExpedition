@@ -55,3 +55,9 @@ s=picks(create(),['life','life','armor','haste','haste','speed','power','power',
 s=create();s.armor=.7;s.interval=.08;s.xp=4;gain(s,()=>.99);assert.equal(s.choices.length,3);assert(!s.choices.includes('armor')&&!s.choices.includes('haste'));console.log('PASS capped upgrades excluded');
 s.choices=['armor'];assert(!choose(s,'armor'));console.log('PASS capped upgrade rejected');
 s=create();s.spawn=100;s.interval=.08;s.swift=true;s.enemies=[{x:330,y:180,hp:9999}];for(let i=0;i<20;i++)step(s,0,0,.05,()=>.5);assert(9999-s.enemies[0].hp>=15);console.log('PASS attack timing retains fractional remainder');
+
+const {healthRatio}=require('../js/survivors.js');
+for(let difficulty of ['normal','hard','hell']){let e=spawnEnemy(create('knight',difficulty),'boss',0,0);assert.equal(e.maxHp,e.hp);assert.equal(healthRatio(e),1);e.hp/=2;assert.equal(healthRatio(e),.5);e.hp=-1;assert.equal(healthRatio(e),0);e.hp=e.maxHp*2;assert.equal(healthRatio(e),1);}console.log('PASS scaled boss health ratio and bounds');
+
+s=create();s.spawn=100;s.xp=4;s.enemies=Array.from({length:10},()=>({x:330,y:180,hp:1}));step(s,0,0,.05,()=>.5);assert.equal(s.kills,10);assert.equal(s.xp,9);assert.equal(s.level,2);assert(s.choices.length);assert(choose(s,s.choices[0],()=>.5));assert.equal(s.level,3);assert.equal(s.xp,1);assert(s.choices.length);assert(choose(s,s.choices[0],()=>.5));assert.equal(s.choices.length,0);console.log('PASS R67 full area attack and queued upgrades');
+const {movementVector}=require('../js/survivors.js');assert.deepEqual(movementVector(.5,0),[.5,0]);assert(Math.abs(Math.hypot(...movementVector(1,1))-1)<1e-9);console.log('PASS R67 movement normalization');
