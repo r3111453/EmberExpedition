@@ -1,3 +1,11 @@
+# R61
+
+酒館新增九個建議分類的 GitHub Discussions 搜尋捷徑及公共聊天指引。需站主建立同名分類；未驗證遠端分類或搜尋結果。無外部腳本，原玩法及存檔不變。
+
+# R60
+
+新增獨立冒險者酒館 tavern.html，從版本資訊與社群開啟。提供 GitHub Discussions、Discord 與 Issues 外部連結；不自動載入外部腳本、不讀寫存檔。站主須在 GitHub repository Settings 啟用 Discussions；尚未確認遠端設定。未實裝 Giscus 或即時聊天。後續可評估 Giscus（需安裝 GitHub App 並設定 repository/category ID，非純 GitHub 自有服務）；不嵌入權杖。核心159項、倖存者47項通過，JS 語法檢查通過，未實機測試。原玩法與存檔格式不變。
+
 # R59
 
 倖存者升級排除已達上限的守護及疾風，拒絕無效選擇；守護以十分位計算避免浮點誤差。攻擊計時保留跨幀餘量，狀態顯示實際攻擊間隔與減傷，升級按鈕顯示能力等級。原 ARPG 與存檔格式不變。核心159項、倖存者47項通過；未實機測試。
