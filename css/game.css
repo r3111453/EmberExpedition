@@ -14,3 +14,6 @@
 /* R23 touch and allocation controls */
 .statamount{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}.statamount input{width:120px}.statamount [hidden]{display:none!important}
 @media(max-width:720px){button,.itemrow button,.tabs button{min-height:44px;touch-action:manipulation}.statamount select,.statamount input{min-height:44px;box-sizing:border-box}.itemrow>span{min-width:0;overflow-wrap:break-word}.itemrow input[type=checkbox]{width:24px;height:24px}.modalactions button{flex:1 1 120px}.tabs{flex-wrap:wrap}.modal{overflow-y:auto;-webkit-overflow-scrolling:touch}}
+
+/* R24: mobile update banner stays reachable without covering combat controls. */
+@media(max-width:720px){#updateNotice:not([hidden]){position:sticky;top:0;right:auto;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px}#updateMessage{flex:1 1 180px;min-width:0}#updateNow{margin-left:0;flex:0 0 auto}.skillbar .skillkey{flex:1 1 58px;min-height:48px}.combatbuttons{flex-wrap:wrap}.combatbuttons button{flex:1 1 90px}}
