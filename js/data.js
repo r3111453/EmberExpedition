@@ -95,3 +95,12 @@ for(const [map,id,name,rarity,def,hp,atk,crit,price] of [
  DATA.items[accessory]={name:name+'墜飾',type:'armor',slot:'飾品',rarity,atk,crit,price};
  const m=DATA.maps.find(x=>x.id===map);m.regionalGear=[armor,accessory];m.drops.push(armor,accessory);
 }
+
+// R161: class-oriented set synergies. Base set tiers remain available to every class.
+DATA.sets.iron.classBonus={classId:'knight',tiers:{2:{atkPct:.03},3:{defPct:.05}}};
+DATA.sets.moon.classBonus={classId:'ranger',tiers:{2:{crit:.03},3:{speedPct:.05}}};
+DATA.sets.frost.classBonus={classId:'wizard',tiers:{2:{magicPct:.04},3:{resistFreeze:.10}}};
+DATA.sets.crypt.classBonus={classId:'cleric',tiers:{2:{magicPct:.03},3:{resistPoison:.15}}};
+DATA.sets.astral.classBonus={classId:'summoner',tiers:{2:{magicPct:.04},3:{resistFreeze:.15}}};
+DATA.sets.solar.classBonus={classId:'assassin',tiers:{2:{critDamage:.10},3:{lifesteal:.02}}};
+DATA.sets.kalima.classBonus={classId:'knight',tiers:{2:{atkPct:.04},3:{reflect:.05},4:{lifesteal:.03}}};
