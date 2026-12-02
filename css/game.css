@@ -35,3 +35,25 @@
 
 /* R41: keep trade entry aligned with the existing navigation grid. */
 .sideactions button:last-child:nth-child(odd){grid-column:1/-1}
+/* R84 inventory information hierarchy */
+.inventory-layout{font-size:13px;line-height:1.65;min-width:0}
+.inventory-layout .inv-section{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.inventory-layout h4{font-size:14px;margin:0 0 10px;color:var(--gold2);border-bottom:1px solid var(--line);padding-bottom:6px}
+.inventory-layout #bagRows h4{margin-top:14px;color:var(--text)}
+.inv-tools,.inv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.inventory-layout .inv-card{display:block;padding:12px 8px;margin:6px 0;border:1px solid #51433b;border-radius:5px}
+.inventory-layout .inv-info{width:100%;min-width:0}
+.inventory-layout .inv-name{font-size:15px;font-weight:bold;margin:4px 0;line-height:1.7}
+.inventory-layout .itemrow small{font-size:12px;line-height:1.65;margin:3px 0;color:var(--muted)}
+.inventory-layout .inv-stats{color:var(--text)!important}
+.inventory-layout .inv-rating{color:var(--gold2)!important}
+.inventory-layout .inv-compare{border-top:1px solid #ffffff18;padding-top:5px}
+.inventory-layout .inv-actions{margin-top:9px;padding-top:8px;border-top:1px solid #ffffff18}
+.inventory-layout .itemrow button{font-size:12px;padding:6px 10px}
+.inventory-layout .inv-actions [data-equip]{border-color:var(--gold);color:var(--gold2)}
+.inventory-layout .inv-actions [data-sell],.inventory-layout .inv-actions [data-dismantle]{color:#e3aaa0}
+.inventory-layout .tag{display:inline-block;font-size:11px;font-weight:normal;margin:2px 3px 2px 0;white-space:normal}
+.inventory-layout .inv-tools input,.inventory-layout .inv-tools select{max-width:100%;min-width:0}
+.inventory-layout .inv-tools label{display:inline-flex;align-items:center;gap:5px}
+@media(max-width:600px){.inventory-layout .inv-section{padding:8px}.inventory-layout .inv-actions button{min-height:44px}.inventory-layout .inv-tools{align-items:stretch}.inventory-layout #bagSearch{width:100%}}
+.inventory-layout .inv-rating-part{display:inline-block;margin:2px 8px 2px 0;max-width:100%;overflow-wrap:break-word}
