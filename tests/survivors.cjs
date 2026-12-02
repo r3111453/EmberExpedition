@@ -71,3 +71,9 @@ s=create('knight','hell');let caster=spawnEnemy(s,'caster',400,180);caster.coold
 s=create();caster=spawnEnemy(s,'caster',400,180);caster.cooldown=0;casterAttack(s,caster,.05);hp=s.hp;s.y+=50;casterAttack(s,caster,1);assert.equal(s.hp,hp);console.log('PASS R72 caster warning can be dodged');
 s=create();s.time=40;s.spawn=0;step(s,0,0,.05,()=>.9);assert(s.enemies.some(e=>e.kind==='caster'));console.log('PASS R72 caster spawn after 40 seconds');
 }
+{
+const {monsterKind,recordKey}=require('../js/survivors.js');
+assert.equal(monsterKind(30,.6,'forest'),'runner');assert.equal(monsterKind(30,.4,'ruins'),'guard');assert.equal(monsterKind(45,.6,'altar'),'caster');assert.equal(monsterKind(39,.9,'altar'),'normal');assert.equal(monsterKind(45,.6,'waste'),'normal');console.log('PASS R73 arena spawn profiles');
+assert.equal(recordKey(create('mage','hard','waste')),'mage-hard');assert.equal(recordKey(create('mage','hard','forest')),'mage-hard@forest');assert.equal(create('mage','hard','invalid').arena,'waste');console.log('PASS R73 legacy and independent arena keys');
+let data=new Map(),storage={getItem:k=>data.has(k)?data.get(k):null,setItem:(k,v)=>data.set(k,v)};for(let arena of ['waste','forest','ruins','altar']){let run=create('mage','hard',arena);run.ended=true;run.time=90;assert(recordRun(storage,run));}assert.equal(Object.keys(readRecords(storage)).length,4);assert.equal(Object.keys(backupRecords(storage).records).length,4);console.log('PASS R73 independent arena records and backup');
+}
