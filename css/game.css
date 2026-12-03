@@ -242,3 +242,6 @@ input::placeholder,textarea::placeholder{color:#897d70}
 
 /* R213 responsive score controls */
 .score-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;padding:8px;border:1px solid #59483b;border-radius:6px;min-width:0}.score-tools label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}.score-tools input,#huntScore{width:10em;max-width:100%;min-width:0}.score-tools small{flex-basis:100%;overflow-wrap:anywhere}.score-tools button{max-width:100%;white-space:normal}#dailyShuffle{margin:8px 0;max-width:100%;white-space:normal}
+
+/* R214 statistics layout */
+#usageReport{display:block;width:100%;max-width:100%;box-sizing:border-box;resize:vertical;min-height:12em;line-height:1.5}#usageStatus{overflow-wrap:anywhere;min-height:1.5em}
