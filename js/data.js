@@ -61,18 +61,18 @@ DATA.loot.elite.push('chaosCrystal');DATA.loot.boss.push('chaosCrystal');
 
 Object.assign(DATA.items,{blessingJewel:{name:"祝福寶石",type:"material",rarity:"rare",price:100,desc:"+0 至 +5 裝備必成強化"},soulJewel:{name:"靈魂寶石",type:"material",rarity:"epic",price:150,desc:"+6 至 +11 裝備強化，70% 成功"},lifeJewel:{name:"生命寶石",type:"material",rarity:"epic",price:150,desc:"裝備追加生命 +10，最多五次"}});DATA.loot.elite.push("blessingJewel","soulJewel");DATA.loot.boss.push("blessingJewel","soulJewel","lifeJewel");
 
-DATA.items.goldenBox={name:"黃金寶箱",type:"quest",rarity:"legendary",price:0,desc:"遠征活動中開啟，取得區域專屬掉落"};
+DATA.items.goldenBox={name:"黃金寶箱",type:"quest",rarity:"legendary",price:0,desc:"世界首領、黃金魔物、手動藏寶事件固定掉落，可重複取得。遠征活動中開啟，取得區域專屬掉落"};
 
 // R7: complete the existing six-class advancement tree; retain original skills.
 [['ranger','windwarden','疾風遊俠','windBurst','疾風穿刺',null],['cleric','luminary','聖輝祭司','holyBurst','聖輝裁決','holy'],['assassin','nightblade','暗影刃客','shadowBurst','暗影裂擊',null],['summoner','soulkeeper','魂界使者','soulBurst','魂界爆發','arcane']].forEach(function(r){let c=DATA.classes.find(x=>x.id===r[0]);DATA.skills[r[3]]={name:r[4],icon:'✦',cost:24,cd:10,power:3.8,element:r[5],desc:'造成 380% 傷害。'};DATA.classes.push(Object.assign({},c,{id:r[1],parent:c.id,name:r[2],skills:c.skills.concat(r[3])}));});
 DATA.classes.filter(c=>c.parent).forEach(c=>{let base=DATA.classes.find(x=>x.id===c.parent);c.skills=Array.from(new Set(base.skills.concat(c.skills)));});
 DATA.skills.emberStrike.desc='造成 320% 物理傷害。';DATA.skills.starFlare.desc='造成 320% 火焰傷害。';
 
-DATA.items.kalimaSeal={name:'卡利瑪封印',type:'material',rarity:'epic',price:500,desc:'Lv.45 起首領機率掉落，用於卡利瑪入場。'};
+DATA.items.kalimaSeal={name:'卡利瑪封印',type:'material',rarity:'epic',price:500,desc:'角色 Lv.45 以上，擊敗任何區域首領有 30% 機率掉落；每次獨立判定、無保底。用於卡利瑪入場。'};
 DATA.items.kalimaBlade={name:'深淵王者之刃',type:'weapon',slot:'武器',rarity:'legendary',atk:140,crit:8,mastery:8,price:6000,desc:'卡利瑪通關專屬卓越武器。'};
 DATA.monsters.kalimaLord=['卡利瑪深淵之王',65,30000,320,180,'首領','♛',25000,'dark'];
 
-DATA.items.elementScroll={name:'元素卷軸',type:'material',rarity:'rare',price:200,desc:'Lv.30 起永久提升元素攻防。'};
+DATA.items.elementScroll={name:'元素卷軸',type:'material',rarity:'rare',price:200,desc:'Lv.30 起首領 25% 掉落，世界首領固定掉落。永久提升元素攻防。'};
 DATA.items.kalimaHelm={name:'深淵王冠',type:'armor',slot:'頭盔',rarity:'legendary',def:35,hp:100,price:3000};
 DATA.items.kalimaArmor={name:'深淵王鎧',type:'armor',slot:'盔甲',rarity:'legendary',def:65,hp:180,price:4000};
 DATA.items.kalimaBoots={name:'深淵王靴',type:'armor',slot:'鞋子',rarity:'legendary',def:25,agi:10,price:3000};

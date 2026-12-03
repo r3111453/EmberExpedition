@@ -84,3 +84,15 @@
 
 /* R91 shared information layout */
 .info-entry,.info-section{border:1px solid var(--line);border-radius:6px;padding:10px;margin:8px 0;background:var(--panel)}.info-entry h4{margin:0 0 8px}.info-fields{display:grid;grid-template-columns: minmax(85px,auto) minmax(0,1fr);gap:5px 10px;margin:8px 0 0;line-height:1.55;font-size:13px}.info-fields dt{color:var(--muted)}.info-fields dd{margin:0;overflow-wrap:break-word;word-break:break-word}.info-section summary{cursor:pointer;color:var(--gold2);padding:5px 0;font-weight:bold}.info-count{font-size:12px;color:var(--muted);margin:8px 0}.modalhead{position:sticky;top:-17px;background:var(--panel);z-index:1;padding-top:8px}.modal{max-height:88vh;overflow-y:auto}@media(max-width:720px){.modalhead{top:-12px}.info-fields{grid-template-columns:85px minmax(0,1fr)}}
+
+
+/* R180 pending-loot cleanup overview */
+.pending-cleanup{border:1px solid var(--line,#55463b);border-radius:12px;padding:12px;margin:10px 0;background:rgba(190,150,85,.06)}
+.pending-cleanup>strong{display:block;margin-bottom:10px;color:var(--gold,#e2bd79)}
+.pending-cleanup .inventory-overview{margin:8px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pending-cleanup .batch-grid{margin-top:10px}
+.pending-cleanup button:disabled{opacity:.45;cursor:not-allowed}
+.pending-detail{margin-top:12px;border:1px solid var(--line,#55463b);border-radius:10px;padding:10px}
+.pending-detail>summary{cursor:pointer;font-weight:700;color:var(--text,#eee)}
+.pending-detail[open]>summary{margin-bottom:10px}
+@media(min-width:760px){.pending-cleanup .inventory-overview{grid-template-columns:repeat(4,minmax(0,1fr))}}

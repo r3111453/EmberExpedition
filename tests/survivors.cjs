@@ -143,3 +143,9 @@ let data=new Map(),storage={getItem:k=>data.has(k)?data.get(k):null,setItem:(k,v
 {const {pointerAllowed}=require('../js/survivors.js');assert(pointerAllowed({button:0,pointerType:'mouse'}));assert(pointerAllowed({button:0,pointerType:'touch',isPrimary:false}));assert(!pointerAllowed({button:1}));assert(!pointerAllowed({button:2}));console.log('PASS R140 direction controls reject secondary mouse buttons');}
 
 {const {movementInput}=require('../js/survivors.js');let m=movementInput();m.press('key:w','up');m.press('pointer:1','up');m.press('key:w','invalid');assert(m.active('up'));m.release('key:w');assert(m.active('up'));m.release('pointer:1');assert(!m.active('up'));m.press('x','invalid');assert(!m.active('invalid'));console.log('PASS R141 invalid direction cannot overwrite held input');}
+
+{let s=create();let a=spawnEnemy(s,"boss",0,0);s.time=89;let b=spawnEnemy(s,"boss",0,0);assert(b.hp>a.hp*2);assert(b.speed>a.speed);assert(b.contact>a.contact);console.log("PASS R167 late pressure");}
+{for(const [mode,need] of [['normal',8],['hard',9],['hell',10]]){let s=create('mage',mode);for(let i=0;i<5;i++)gain(s,()=>.5);assert.equal(s.need,need);assert.equal(s.level,2);}console.log('PASS R168 difficulty upgrade curve');}
+
+// R169 late-run pressure is stronger while the opening phase remains unchanged.
+s=create();let early=spawnEnemy(s,'normal',0,0);assert.equal(early.hp,2);assert.equal(early.speed,1);assert.equal(early.contact,8);s.time=90;let late=spawnEnemy(s,'normal',0,0);assert.equal(late.hp,9);assert(Math.abs(late.speed-1.22)<1e-9);assert(Math.abs(late.contact-11.6)<1e-9);console.log('PASS R169 late pressure and unchanged opening');
