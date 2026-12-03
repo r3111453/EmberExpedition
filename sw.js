@@ -1,14 +1,14 @@
-/* Ember Expedition R238 service worker. */
+/* Ember Expedition R243 service worker. */
 'use strict';
-const CACHE_NAME = 'ember-expedition-static-r238';
+const CACHE_NAME = 'ember-expedition-static-r243';
 const APP_SHELL = ["./index.html","./wiki.html","./survivors.html","./tavern.html","./assets/favicon.png",
 "./css/game.css?v=4fd355369a",
 "./js/data.js?v=6e8185c1c605c686",
-"./js/game.js?v=3807a7db1fdceee7",
+"./js/game.js?v=0ecb20b02f5ccd21",
 "./js/i18n.js?v=036a87ef841f4756",
 "./js/register-sw.js?v=0982048cc595b65a",
 "./js/survivors.js?v=cb9fec0ca4309da7",
-"./js/wiki.js?v=853fdaaded6000e2",
+"./js/wiki.js?v=a11e243bfc2da6b8",
 "./assets/emblem.jpg"];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL.map(path=>new Request(path,{cache: "reload"})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('ember-expedition-static-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});

@@ -29,7 +29,7 @@ const links=[...html.matchAll(/href="#([^"]+)"/g)].map(x=>x[1]);
 for(const id of links)assert(ids.includes(id),`broken wiki anchor: ${id}`);
 console.log(`Wiki tests passed: ${required.length+19}`);
 const vm=require('vm');
-const nodes={skillCards:{innerHTML:''}};
+const nodes={skillCards:{innerHTML:''},promotionList:{innerHTML:''}};
 const ctx=vm.createContext({document:{getElementById:id=>nodes[id]||null}});
 vm.runInContext(fs.readFileSync(path.join(root,'js/data.js'),'utf8'),ctx);
 vm.runInContext(js,ctx);
@@ -39,3 +39,9 @@ for(const k of skills){assert(nodes.skillCards.innerHTML.includes(k.name));asser
 assert(nodes.skillCards.innerHTML.includes('35% 機率凍結 2 回合'));
 assert(html.includes('href="#skills"'));
 console.log(`Skill encyclopedia: ${skills.length} skills rendered and checked`);
+
+const promoted=vm.runInContext("DATA.classes.filter(c=>c.parent)",ctx);
+assert.equal((nodes.promotionList.innerHTML.match(/<p>/g)||[]).length,promoted.length);
+for(const c of promoted)assert(nodes.promotionList.innerHTML.includes(c.name));
+assert(html.includes("天賦與成長點數")&&html.includes("首次重置免費，之後每次 10,000 金幣"));
+console.log(`Promotion encyclopedia: ${promoted.length} paths checked`);

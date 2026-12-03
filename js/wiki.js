@@ -3,6 +3,8 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const classRoot=document.getElementById('classCards');
 if(classRoot&&typeof DATA !== 'undefined'){classRoot.innerHTML=DATA.classes.map(c=>`<article class="card" data-search><h3>${esc(c.icon)} ${esc(c.name)}</h3><span class="tag">${esc(c.role)}</span><p>${esc(c.desc)}</p><p>初始屬性：力量 ${c.stats.str} · 敏捷 ${c.stats.agi} · 智力 ${c.stats.int} · 體力 ${c.stats.vit} · 精神 ${c.stats.spi}</p><p>初始技能：${c.skills.map(id=>DATA.skills[id]?.name||id).map(esc).join('、')}</p></article>`).join('');}
+const promotionRoot=document.getElementById('promotionList');
+if(promotionRoot&&typeof DATA !== 'undefined'){promotionRoot.innerHTML=DATA.classes.filter(c=>c.parent).map(c=>`<p>${esc(DATA.classes.find(b=>b.id===c.parent)?.name||c.parent)} → ${esc(c.name)}</p>`).join('');}
 const skillRoot=document.getElementById('skillCards');
 if(skillRoot&&typeof DATA !== 'undefined'){
  const elements={fire:'火焰',ice:'冰霜',arcane:'秘能',holy:'神聖'};
