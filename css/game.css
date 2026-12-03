@@ -221,3 +221,24 @@ input::placeholder,textarea::placeholder{color:#897d70}
 .manage-row .shop-amount{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:5px;background:none;border:0;padding:0;margin:0;box-shadow:none}
 .shop-amount label{margin:0;white-space:nowrap}.shop-amount>span{margin:0;min-width:0;font-size:.85em}.shop-amount input[type=number]{width:5.5em!important}.shop-amount button{white-space:nowrap}
 @media(max-width:760px){.manage-row .shop-amount{justify-content:flex-start;flex-basis:100%}}
+
+/* R212: shared overflow guards and compact reward rows. */
+.topbar{height:auto;min-height:66px;flex-wrap:wrap;gap:6px 12px;padding-block:6px}
+.topmeta{min-width:0;max-width:100%;flex-wrap:wrap;gap:6px 10px}
+.topmeta label{max-width:100%}.topmeta select{max-width:100%}
+.modalback{grid-template-columns:minmax(0,1fr)}
+.modal{min-width:0;overflow-wrap:anywhere}
+.modalhead h2,.paneltitle>* ,.worldhead>*{min-width:0;overflow-wrap:anywhere}
+.itemrow>span,.manage-info,.inv-info,.stat b,.equip b{min-width:0;overflow-wrap:anywhere}
+.modalgrid,.info-fields,.statgrid,.equipgrid{min-width:0}
+.modalgrid>* ,.info-fields>*{min-width:0;overflow-wrap:anywhere}
+.itemrow>.quantity-actions{max-width:100%}
+.modal input:not([type=checkbox]),.modal select,.modal textarea{max-width:100%;min-width:0}
+.login-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(76px,auto);gap:6px;align-items:center}
+.login-row button{width:100%;min-height:32px;white-space:normal}
+.login-row>span{overflow-wrap:anywhere}
+@media(max-width:1050px) and (min-width:721px){.layout{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.combatrow,.combatbuttons,.skillbar{flex-wrap:wrap}.lowergrid{grid-template-columns:minmax(0,1fr)}.right{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.modalgrid{grid-template-columns:minmax(0,1fr)}.login-row button{min-height:44px}.topmeta{width:100%}.itemrow>.quantity-actions{flex-basis:100%}}
+
+/* R213 responsive score controls */
+.score-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;padding:8px;border:1px solid #59483b;border-radius:6px;min-width:0}.score-tools label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}.score-tools input,#huntScore{width:10em;max-width:100%;min-width:0}.score-tools small{flex-basis:100%;overflow-wrap:anywhere}.score-tools button{max-width:100%;white-space:normal}#dailyShuffle{margin:8px 0;max-width:100%;white-space:normal}
