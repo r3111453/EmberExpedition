@@ -245,3 +245,5 @@ input::placeholder,textarea::placeholder{color:#897d70}
 
 /* R214 statistics layout */
 #usageReport{display:block;width:100%;max-width:100%;box-sizing:border-box;resize:vertical;min-height:12em;line-height:1.5}#usageStatus{overflow-wrap:anywhere;min-height:1.5em}
+
+.service-actions{display:flex;flex-wrap:wrap;gap:8px}.service-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
