@@ -275,3 +275,20 @@ button{box-sizing:border-box;vertical-align:middle;text-align:center;line-height
 #detailContent[data-view="inventory"] .inv-actions{justify-content:flex-start}
 #detailContent[data-view="inventory"] .batch-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
 @media(max-width:760px){#detailContent[data-view="inventory"]{max-height:70vh}}
+
+/* R245: stable potion action columns and readable quantities. */
+.potion-bulk-panel .manage-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0, 300px);align-items:center;gap:8px}
+.potion-bulk-panel .inv-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.potion-bulk-panel .inv-actions button{width:100%;min-height:34px;padding-inline:4px}
+.potion-bulk-panel .manage-info small{font-variant-numeric:tabular-nums;line-height:1.5}
+@media(max-width:760px){.potion-bulk-panel .manage-row{grid-template-columns:minmax(0,1fr)}.potion-bulk-panel .inv-actions button{min-height:44px}}
+
+/* R246: inline quantity, aligned actions */
+.potion-controls{display:grid;gap:6px;min-width:0}.potion-controls label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;font-size:12px}.potion-controls input{width:100%;min-width:0;box-sizing:border-box;min-height:34px;font-variant-numeric:tabular-nums}.potion-controls input:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* R247: consistent quantity controls */
+.quantity-actions input[type=number],.shop-amount input[type=number],.batch-grid input[type=number]{width:6em;max-width:100%;min-width:0;box-sizing:border-box;min-height:34px;font-variant-numeric:tabular-nums}
+.quantity-actions label,.shop-amount label{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.quantity-actions>small,.shop-amount>span{align-self:center;overflow-wrap:anywhere}
+.quantity-actions button,.shop-amount button{min-height:34px}
+@media(max-width:760px){.quantity-actions button,.shop-amount button{min-height:44px}.quantity-actions,.shop-amount{flex-wrap:wrap}}
