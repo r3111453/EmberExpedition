@@ -1,9 +1,9 @@
-/* Ember Expedition R196 service worker.
+/* Ember Expedition R199 service worker.
  * Cache static same-origin assets to reduce repeat downloads on slower links.
  * Navigation and version manifest remain network-first so releases stay current.
  */
 'use strict';
-const CACHE_NAME = 'ember-expedition-static-r196';
+const CACHE_NAME = 'ember-expedition-static-r199';
 const APP_SHELL = [
   "./index.html",
   "./wiki.html",
@@ -12,7 +12,7 @@ const APP_SHELL = [
   "./assets/favicon.png",
   "./css/game.css?v=b9204a5e1912f4e9",
   "./js/data.js?v=6e8185c1c605c686",
-  "./js/game.js?v=9325fe13e6d38675",
+  "./js/game.js?v=807ff4170e223c84",
   "./js/i18n.js?v=036a87ef841f4756",
   "./js/register-sw.js?v=0982048cc595b65a",
   "./js/survivors.js?v=cb9fec0ca4309da7",
