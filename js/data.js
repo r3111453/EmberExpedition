@@ -105,7 +105,7 @@ DATA.sets.astral.classBonus={classId:'summoner',tiers:{2:{magicPct:.04},3:{resis
 DATA.sets.solar.classBonus={classId:'assassin',tiers:{2:{critDamage:.10},3:{lifesteal:.02}}};
 DATA.sets.kalima.classBonus={classId:'knight',tiers:{2:{atkPct:.04},3:{reflect:.05},4:{lifesteal:.03}}};
 
-// R189: material uses match actual workshop recipes.
+// R190: material uses match actual workshop recipes.
 DATA.items.moonHerb.desc="混沌工坊：2 株與 4 金幣合成生命藥水。";
 DATA.items.livingBark.desc="混沌工坊：1 個與 4 金幣合成魔力藥水。";
 DATA.items.bossEmber.desc="混沌工坊：2 個、1 混沌結晶與 500 金幣合成生命寶石。";

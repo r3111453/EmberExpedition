@@ -1,9 +1,9 @@
-/* Ember Expedition R189 service worker.
+/* Ember Expedition R190 service worker.
  * Cache static same-origin assets to reduce repeat downloads on slower links.
  * Navigation and version manifest remain network-first so releases stay current.
  */
 'use strict';
-const CACHE_NAME = 'ember-expedition-static-r189';
+const CACHE_NAME = 'ember-expedition-static-r190';
 const APP_SHELL = [
   "./index.html",
   "./wiki.html",
