@@ -264,3 +264,6 @@ button{box-sizing:border-box;vertical-align:middle;text-align:center;line-height
 .combatbuttons>button,.modalactions>button,.service-actions>button,.inv-actions>button,.quantity-actions>button,.pending-tools>button,.tabs>button,.skillbar>button{display:inline-flex;align-items:center;justify-content:center;min-width:0;text-align:center;white-space:normal}
 .score-tools>button,.shop-amount>button{align-self:center;min-width:0;white-space:normal}
 @media(max-width:760px){.service-actions>button,.modalactions>button{flex:1 1 120px}.sideactions>button,.servicegrid>button,.rightfooter>button,.batch-grid>button{min-height:44px}}
+
+/* R226 readable aligned information */
+.info-fields dt,.info-fields dd{min-width:0;overflow-wrap:anywhere;margin-block:0;line-height:1.45}.info-fields dd{font-variant-numeric:tabular-nums}.notice p,.info-entry p{line-height:1.5;margin-block:6px}.modalactions>button,.service-actions>button{min-height:34px}@media(max-width:760px){.modalactions>button,.service-actions>button{min-height:44px}}
