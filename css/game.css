@@ -96,3 +96,14 @@
 .pending-detail>summary{cursor:pointer;font-weight:700;color:var(--text,#eee)}
 .pending-detail[open]>summary{margin-bottom:10px}
 @media(min-width:760px){.pending-cleanup .inventory-overview{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* R204 shared quantity and action layout; no runtime work. */
+.quantity-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;min-width:0;max-width:100%;margin:6px 0}
+.itemrow>.quantity-actions{flex:0 1 auto;margin:0}
+.quantity-actions label,.shop-amount label,.batch-grid label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.modal input[type=number]{box-sizing:border-box;width:7em!important;max-width:100%;min-height:36px;padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums}
+.quantity-actions button,.manage-row button,.shop-amount button{min-height:36px;line-height:1.4}
+.quantity-actions small{flex:1 1 100%;order:2;overflow-wrap:anywhere}
+.shop-amount>span{display:inline-block;min-width:0;margin:4px 6px;font-variant-numeric:tabular-nums}
+.batch-grid label input[type=number]{margin-left:auto}
+@media(max-width:600px){.itemrow>.quantity-actions{flex-basis:100%}.quantity-actions button,.manage-row button,.shop-amount button,.modal input[type=number]{min-height:44px}.quantity-actions button{flex:1 1 120px}.quantity-actions label{flex:0 1 auto}}
