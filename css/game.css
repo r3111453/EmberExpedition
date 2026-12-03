@@ -292,3 +292,6 @@ button{box-sizing:border-box;vertical-align:middle;text-align:center;line-height
 .quantity-actions>small,.shop-amount>span{align-self:center;overflow-wrap:anywhere}
 .quantity-actions button,.shop-amount button{min-height:34px}
 @media(max-width:760px){.quantity-actions button,.shop-amount button{min-height:44px}.quantity-actions,.shop-amount{flex-wrap:wrap}}
+
+/* R248 long character names */
+.portrait>div:last-child{min-width:0;flex:1}.portrait .avatar{flex-shrink:0}.portrait .heroName{overflow-wrap:anywhere;white-space:normal;line-height:1.35}
