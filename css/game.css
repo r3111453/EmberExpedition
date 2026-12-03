@@ -247,3 +247,20 @@ input::placeholder,textarea::placeholder{color:#897d70}
 #usageReport{display:block;width:100%;max-width:100%;box-sizing:border-box;resize:vertical;min-height:12em;line-height:1.5}#usageStatus{overflow-wrap:anywhere;min-height:1.5em}
 
 .service-actions{display:flex;flex-wrap:wrap;gap:8px}.service-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+/* R221 shared layout guardrails */
+.layout>* ,.lowergrid>* ,.servicegrid>* ,.sideactions>* ,.classcards>* ,.brand>div,.targetinfo{min-width:0}
+.panel,.rightsection,.detailcontent,.modal,.brand,.resource,.barline{min-width:0;overflow-wrap:anywhere}
+.panel button,.modal button,.topbar button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.paneltitle,.modalhead,.worldhead,.resource,.modalactions,.quicklinks,.combatbuttons{flex-wrap:wrap;gap:6px}
+.panel input:not([type=checkbox]):not([type=radio]),.panel select{max-width:100%;min-width:0}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.right{grid-template-columns:minmax(0,1fr)}.brand{max-width:100%}.topbar{padding-inline:10px}.modalhead h2{flex:1 1 0}.modalclose{flex-shrink:0}}
+
+/* R225: consistent action alignment; preserve compact and mobile sizing. */
+button{box-sizing:border-box;vertical-align:middle;text-align:center;line-height:1.4;max-width:100%;overflow-wrap:anywhere}
+.sideactions,.servicegrid,.rightfooter,.batch-grid{align-items:stretch;grid-auto-rows:1fr}
+.sideactions>button,.servicegrid>button,.rightfooter>button,.batch-grid>button{width:100%;min-width:0;height:100%;white-space:normal}
+.combatbuttons,.modalactions,.service-actions,.inv-actions,.quantity-actions,.pending-tools,.tabs,.skillbar{align-items:stretch;gap:6px}
+.combatbuttons>button,.modalactions>button,.service-actions>button,.inv-actions>button,.quantity-actions>button,.pending-tools>button,.tabs>button,.skillbar>button{display:inline-flex;align-items:center;justify-content:center;min-width:0;text-align:center;white-space:normal}
+.score-tools>button,.shop-amount>button{align-self:center;min-width:0;white-space:normal}
+@media(max-width:760px){.service-actions>button,.modalactions>button{flex:1 1 120px}.sideactions>button,.servicegrid>button,.rightfooter>button,.batch-grid>button{min-height:44px}}
