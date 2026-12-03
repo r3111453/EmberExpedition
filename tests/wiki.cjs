@@ -28,3 +28,14 @@ const ids=[...html.matchAll(/id="([^"]+)"/g)].map(x=>x[1]);
 const links=[...html.matchAll(/href="#([^"]+)"/g)].map(x=>x[1]);
 for(const id of links)assert(ids.includes(id),`broken wiki anchor: ${id}`);
 console.log(`Wiki tests passed: ${required.length+19}`);
+const vm=require('vm');
+const nodes={skillCards:{innerHTML:''}};
+const ctx=vm.createContext({document:{getElementById:id=>nodes[id]||null}});
+vm.runInContext(fs.readFileSync(path.join(root,'js/data.js'),'utf8'),ctx);
+vm.runInContext(js,ctx);
+const skills=vm.runInContext('Object.values(DATA.skills)',ctx);
+assert.equal((nodes.skillCards.innerHTML.match(/<article /g)||[]).length,skills.length);
+for(const k of skills){assert(nodes.skillCards.innerHTML.includes(k.name));assert(nodes.skillCards.innerHTML.includes(`MP ${k.cost} · 冷卻 ${k.cd} 秒`));}
+assert(nodes.skillCards.innerHTML.includes('35% 機率凍結 2 回合'));
+assert(html.includes('href="#skills"'));
+console.log(`Skill encyclopedia: ${skills.length} skills rendered and checked`);
