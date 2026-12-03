@@ -61,7 +61,7 @@ DATA.loot.elite.push('chaosCrystal');DATA.loot.boss.push('chaosCrystal');
 
 Object.assign(DATA.items,{blessingJewel:{name:"祝福寶石",type:"material",rarity:"rare",price:100,desc:"+0 至 +5 裝備必成強化"},soulJewel:{name:"靈魂寶石",type:"material",rarity:"epic",price:150,desc:"+6 至 +11 裝備強化，70% 成功"},lifeJewel:{name:"生命寶石",type:"material",rarity:"epic",price:150,desc:"裝備追加生命 +10，最多五次"}});DATA.loot.elite.push("blessingJewel","soulJewel");DATA.loot.boss.push("blessingJewel","soulJewel","lifeJewel");
 
-DATA.items.goldenBox={name:"黃金寶箱",type:"quest",rarity:"legendary",price:0,desc:"世界首領、黃金魔物、手動藏寶事件固定掉落，可重複取得。遠征活動中開啟，取得區域專屬掉落"};
+DATA.items.goldenBox={name:"黃金寶箱",type:"quest",rarity:"legendary",price:0,desc:"世界首領、黃金魔物、手動藏寶事件固定掉落，可重複取得。遠征活動中開啟，從目前區域裝備池等機率抽取一件卓越裝備"};
 
 // R7: complete the existing six-class advancement tree; retain original skills.
 [['ranger','windwarden','疾風遊俠','windBurst','疾風穿刺',null],['cleric','luminary','聖輝祭司','holyBurst','聖輝裁決','holy'],['assassin','nightblade','暗影刃客','shadowBurst','暗影裂擊',null],['summoner','soulkeeper','魂界使者','soulBurst','魂界爆發','arcane']].forEach(function(r){let c=DATA.classes.find(x=>x.id===r[0]);DATA.skills[r[3]]={name:r[4],icon:'✦',cost:24,cd:10,power:3.8,element:r[5],desc:'造成 380% 傷害。'};DATA.classes.push(Object.assign({},c,{id:r[1],parent:c.id,name:r[2],skills:c.skills.concat(r[3])}));});
@@ -106,6 +106,6 @@ DATA.sets.solar.classBonus={classId:'assassin',tiers:{2:{critDamage:.10},3:{life
 DATA.sets.kalima.classBonus={classId:'knight',tiers:{2:{atkPct:.04},3:{reflect:.05},4:{lifesteal:.03}}};
 
 // R190: material uses match actual workshop recipes.
-DATA.items.moonHerb.desc="混沌工坊：2 株與 4 金幣合成生命藥水。";
-DATA.items.livingBark.desc="混沌工坊：1 個與 4 金幣合成魔力藥水。";
+DATA.items.moonHerb.desc="混沌工坊：2 株與 4 金幣合成 2 瓶生命藥水。";
+DATA.items.livingBark.desc="混沌工坊：1 個與 4 金幣合成 2 瓶魔力藥水。";
 DATA.items.bossEmber.desc="混沌工坊：2 個、1 混沌結晶與 500 金幣合成生命寶石。";
