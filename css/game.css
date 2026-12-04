@@ -301,3 +301,9 @@ button{box-sizing:border-box;vertical-align:middle;text-align:center;line-height
 .topmeta .community-link:hover{background:#494fa0}.topmeta .community-link:focus-visible{outline:2px solid #e5c17e;outline-offset:2px}
 
 .transfer-qty{width:8ch;max-width:100%;min-width:0;box-sizing:border-box}
+
+.feature-guide-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(64px,auto);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.feature-guide-row small{display:block;color:var(--muted);overflow-wrap:anywhere}.feature-guide-row button{min-height:36px;white-space:normal}.feature-guide-row b{overflow-wrap:anywhere}#featureGuide summary{cursor:pointer;overflow-wrap:anywhere}@media(max-width:760px){.feature-guide-row button{min-height:44px}}
+
+/* R289: shared inventory controls, narrow-screen wrapping and aligned action rows. */
+.inv-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}.inv-tools>label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;max-width:100%}.inv-tools input,.inv-tools select{box-sizing:border-box;max-width:100%;min-height:34px}.inv-tools input[type=number]{width:8em}.inv-tools input[type=checkbox]{min-height:0}.batch-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}.batch-grid>button{min-height:36px}.quantity-actions{flex-wrap:wrap;min-width:0}.feature-guide-row{grid-template-columns:minmax(0,1fr) minmax(64px,104px)}.feature-guide-row>button{width:100%}.inv-section>h4{overflow-wrap:anywhere}
+@media(max-width:760px){.inv-tools>label{flex:1 1 100%}.inv-tools>button,.batch-grid>button{min-height:44px}.inv-tools input:not([type=checkbox]),.inv-tools select{min-height:44px}.quantity-actions label{flex-wrap:wrap}}
