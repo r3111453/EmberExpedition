@@ -56,7 +56,7 @@ for(const spec of [
 }
 
 // R4: original recipes inspired by MU's Chaos Machine and invitation crafting.
-Object.assign(DATA.items,{chaosCrystal:{name:'混沌結晶',type:'material',rarity:'rare',price:90,desc:'混沌工坊合成材料'},trialSeal:{name:'血色試煉入場券',type:'quest',rarity:'rare',price:0,desc:'用於召喚血色試煉守衛'},chaosBlade:{name:'混沌破曉刃',type:'weapon',slot:'武器',rarity:'epic',atk:28,price:450},chaosStaff:{name:'混沌星火杖',type:'weapon',slot:'武器',rarity:'epic',atk:20,int:8,price:450}});
+Object.assign(DATA.items,{survivorBadge:{name:'試煉徽記',type:'quest',rarity:'rare',price:0,desc:'怪物潮每日輪替挑戰取得，可在快捷服務兌換養成材料。'},chaosCrystal:{name:'混沌結晶',type:'material',rarity:'rare',price:90,desc:'混沌工坊合成材料'},trialSeal:{name:'血色試煉入場券',type:'quest',rarity:'rare',price:0,desc:'用於召喚血色試煉守衛'},chaosBlade:{name:'混沌破曉刃',type:'weapon',slot:'武器',rarity:'epic',atk:28,price:450},chaosStaff:{name:'混沌星火杖',type:'weapon',slot:'武器',rarity:'epic',atk:20,int:8,price:450}});
 DATA.loot.elite.push('chaosCrystal');DATA.loot.boss.push('chaosCrystal');
 
 Object.assign(DATA.items,{blessingJewel:{name:"祝福寶石",type:"material",rarity:"rare",price:100,desc:"+0 至 +5 裝備必成強化"},soulJewel:{name:"靈魂寶石",type:"material",rarity:"epic",price:150,desc:"+6 至 +11 裝備強化，70% 成功"},lifeJewel:{name:"生命寶石",type:"material",rarity:"epic",price:150,desc:"裝備追加生命 +10，最多五次"}});DATA.loot.elite.push("blessingJewel","soulJewel");DATA.loot.boss.push("blessingJewel","soulJewel","lifeJewel");
@@ -98,12 +98,12 @@ for(const [map,id,name,rarity,def,hp,atk,crit,price] of [
 
 // R161: class-oriented set synergies. Base set tiers remain available to every class.
 DATA.sets.iron.classBonus={classId:'knight',tiers:{2:{atkPct:.03},3:{defPct:.05}}};
-DATA.sets.moon.classBonus={classId:'ranger',tiers:{2:{crit:.03},3:{speedPct:.05}}};
-DATA.sets.frost.classBonus={classId:'wizard',tiers:{2:{magicPct:.04},3:{resistFreeze:.10}}};
+DATA.sets.moon.classBonus={classId:'ranger',tiers:{2:{crit:.03},3:{speedPct:.05,critDamage:.05}}};
+DATA.sets.frost.classBonus={classId:'wizard',tiers:{2:{magicPct:.04},3:{resistFreeze:.10,magicPct:.02}}};
 DATA.sets.crypt.classBonus={classId:'cleric',tiers:{2:{magicPct:.03},3:{resistPoison:.15}}};
-DATA.sets.astral.classBonus={classId:'summoner',tiers:{2:{magicPct:.04},3:{resistFreeze:.15}}};
-DATA.sets.solar.classBonus={classId:'assassin',tiers:{2:{critDamage:.10},3:{lifesteal:.02}}};
-DATA.sets.kalima.classBonus={classId:'knight',tiers:{2:{atkPct:.04},3:{reflect:.05},4:{lifesteal:.03}}};
+DATA.sets.astral.classBonus={classId:'summoner',tiers:{2:{magicPct:.04},3:{resistFreeze:.15,magicPct:.04}}};
+DATA.sets.solar.classBonus={classId:'assassin',tiers:{2:{critDamage:.10},3:{lifesteal:.02,speedPct:.04,crit:.02}}};
+DATA.sets.kalima.classBonus={classId:'knight',tiers:{2:{atkPct:.04},3:{reflect:.05,defPct:.05},4:{lifesteal:.03,atkPct:.03}}};
 
 // R190: material uses match actual workshop recipes.
 DATA.items.moonHerb.desc="混沌工坊：2 株與 4 金幣合成 2 瓶生命藥水。";
