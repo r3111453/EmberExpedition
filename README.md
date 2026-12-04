@@ -7,7 +7,7 @@
 - **立即遊玩：** https://r3111453.github.io/EmberExpedition/
 - **Discord 社群：** https://discord.gg/pMu4SHqDgN
 - **問題回報：** https://github.com/r3111453/EmberExpedition/issues
-- **目前版本：** v2.9 R259
+- **目前版本：** v2.9 R260
 - **作者署名：** 秋菟
 
 ## 主要內容
