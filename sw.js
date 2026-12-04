@@ -1,10 +1,10 @@
-/* Ember Expedition R275 service worker. */
+/* Ember Expedition R276 service worker. */
 'use strict';
-const CACHE_NAME = 'ember-expedition-static-r275';
+const CACHE_NAME = 'ember-expedition-static-r276';
 const APP_SHELL = ["./index.html","./wiki.html","./survivors.html","./tavern.html","./assets/favicon.png",
 "./css/game.css?v=62c752add9a83f35",
 "./js/data.js?v=6e8185c1c605c686",
-"./js/game.js?v=bfe510c2614a2378",
+"./js/game.js?v=2f7630ace4409b14",
 "./js/i18n.js?v=c6d70ae4a6efe026",
 "./js/register-sw.js?v=0982048cc595b65a",
 "./js/survivors.js?v=6e572b65bbeda981",
