@@ -1,13 +1,13 @@
-/* Ember Expedition R281 service worker. */
+/* Ember Expedition R284 service worker. */
 'use strict';
-const CACHE_NAME = 'ember-expedition-static-r281';
+const CACHE_NAME = 'ember-expedition-static-r284';
 const APP_SHELL = ["./index.html","./wiki.html","./survivors.html","./tavern.html","./assets/favicon.png",
-"./css/game.css?v=62c752add9a83f35",
+"./css/game.css?v=f599653d821a3dc3",
 "./js/data.js?v=6e8185c1c605c686",
-"./js/game.js?v=bff327d3ab694319",
+"./js/game.js?v=be692b15ece1f432",
 "./js/i18n.js?v=10f5e95b6176057b",
 "./js/register-sw.js?v=0982048cc595b65a",
-"./js/survivors.js?v=6e572b65bbeda981",
+"./js/survivors.js?v=8ff282b252fc1e12",
 "./js/wiki.js?v=a11e243bfc2da6b8",
 "./assets/emblem.jpg"];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL.map(path=>new Request(path,{cache: "reload"})))).then(()=>self.skipWaiting()));});
