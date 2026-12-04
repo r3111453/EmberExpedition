@@ -1,1 +1,0 @@
-const fs=require('node:fs'),c=require('node:crypto');const h=c.createHash('sha256').update(fs.readFileSync('js/game.js')).digest('hex').slice(0,16);for(const f of ['index.html','sw.js'])if(fs.existsSync(f))fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/js\/game\.js\?v=[a-f0-9]+/g,'js/game.js?v='+h));
