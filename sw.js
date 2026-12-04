@@ -1,6 +1,6 @@
-/* Ember Expedition R293 service worker. */
+/* Ember Expedition R294 service worker. */
 'use strict';
-const CACHE_NAME = 'ember-expedition-static-r293';
+const CACHE_NAME = 'ember-expedition-static-r294';
 const APP_SHELL = ["./index.html","./wiki.html","./survivors.html","./tavern.html","./assets/favicon.png",
 "./css/game.css?v=2680dad44fc40116",
 "./js/data.js?v=6e8185c1c605c686",
