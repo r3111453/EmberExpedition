@@ -340,3 +340,17 @@ button{box-sizing:border-box;vertical-align:middle;text-align:center;line-height
 /* R318: inset badge avoids clipping and layout shifts. */
 .action-reminder{position:relative}
 .action-reminder::after{content:"!";position:absolute;top:1px;right:1px;width:13px;height:13px;border-radius:50%;background:#b92e38;color:#fff;font:bold 10px/13px Arial,sans-serif;text-align:center;pointer-events:none;z-index:1;box-shadow:0 0 0 1px #20151a}
+
+/* R319: reserve badge clearance, even when inactive, without moving controls. */
+.tabs>button,.servicegrid>button,#dailyRewardOpen,#goldenOpen,[data-event],#featureGuide>summary{padding-inline-end:20px;min-width:0;overflow-wrap:anywhere;white-space:normal}
+.event-top-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}.event-top-actions>button{width:100%;min-height:36px;white-space:normal;overflow-wrap:anywhere}
+.event-difficulty{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}.event-difficulty select{min-width:0;max-width:100%;flex:1 1 180px}
+.modalhead h2{min-width:0;overflow-wrap:anywhere}.modalclose{flex-shrink:0}
+@media(max-width:480px){.event-top-actions>button,.event-difficulty select{min-height:44px}.event-difficulty select{flex-basis:100%;width:100%}}
+/* R321: reserve room for exploration badges on newly covered controls. */
+[data-discovery],[data-train],[data-action="rebirth"]{padding-inline-end:20px;min-width:0;overflow-wrap:anywhere;white-space:normal}
+/* R325: compact discovery status and consistent action alignment. */
+.feature-guide-row{align-items:center;min-width:0}.feature-guide-row>div{min-width:0}.feature-guide-row .discovery-status{font-weight:600;margin-top:2px}.discovery-status[data-status="untried"]{color:#e5b76d}.feature-guide-row>button{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}#featureGuideCount{font-size:.85em;overflow-wrap:anywhere}
+
+/* R329 */
+.feature-guide-filter{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0;min-width:0}.feature-guide-filter select{min-height:36px;max-width:100%;box-sizing:border-box;flex:1 1 100px}.feature-guide-filter span{overflow-wrap:anywhere}@media(max-width:760px){.feature-guide-filter select{min-height:44px}}
