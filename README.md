@@ -1,3 +1,11 @@
+## R273 — 史詩及傳說裝備交割
+
+開放史詩及傳說未強化裝備，保留浮動數值與最多三／四項一般詞綴（單項上限四／五）。沿用 EEG1 與 EEG2，保留特殊、套裝、強化及鎖定收藏保護。交易統計不重置。
+
+## R272 — 玩家貢獻紀念稱號
+
+新增五種純榮譽稱號，與戰鬥稱號獨立。管理者以交易識別碼審核授予（js/game.js 的 honorAwards），本版名單為空，未取得玩家識別碼，不自動授予。玩家可在收藏頁展示或卸下，成功切換計入 honorSelect；不影響戰力。舊存檔相容，統計不重置。離線存檔不具官方身分驗證能力。
+
 # 餘燼遠征 Ember Expedition
 
 **免費網頁 RPG｜懷舊打寶・角色養成・自動狩獵・離線收益**
@@ -7,7 +15,7 @@
 - **立即遊玩：** https://r3111453.github.io/EmberExpedition/
 - **Discord 社群：** https://discord.gg/pMu4SHqDgN
 - **問題回報：** https://github.com/r3111453/EmberExpedition/issues
-- **目前版本：** v2.9 R268
+- **目前版本：** v2.9 R273
 - **作者署名：** 秋菟
 
 [![餘燼遠征宣傳插畫](assets/social-preview.jpg)](https://r3111453.github.io/EmberExpedition/)
