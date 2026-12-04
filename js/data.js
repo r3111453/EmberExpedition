@@ -109,3 +109,13 @@ DATA.sets.kalima.classBonus={classId:'knight',tiers:{2:{atkPct:.04},3:{reflect:.
 DATA.items.moonHerb.desc="混沌工坊：2 株與 4 金幣合成 2 瓶生命藥水。";
 DATA.items.livingBark.desc="混沌工坊：1 個與 4 金幣合成 2 瓶魔力藥水。";
 DATA.items.bossEmber.desc="混沌工坊：2 個、1 混沌結晶與 500 金幣合成生命寶石。";
+
+// R342: two optional late-game boss-only sets; never added to generic pools.
+DATA.items.astralFocus={name:'星穹秘杖',type:'weapon',slot:'武器',rarity:'legendary',atk:125,int:12,mastery:10,price:5500};
+DATA.items.astralSigil={name:'星穹印記',type:'armor',slot:'飾品',rarity:'legendary',atk:24,int:8,mastery:8,price:3500};
+DATA.items.sunfang={name:'日蝕之牙',type:'weapon',slot:'武器',rarity:'legendary',atk:130,agi:12,crit:8,price:5500};
+DATA.items.sunseal={name:'日蝕護符',type:'armor',slot:'飾品',rarity:'legendary',atk:24,agi:8,crit:5,price:3500};
+DATA.sets.starward={name:'星穹',pieces:['astralFocus','astralSigil'],tiers:{2:{int:10,mastery:8}}};
+DATA.sets.eclipse={name:'日蝕',pieces:['sunfang','sunseal'],tiers:{2:{agi:10,crit:4}}};
+DATA.maps.find(m=>m.id==='tower').exclusiveGear=['astralFocus','astralSigil'];
+DATA.maps.find(m=>m.id==='desert').exclusiveGear=['sunfang','sunseal'];
