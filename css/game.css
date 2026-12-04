@@ -323,3 +323,20 @@ button{box-sizing:border-box;vertical-align:middle;text-align:center;line-height
 .refine-row .quantity-actions input{width:100%}.refine-row .quantity-actions small{grid-column:1/-1;grid-row:2;line-height:1.5}.refine-row .quantity-actions button{width:100%}
 .collection-group summary{overflow-wrap:anywhere}.collection-group small{overflow-wrap:anywhere}
 @media(max-width:760px){.refine-row{grid-template-columns:minmax(0,1fr)}.servicegrid>button,.refine-row .quantity-actions button{min-height:44px}}
+
+.lifetime-milestones{display:grid;gap:6px}.lifetime-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px;border:1px solid var(--line);border-radius:6px;align-items:center}.lifetime-row span,.lifetime-row small{min-width:0;overflow-wrap:anywhere}.lifetime-row b{text-align:right;font-variant-numeric:tabular-nums}.lifetime-row small,.lifetime-row progress{grid-column:1/-1}.lifetime-row progress{width:100%;height:8px;accent-color:var(--gold)}
+
+/* R313: long records, milestones and shared action controls. */
+.info-section,.collection-group,.lifetime-row,.refine-row{min-width:0;max-width:100%;box-sizing:border-box}
+.info-fields dt,.info-fields dd,.lifetime-row b{overflow-wrap:anywhere;min-width:0}
+.lifetime-row{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+.refine-row .quantity-actions>*{min-width:0;box-sizing:border-box;max-width:100%}
+.modalactions,.service-actions{flex-wrap:wrap;gap:6px}.modalactions>button,.service-actions>button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:480px){.info-fields{grid-template-columns:minmax(0,1fr);gap:2px}.info-fields dd{margin-bottom:7px}.lifetime-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.refine-row .quantity-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.refine-row .quantity-actions input{grid-column:1/-1}.refine-row .quantity-actions small{grid-row:auto}}
+
+/* R316: compact record categories */
+.record-category,.record-build-group{min-width:0;margin:4px 0;padding:6px 8px}.record-category>summary,.record-build-group>summary{overflow-wrap:anywhere;line-height:1.45}.record-category .info-fields{margin:6px 0}.record-build-group{padding-inline:6px}
+
+/* R318: inset badge avoids clipping and layout shifts. */
+.action-reminder{position:relative}
+.action-reminder::after{content:"!";position:absolute;top:1px;right:1px;width:13px;height:13px;border-radius:50%;background:#b92e38;color:#fff;font:bold 10px/13px Arial,sans-serif;text-align:center;pointer-events:none;z-index:1;box-shadow:0 0 0 1px #20151a}
