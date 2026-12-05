@@ -1,1 +1,33 @@
-{"series": "2.9", "build": 445, "summary": "裝備詞綴品質分級", "pages": {"main": {"build": 445, "summary": "裝備詞綴品質分級", "summaryEn": "Equipment affix quality grades"}, "tavern": {"build": 445, "summary": "裝備詞綴品質分級", "summaryEn": "Equipment affix quality grades"}, "survivors": {"build": 445, "summary": "裝備詞綴品質分級", "summaryEn": "Equipment affix quality grades"}, "wiki": {"build": 445, "summary": "裝備詞綴品質分級", "summaryEn": "Equipment affix quality grades"}, "recovery": {"build": 445, "summary": "裝備詞綴品質分級", "summaryEn": "Equipment affix quality grades"}}, "summaryEn": "Equipment affix quality grades"}
+{
+  "series": "2.9",
+  "build": 451,
+  "summary": "長期輪迴養成擴充",
+  "pages": {
+    "main": {
+      "build": 451,
+      "summary": "長期輪迴養成擴充",
+      "summaryEn": "Long-term rebirth progression"
+    },
+    "tavern": {
+      "build": 451,
+      "summary": "長期輪迴養成擴充",
+      "summaryEn": "Long-term rebirth progression"
+    },
+    "survivors": {
+      "build": 451,
+      "summary": "長期輪迴養成擴充",
+      "summaryEn": "Long-term rebirth progression"
+    },
+    "wiki": {
+      "build": 451,
+      "summary": "長期輪迴養成擴充",
+      "summaryEn": "Long-term rebirth progression"
+    },
+    "recovery": {
+      "build": 451,
+      "summary": "長期輪迴養成擴充",
+      "summaryEn": "Long-term rebirth progression"
+    }
+  },
+  "summaryEn": "Long-term rebirth progression"
+}

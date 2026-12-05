@@ -151,3 +151,15 @@ for(const [cls,name,stat,bonus] of [
 }
 
 Object.assign(DATA.items,{tideShard:{name:"魔潮碎晶",type:"material",rarity:"rare",price:0,desc:"無盡魔潮每10波首領掉落（100波起2件，500波起3件）；Lv.100材料提煉使用。"},tideCore:{name:"魔潮核心",type:"material",rarity:"epic",price:0,desc:"無盡魔潮每50波首領掉落（500波起2件），百波首次突破額外獎勵；Lv.100材料提煉使用。"}});
+
+// R448: independent activity-exclusive equipment; never added to general loot pools.
+DATA.activityGear={dungeon:['expeditionGuardRing','expeditionScoutPendant'],arena:['arenaValorRing'],castle:['castleWardPendant'],kalima:['kalimaEchoRing'],abyssExpedition:['abyssOathPendant'],endless:['tideResolveRing']};
+for(const [id,name,slot,rarity,stats,source] of [
+ ['expeditionGuardRing','遠征守衛之戒','戒指','epic',{def:12,vit:5,hp:45},'隨機遠征副本'],
+ ['expeditionScoutPendant','遠征斥候墜飾','項鍊','epic',{atk:12,agi:5,crit:3},'隨機遠征副本'],
+ ['arenaValorRing','競技勇氣之戒','戒指','epic',{atk:14,str:5},'惡魔廣場'],
+ ['castleWardPendant','血城守護墜飾','項鍊','epic',{def:14,hp:60},'血色城堡'],
+ ['kalimaEchoRing','卡利瑪回響之戒','戒指','legendary',{int:8,mastery:5,mp:70},'卡利瑪'],
+ ['abyssOathPendant','深淵誓約墜飾','項鍊','legendary',{def:22,hp:100,mastery:6},'深淵遠征'],
+ ['tideResolveRing','魔潮堅毅之戒','戒指','legendary',{vit:8,def:18,hp:80},'無盡魔潮']
+]) DATA.items[id]={name,type:'armor',slot:'飾品',rarity,...stats,price:1200,desc:source+'專屬掉落'};
