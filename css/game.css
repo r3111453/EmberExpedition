@@ -360,3 +360,18 @@ button,select,input{box-sizing:border-box;max-width:100%}button{overflow-wrap:an
 
 /* R365: visible paired score controls */
 .hunt-score-panel{margin:12px 0;padding:12px;border:1px solid #746044;border-radius:8px;min-width:0}.hunt-score-panel h4{margin:0 0 8px}.hunt-score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hunt-score-grid label{display:flex!important;flex-direction:column;align-items:stretch;gap:6px;min-width:0;margin:0}.hunt-score-grid input{width:100%!important;min-width:0;max-width:100%;box-sizing:border-box}.hunt-score-panel p{margin:8px 0 0}.modal #huntSaveFeedback:not(:empty){color:#ffb6a4} @media(max-width:480px){.hunt-score-grid{grid-template-columns:1fr}}
+
+/* R367: shared score batch controls */
+.score-tools label{flex:1 1 145px}.score-tools label input{flex:1 1 80px;width:8em}.score-tools>button{flex:0 1 auto}@media(max-width:480px){.score-tools>button{flex:1 1 100%}}
+
+/* R373: native collapsible groups, keep controls and status accessible. */
+.fold-section{min-width:0;max-width:100%}
+.fold-section>summary{cursor:pointer;color:var(--gold2);font-weight:700;font-size:13px;line-height:1.5;padding:8px 4px;overflow-wrap:anywhere;list-style-position:inside;border-bottom:1px solid var(--line)}
+.fold-section>summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.fold-section[open]>summary{margin-bottom:8px}
+.control-fold{grid-column:1/-1}
+.control-fold>summary .live{float:right}
+#statGrid .stat-fold{grid-column:1/-1}
+.stat-fold-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.stat-fold-grid>p{grid-column:1/-1;margin:4px 0}
+@media(min-width:761px) and (max-width:1050px){.control-fold[open]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.control-fold>summary{grid-column:1/-1}}
