@@ -119,3 +119,15 @@ DATA.sets.starward={name:'星穹',pieces:['astralFocus','astralSigil'],tiers:{2:
 DATA.sets.eclipse={name:'日蝕',pieces:['sunfang','sunseal'],tiers:{2:{agi:10,crit:4}}};
 DATA.maps.find(m=>m.id==='tower').exclusiveGear=['astralFocus','astralSigil'];
 DATA.maps.find(m=>m.id==='desert').exclusiveGear=['sunfang','sunseal'];
+
+// R393: independent endgame drop pool; never included in ordinary pools.
+DATA.divineGear=["divineBlade","divineStaff","divineArmor","divineSeal"];
+Object.assign(DATA.items,{divineBlade:{name:"神聖裁決之刃",type:"weapon",slot:"武器",rarity:"divine",atk:155,str:12,crit:9,price:7000,bound:true},divineStaff:{name:"神聖星輝法杖",type:"weapon",slot:"武器",rarity:"divine",atk:145,int:16,mastery:12,price:7000,bound:true},divineArmor:{name:"神聖守誓鎧甲",type:"armor",slot:"盔甲",rarity:"divine",def:74,hp:200,price:7000,bound:true},divineSeal:{name:"神聖永恆印記",type:"armor",slot:"飾品",rarity:"divine",atk:35,crit:9,mastery:10,price:7000,bound:true}});
+// R394: terminal region; divine items remain outside normal and box pools.
+Object.assign(DATA.monsters,{sanctumWatcher:['聖域巡守',120,18000,650,360,'普通','♜',6500,'holy'],sanctumHunter:['星輝獵手',125,26000,820,440,'強力','🏹',8500,'arcane'],sanctumJudge:['裁決使徒',130,38000,1050,550,'精英','⚔',11000,'fire'],sanctumWarden:['永恆守衛',135,52000,1300,700,'精英','🛡',14000,'holy'],divineGuardian:['神聖守護者',145,350000,2200,1100,'首領','☼',45000,'holy']});
+Object.assign(DATA.items,{sanctumSword:{name:'聖域誓約劍',type:'weapon',slot:'武器',rarity:'legendary',atk:135,str:9,price:4800},sanctumArmor:{name:'聖域護甲',type:'armor',slot:'盔甲',rarity:'legendary',def:60,hp:180,price:4500},sanctumPendant:{name:'聖域墜飾',type:'armor',slot:'飾品',rarity:'legendary',atk:31,crit:7,price:4500},sanctumShard:{name:'聖域碎晶',type:'material',price:650,desc:'混沌工坊：30 碎晶、5 核心及 30,000 金幣合成元素卷軸。'},sanctumCore:{name:'聖域核心',type:'material',price:1000,desc:'混沌工坊：30 碎晶、5 核心及 30,000 金幣合成元素卷軸。'},divineHelm:{name:'神聖晨星頭盔',type:'armor',slot:'頭盔',rarity:'divine',def:55,hp:100,price:7000,bound:true},divineBoots:{name:'神聖逐光長靴',type:'armor',slot:'鞋子',rarity:'divine',def:48,agi:14,price:7000,bound:true}});
+DATA.maps.push({id:'sanctum',name:'神聖領域',level:122,desc:'Lv.120 終局領域，守衛具有強化異常攻擊。',terrain:'tower',monsters:['sanctumWatcher','sanctumHunter','sanctumJudge','sanctumWarden'],boss:'divineGuardian',drops:['sanctumSword','sanctumArmor','sanctumPendant','sanctumShard','sanctumCore'],regionalGear:['sanctumArmor','sanctumPendant']});
+DATA.sanctumDivineGear=[...DATA.divineGear,'divineHelm','divineBoots'];
+
+// R395: shared divine armor set, compatible with either weapon and all classes.
+DATA.sets.divineOath={name:'神聖誓約',pieces:['divineArmor','divineSeal','divineHelm','divineBoots'],tiers:{2:{def:12,hp:80},3:{mastery:6},4:{atk:18,def:12,hp:120}}};
