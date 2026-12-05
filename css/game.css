@@ -385,3 +385,5 @@ html[lang="en"] :is(.topbar,.score-tools){flex-wrap:wrap}
 .compensation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.compensation-choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:6px;min-width:0;cursor:pointer}.compensation-choice span{min-width:0;overflow-wrap:anywhere}.compensation-choice strong{display:block;color:var(--gold2)}.compensation-choice:has(input:checked){border-color:var(--gold)}@media(max-width:480px){.compensation-grid{grid-template-columns:1fr}}
 
 .rarity-divine{color:#fff0b0!important;text-shadow:0 0 5px #a67d35;overflow-wrap:anywhere}
+
+.comp-owned{display:block;font-size:.78rem;line-height:1.45;overflow-wrap:anywhere}.compensation-choice{align-items:flex-start}.compensation-choice input{flex-shrink:0;margin-top:4px}
