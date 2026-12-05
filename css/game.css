@@ -357,3 +357,6 @@ button{box-sizing:border-box;vertical-align:middle;text-align:center;line-height
 
 /* R360: shared overflow and control alignment safeguards */
 button,select,input{box-sizing:border-box;max-width:100%}button{overflow-wrap:anywhere} .modalhead,.event-top-actions,.feature-guide-row,.feature-guide-filter{min-width:0} .modalhead h2{white-space:normal} .event-top-actions>button{height:auto;align-self:stretch} @media(max-width:480px){.modalhead h2{font-size:clamp(1rem,4vw,1.25rem)}.feature-guide-row>div{overflow-wrap:anywhere}}
+
+/* R365: visible paired score controls */
+.hunt-score-panel{margin:12px 0;padding:12px;border:1px solid #746044;border-radius:8px;min-width:0}.hunt-score-panel h4{margin:0 0 8px}.hunt-score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hunt-score-grid label{display:flex!important;flex-direction:column;align-items:stretch;gap:6px;min-width:0;margin:0}.hunt-score-grid input{width:100%!important;min-width:0;max-width:100%;box-sizing:border-box}.hunt-score-panel p{margin:8px 0 0}.modal #huntSaveFeedback:not(:empty){color:#ffb6a4} @media(max-width:480px){.hunt-score-grid{grid-template-columns:1fr}}
