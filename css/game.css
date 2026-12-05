@@ -375,3 +375,9 @@ button,select,input{box-sizing:border-box;max-width:100%}button{overflow-wrap:an
 .stat-fold-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .stat-fold-grid>p{grid-column:1/-1;margin:4px 0}
 @media(min-width:761px) and (max-width:1050px){.control-fold[open]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.control-fold>summary{grid-column:1/-1}}
+/* R388: English controls wrap without changing Chinese layout. */
+html[lang="en"] :is(.topbar,.sideactions,.servicegrid,.rightfooter,.tabs,.paneltitle,.itemrow,.manage-row,.score-tools,.modalhead){min-width:0;overflow-wrap:anywhere}
+html[lang="en"] :is(.sideactions,.servicegrid,.rightfooter,.tabs) > button{min-width:0;white-space:normal;height:auto;min-height:36px;line-height:1.3;align-self:stretch}
+html[lang="en"] :is(.itemrow,.manage-row,.paneltitle,.modalhead) > *{min-width:0;overflow-wrap:anywhere}
+html[lang="en"] :is(.topbar,.score-tools){flex-wrap:wrap}
+@media(max-width:760px){html[lang="en"] :is(.sideactions,.servicegrid,.rightfooter,.tabs) > button{min-height:44px}}
