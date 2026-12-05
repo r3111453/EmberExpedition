@@ -1,33 +1,33 @@
 {
   "series": "2.9",
-  "build": 451,
-  "summary": "長期輪迴養成擴充",
+  "build": 453,
+  "summary": "全局整合及驗收",
   "pages": {
     "main": {
-      "build": 451,
-      "summary": "長期輪迴養成擴充",
-      "summaryEn": "Long-term rebirth progression"
+      "build": 453,
+      "summary": "全局整合及驗收",
+      "summaryEn": "Integration and regression checks"
     },
     "tavern": {
-      "build": 451,
-      "summary": "長期輪迴養成擴充",
-      "summaryEn": "Long-term rebirth progression"
+      "build": 453,
+      "summary": "全局整合及驗收",
+      "summaryEn": "Integration and regression checks"
     },
     "survivors": {
-      "build": 451,
-      "summary": "長期輪迴養成擴充",
-      "summaryEn": "Long-term rebirth progression"
+      "build": 453,
+      "summary": "全局整合及驗收",
+      "summaryEn": "Integration and regression checks"
     },
     "wiki": {
-      "build": 451,
-      "summary": "長期輪迴養成擴充",
-      "summaryEn": "Long-term rebirth progression"
+      "build": 453,
+      "summary": "全局整合及驗收",
+      "summaryEn": "Integration and regression checks"
     },
     "recovery": {
-      "build": 451,
-      "summary": "長期輪迴養成擴充",
-      "summaryEn": "Long-term rebirth progression"
+      "build": 453,
+      "summary": "全局整合及驗收",
+      "summaryEn": "Integration and regression checks"
     }
   },
-  "summaryEn": "Long-term rebirth progression"
+  "summaryEn": "Integration and regression checks"
 }

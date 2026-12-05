@@ -387,3 +387,10 @@ html[lang="en"] :is(.topbar,.score-tools){flex-wrap:wrap}
 .rarity-divine{color:#fff0b0!important;text-shadow:0 0 5px #a67d35;overflow-wrap:anywhere}
 
 .comp-owned{display:block;font-size:.78rem;line-height:1.45;overflow-wrap:anywhere}.compensation-choice{align-items:flex-start}.compensation-choice input{flex-shrink:0;margin-top:4px}
+
+/* R453: shared modal controls, wrap long labels without clipping. */
+.modal .quicklinks{align-items:stretch;min-width:0;max-width:100%}
+.modal .quicklinks>button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:36px;align-self:stretch}
+.modal .quicklinks>label{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.modal .quicklinks select{max-width:100%}
+@media(max-width:480px){.modal .quicklinks>button{flex:1 1 130px;min-height:44px}}
