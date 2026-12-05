@@ -131,3 +131,23 @@ DATA.sanctumDivineGear=[...DATA.divineGear,'divineHelm','divineBoots'];
 
 // R395: shared divine armor set, compatible with either weapon and all classes.
 DATA.sets.divineOath={name:'神聖誓約',pieces:['divineArmor','divineSeal','divineHelm','divineBoots'],tiers:{2:{def:12,hp:80},3:{mastery:6},4:{atk:18,def:12,hp:120}}};
+
+// R439: independent class sets; existing item definitions remain unchanged.
+DATA.classRelicGear=[];
+for(const [cls,name,stat,bonus] of [
+ ['knight','誓盾','str',{defPct:.08,reflect:.03}],
+ ['wizard','星焰','int',{magicPct:.09,resistFreeze:.10}],
+ ['ranger','逐風','agi',{speedPct:.07,crit:.04}],
+ ['cleric','聖光','spi',{magicPct:.05,resistPoison:.15}],
+ ['assassin','夜刃','agi',{critDamage:.12,lifesteal:.02}],
+ ['summoner','幽契','int',{magicPct:.07,resistBurn:.10}]
+]){
+ const id='relic_'+cls,pieces=[];
+ for(const [suffix,slot,label,def,hp] of [['Helm','頭盔','冠',28,90],['Armor','盔甲','鎧',48,150],['Boots','鞋子','靴',24,80]]){
+  const key=id+suffix;pieces.push(key);DATA.classRelicGear.push(key);
+  DATA.items[key]={name:name+label,type:'armor',slot,rarity:'legendary',def,hp,[stat]:8,price:2800,desc:'Lv.100 野外區域首領專屬池；職業套裝。'};
+ }
+ DATA.sets[id]={name:name+'套裝',pieces,tiers:{2:{hp:60},3:{def:12}},classBonus:{classId:cls,tiers:{2:{[Object.keys(bonus)[0]]:bonus[Object.keys(bonus)[0]]/2},3:bonus}}};
+}
+
+Object.assign(DATA.items,{tideShard:{name:"魔潮碎晶",type:"material",rarity:"rare",price:0,desc:"無盡魔潮每10波首領掉落（100波起2件，500波起3件）；Lv.100材料提煉使用。"},tideCore:{name:"魔潮核心",type:"material",rarity:"epic",price:0,desc:"無盡魔潮每50波首領掉落（500波起2件），百波首次突破額外獎勵；Lv.100材料提煉使用。"}});
