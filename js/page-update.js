@@ -1,5 +1,5 @@
 (function(){'use strict';
-const BUILD=397;
+const BUILD=399;
 function pageRelease(v,page,build=BUILD){if(!v||v.series!=='2.9'||!Number.isInteger(v.build)||v.build<=build||v.build>100000)return null;const p=v.pages&&v.pages[page];if(!p||!Number.isInteger(p.build)||p.build<=build||p.build>v.build)return null;return {build:v.build,...(typeof p.summaryEn==='string'?{summaryEn:p.summaryEn.slice(0,80)}:{}),summary:typeof p.summary==='string'?p.summary.replace(/\s+/g,' ').trim().slice(0,80):'功能改善'};}
 if(typeof module!=='undefined'&&module.exports){module.exports={pageRelease,BUILD};return;}
 window.emberPageRelease=pageRelease;
