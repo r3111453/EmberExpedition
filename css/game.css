@@ -354,3 +354,6 @@ button{box-sizing:border-box;vertical-align:middle;text-align:center;line-height
 
 /* R329 */
 .feature-guide-filter{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0;min-width:0}.feature-guide-filter select{min-height:36px;max-width:100%;box-sizing:border-box;flex:1 1 100px}.feature-guide-filter span{overflow-wrap:anywhere}@media(max-width:760px){.feature-guide-filter select{min-height:44px}}
+
+/* R360: shared overflow and control alignment safeguards */
+button,select,input{box-sizing:border-box;max-width:100%}button{overflow-wrap:anywhere} .modalhead,.event-top-actions,.feature-guide-row,.feature-guide-filter{min-width:0} .modalhead h2{white-space:normal} .event-top-actions>button{height:auto;align-self:stretch} @media(max-width:480px){.modalhead h2{font-size:clamp(1rem,4vw,1.25rem)}.feature-guide-row>div{overflow-wrap:anywhere}}
