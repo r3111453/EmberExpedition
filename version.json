@@ -1,22 +1,22 @@
 {
   "series": "2.9",
-  "build": 536,
-  "summary": "小遊戲歷史戰績與分享卡",
+  "build": 550,
+  "summary": "收藏與展示設定備份",
   "pages": {
     "main": {
-      "build": 536,
-      "summary": "小遊戲歷史戰績與分享卡",
-      "summaryEn": "Minigame career and share cards"
+      "build": 550,
+      "summary": "收藏與展示設定備份",
+      "summaryEn": "Collection and display settings backup"
     },
     "tavern": {
-      "build": 536,
-      "summary": "小遊戲歷史戰績與分享卡",
-      "summaryEn": "Minigame career and share cards"
+      "build": 550,
+      "summary": "收藏與展示設定備份",
+      "summaryEn": "Collection and display settings backup"
     },
     "survivors": {
-      "build": 536,
-      "summary": "小遊戲歷史戰績與分享卡",
-      "summaryEn": "Minigame career and share cards"
+      "build": 550,
+      "summary": "收藏與展示設定備份",
+      "summaryEn": "Collection and display settings backup"
     },
     "wiki": {
       "build": 458,
@@ -29,5 +29,5 @@
       "summaryEn": "Split backup recovery export"
     }
   },
-  "summaryEn": "Regional boss mastery damage bonus"
+  "summaryEn": "Collection and display settings backup"
 }
