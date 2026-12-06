@@ -1,6 +1,6 @@
 (function(){'use strict';
-const BUILD=477;
-function pageRelease(v,page,build=BUILD){if(!v||v.series!=='2.9'||!Number.isInteger(v.build)||v.build<=build||v.build>100000)return null;const p=v.pages&&v.pages[page];if(!p||!Number.isInteger(p.build)||p.build<=build||p.build>v.build)return null;return {build:v.build,...(typeof p.summaryEn==='string'?{summaryEn:p.summaryEn.slice(0,80)}:{}),summary:typeof p.summary==='string'?p.summary.replace(/\s+/g,' ').trim().slice(0,80):'功能改善'};}
+const BUILD=478;
+function pageRelease(v,page,build=BUILD){if(!v||v.series!=='2.9'||!Number.isInteger(v.build)||v.build<=build||v.build>100000)return null;const p=v.pages&&v.pages[page];if(!p||!Number.isInteger(p.build)||p.build>v.build||p.build<1)return null;const info=p.build>build?p:v;return {build:v.build,...(typeof info.summaryEn==='string'?{summaryEn:info.summaryEn.slice(0,80)}:{}),summary:typeof info.summary==='string'?info.summary.replace(/\s+/g,' ').trim().slice(0,80):'功能改善'};}
 if(typeof module!=='undefined'&&module.exports){module.exports={pageRelease,BUILD};return;}
 window.emberPageRelease=pageRelease;
 const en=()=>document.documentElement.lang==='en';const tr=(zh,eng)=>en()?eng:zh;const page=document.body.dataset.releasePage;if(!page)return;
