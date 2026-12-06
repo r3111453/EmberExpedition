@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 554,
-  "summary": "戰績分享精簡",
+  "build": 559,
+  "summary": "精簡社群入口、普攻元素狩獵評估",
   "pages": {
     "main": {
-      "build": 554,
-      "summary": "戰績分享精簡",
-      "summaryEn": "Simplified career sharing"
+      "build": 559,
+      "summary": "精簡社群入口、普攻元素狩獵評估",
+      "summaryEn": "Simplified community navigation and elemental hunting estimates"
     },
     "tavern": {
       "build": 554,
@@ -39,5 +39,5 @@
       "summaryEn": "Simplified career sharing"
     }
   },
-  "summaryEn": "Discord-only community"
+  "summaryEn": "Smart map estimates account for accuracy, critical hits and leech"
 }
