@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 514,
-  "summary": "智慧狩獵即時評估",
+  "build": 515,
+  "summary": "背景狩獵零擊殺修正",
   "pages": {
     "main": {
-      "build": 514,
-      "summary": "智慧狩獵即時評估",
-      "summaryEn": "Smart hunting reassessment"
+      "build": 515,
+      "summary": "背景狩獵零擊殺修正",
+      "summaryEn": "Background hunting zero-kill fix"
     },
     "tavern": {
       "build": 453,
@@ -29,5 +29,5 @@
       "summaryEn": "Split backup recovery export"
     }
   },
-  "summaryEn": "Smart hunting reassessment"
+  "summaryEn": "Background hunting zero-kill fix"
 }
