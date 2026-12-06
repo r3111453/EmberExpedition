@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 561,
-  "summary": "智慧選圖參考歷史狩獵效率",
+  "build": 563,
+  "summary": "遠征路線與回歸指引",
   "pages": {
     "main": {
-      "build": 561,
-      "summary": "智慧選圖參考歷史狩獵效率",
-      "summaryEn": "Smart hunting uses historical efficiency"
+      "build": 563,
+      "summary": "遠征路線與回歸指引",
+      "summaryEn": "Expedition goals and returning-player guide"
     },
     "tavern": {
       "build": 554,
@@ -39,5 +39,5 @@
       "summaryEn": "Simplified career sharing"
     }
   },
-  "summaryEn": "Smart hunting uses historical efficiency"
+  "summaryEn": "Expedition goals and returning-player guide"
 }
