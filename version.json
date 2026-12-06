@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 505,
-  "summary": "大型待補領稀疏字典編碼",
+  "build": 508,
+  "summary": "存檔交易準備與提交分離",
   "pages": {
     "main": {
-      "build": 505,
-      "summary": "大型待補領稀疏字典編碼",
-      "summaryEn": "Sparse dictionary encoding for large pending loot"
+      "build": 508,
+      "summary": "存檔交易準備與提交分離",
+      "summaryEn": "Save transaction prepare and commit separation"
     },
     "tavern": {
       "build": 453,
@@ -24,10 +24,10 @@
       "summaryEn": "Regional boss equipment"
     },
     "recovery": {
-      "build": 456,
-      "summary": "存檔救援與進階狩獵",
-      "summaryEn": "Save recovery and veteran hunting"
+      "build": 506,
+      "summary": "獨立待補領備份救援匯出",
+      "summaryEn": "Split backup recovery export"
     }
   },
-  "summaryEn": "Reduce duplicate split-save validation"
+  "summaryEn": "Quota archive post-commit verification"
 }

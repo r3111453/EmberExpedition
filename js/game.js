@@ -1692,6 +1692,9 @@ async function relieveSaveQuota(slot,main,backup){
  try{const keys=characterStorageKeys(slot);const validated=validateSave(JSON.parse(backup));db=await openMirror();
  const entry={raw:backup,revision:validated.saveRevision,at:Date.now(),slot,digest:importDigest(backup)};
  await new Promise((resolve,reject)=>{const tx=db.transaction('snapshots','readwrite'),os=tx.objectStore('snapshots'),key=mirrorSlotKey(slot)+'-quota-archive-'+entry.digest.replace(':','-');const prior=os.get(key);prior.onsuccess=()=>{if(prior.result&&prior.result.raw!==backup){tx.abort();return}os.put(entry,key);const r=os.get(key);r.onsuccess=()=>{if(!verifiedArchiveEntry(r.result,entry))tx.abort()}};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('archive aborted'))});
+ // Verify the committed archive in a separate transaction before freeing local capacity.
+ const committed=await new Promise((resolve,reject)=>{const tx=db.transaction('snapshots','readonly'),r=tx.objectStore('snapshots').get(mirrorSlotKey(slot)+'-quota-archive-'+entry.digest.replace(':','-'));let value;r.onsuccess=()=>{value=r.result};tx.oncomplete=()=>resolve(value);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('archive read aborted'))});
+ if(!verifiedArchiveEntry(committed,entry))return false;
  if(!mainWritable||activeSlot!==slot||!recoveryLockValid()||localStorage.getItem(keys.main)!==main||localStorage.getItem(keys.backup)!==backup)return false;
  localStorage.removeItem(keys.backup);addLog('舊備份已安全移至 IndexedDB。','good');return true;
  }catch(e){return false}finally{if(db)db.close();quotaReliefBusy=false}
@@ -1809,7 +1812,7 @@ function recoverReceipts(store){
   return store.getItem(RECEIPT_JOURNAL)===null;
  }catch(e){return false;}
 }
-function writeMainWithReceipts(store,slot,before,after,next,{strictBackup=false}={}){
+function prepareSaveTransaction(store,slot,before,after,next,{strictBackup=false}={}){
  const keys=characterStorageKeys(slot),key=receiptKey(slot),oldBackup=store.getItem(keys.backup),previous=store.getItem(key);
  const record=parseReceipt(previous),evidence=[];let mainValid=false;
  for(const raw of [before,oldBackup]){
@@ -1822,6 +1825,11 @@ function writeMainWithReceipts(store,slot,before,after,next,{strictBackup=false}
  const receipt=JSON.stringify({version:1,created:next.created,...mergeReceipts(record,...evidence,next)});
  parseReceipt(receipt);
  if(store.getItem(keys.main)!==before)throw saveConflictError();
+ return {slot,keys,before,after,oldBackup,previous,receipt,mainValid,strictBackup};
+}
+function commitSaveTransaction(store,plan){
+ const {slot,keys,before,after,oldBackup,previous,receipt,mainValid,strictBackup}=plan;
+ if(store.getItem(keys.main)!==before||store.getItem(keys.backup)!==oldBackup||store.getItem(receiptKey(slot))!==previous||store.getItem(RECEIPT_JOURNAL)!==null)throw saveConflictError();
  if(receipt!==previous){
   const journal=JSON.stringify({version:1,slot,before:saveFingerprint(before),after:saveFingerprint(after),previous,next:receipt});
   store.setItem(RECEIPT_JOURNAL,journal);
@@ -1847,6 +1855,9 @@ function writeMainWithReceipts(store,slot,before,after,next,{strictBackup=false}
   // Keep local backup when small; do not recreate a large duplicate after quota relief.
   if(oldBackup!==null||before.length<512*1024)store.setItem(keys.backup,before);
  }catch(e){}
+}
+function writeMainWithReceipts(store,slot,before,after,next,options){
+ return commitSaveTransaction(store,prepareSaveTransaction(store,slot,before,after,next,options));
 }
 function accountRewardGuard(){
  try{
@@ -2222,7 +2233,7 @@ function backgroundCatchup(){
 }
 function offlineProgress(backgroundSeconds=null){if(!state)return;if(state.bossRoom){delete state.bossRoom;state.inCamp=true;bossRoomReadyAt=0;saveGame(false);return false}if(backgroundSeconds===null&&activeSlot!==1&&!offlineSlotEligible(localStorage,activeSlot,state,now()))return;let policy=offlinePolicy();if(!policy.enabled)return;let totalElapsed=backgroundSeconds===null?Math.max(0,(now()-offlineStart(state,now(),onlineMarkers()))/1000):Math.max(0,backgroundSeconds),elapsed=Math.min(policy.hours*3600,totalElapsed);if(elapsed<60)return;let h=state.hero,m=currentMap(),p=playerStats(),scale=fieldHuntProfile(m,fieldMonsterScale(h.level,m.level)),rows=m.monsters.map(id=>({id,d:DATA.monsters[id]})),before=JSON.stringify(state),kills=0,exp=0,gold=0,lootRows=[],used={},stopped=false,died=false;trackMaterialHunt(m.id,'offlineSeconds',Math.floor(elapsed));for(let {id,d} of rows){let damage=Math.max(1,Math.max(p.atk,p.magic)-d[4]),seconds=Math.max(8,Math.ceil(d[2]*scale.hp/damage)*2),risk=Math.max(1,d[3]*scale.atk-p.def);if(h.hp<=0||(policy.safe&&risk*seconds/2>h.maxHp*.65))continue;let planned=Math.floor(elapsed*.4/rows.length/seconds),n=offlineSurvival(h,Math.ceil(risk*seconds/2),planned,used,policy.safe);if(h.hp===0)died=true;if(n<planned)stopped=true;lootRows.push({id,d,n});kills+=n;const rewardExp=fieldHuntExperience(d[7],scale);exp+=n*rewardExp;gold+=n*killGold(rewardExp);state.quests.kills[id]=(state.quests.kills[id]||0)+n;if(stopped)break}if(!kills){if(died)applyOfflineDeath(h);state.offlineSummary={background:backgroundSeconds!==null,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,map:m.name,kills:0,exp:0,gold:0,potions:used,hp:h.hp,died,reason:died?'冒險狩獵死亡，已返回營地。':stopped?'補給不足，已停止狩獵。':'時間或戰力不足。'};if(!saveGame(false)){restoreStateSnapshot(JSON.parse(before));return}return true}let totals=()=>{let gear=0,materials=0,pending=0;for(let e of [...state.inventory,...(state.pendingLoot||[]),...(state.materialVault||[])]){if(DATA.items[e.item].slot)gear+=e.qty;else if(DATA.items[e.item].type==='material')materials+=e.qty}for(let e of state.pendingLoot||[])pending+=e.qty;return {gear,materials,pending}};migrateUsage(state);let initial=totals(),sold=huntStats().sold,skipped=huntStats().skipped,saleGold=huntStats().gold,dismantled=(state.usageStats?.counts?.autoDismantleGear||0),lootKills=0;let allocation=offlineLootAllocation(lootRows);for(let [idx,{id,d,n}] of lootRows.entries()){let count=allocation[idx];for(let i=0;i<count;i++){rollLoot({id,name:d[0],rank:d[5],boss:false,huntTier:scale.tier},true);lootKills++}}let end=totals(),lootSummary={lootKills,gear:end.gear-initial.gear,materials:end.materials-initial.materials,pending:end.pending-initial.pending,sold:huntStats().sold-sold,skipped:huntStats().skipped-skipped,saleGold:huntStats().gold-saleGold,dismantled:(state.usageStats?.counts?.autoDismantleGear||0)-dismantled};h.exp+=exp;goldChange((gold),'offline');h.kills+=kills;recordWeeklyExpedition('hunt',m.id,kills);recordQuestKill(kills);levelUp();if(died)applyOfflineDeath(h);usageAdd('offlineClaim');state.offlineSummary={background:backgroundSeconds!==null,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,map:m.name,kills,exp,gold,potions:used,hp:h.hp,died,reason:died?'冒險狩獵死亡，已返回營地。':stopped?'補給不足，已停止狩獵。':'',...lootSummary};if(!saveGame(false)){restoreStateSnapshot(JSON.parse(before));return}addLog((backgroundSeconds===null?'離線狩獵 ':'背景狩獵補算 ')+state.offlineSummary.minutes+' 分鐘：'+m.name+'，擊殺 '+kills+'，獲得 '+exp+' EXP、'+gold+' 金幣。','good');return true}
 
-const RELEASE_BUILD=505;
+const RELEASE_BUILD=508;
 function newerRelease(v){return !!(v&&v.series==='2.9'&&Number.isInteger(v.build)&&v.build>RELEASE_BUILD&&v.build<=100000)}
 function releaseSummary(v){return v&&typeof v.summary==='string'?v.summary.replace(/\s+/g,' ').trim().slice(0,80):''}
 function releaseNoticeText(build,summary){return typeof document!=='undefined'&&document.documentElement&&document.documentElement.lang==='en'?'New version v2.9 R'+build+'｜'+(latestSummaryEn||'Update when safe.'):'新版本 v2.9 R'+build+'｜'+(summary||'請在安全時更新遊戲。')}
