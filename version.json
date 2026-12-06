@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 478,
-  "summary": "更新提示修復與碎甲難度曲線",
+  "build": 480,
+  "summary": "右上角更新通知與終局收益統計",
   "pages": {
     "main": {
-      "build": 478,
-      "summary": "更新提示修復與碎甲難度曲線",
-      "summaryEn": "Update notices and finale difficulty curve"
+      "build": 480,
+      "summary": "右上角更新通知與終局收益統計",
+      "summaryEn": "Compact update notice and finale yield tracking"
     },
     "tavern": {
       "build": 453,
@@ -29,5 +29,5 @@
       "summaryEn": "Save recovery and veteran hunting"
     }
   },
-  "summaryEn": "Update notices and finale difficulty curve"
+  "summaryEn": "Compact update notice and finale yield tracking"
 }
