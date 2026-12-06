@@ -394,3 +394,4 @@ html[lang="en"] :is(.topbar,.score-tools){flex-wrap:wrap}
 .modal .quicklinks>label{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .modal .quicklinks select{max-width:100%}
 @media(max-width:480px){.modal .quicklinks>button{flex:1 1 130px;min-height:44px}}
+.auto-stat-weights{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin:8px 0}.auto-stat-weights label{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}.auto-stat-weights input{width:48px;min-width:0;box-sizing:border-box}
