@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 508,
-  "summary": "存檔交易準備與提交分離",
+  "build": 509,
+  "summary": "待補領材料堆疊效能改善",
   "pages": {
     "main": {
-      "build": 508,
-      "summary": "存檔交易準備與提交分離",
-      "summaryEn": "Save transaction prepare and commit separation"
+      "build": 509,
+      "summary": "待補領材料堆疊效能改善",
+      "summaryEn": "Pending material stack optimization"
     },
     "tavern": {
       "build": 453,
@@ -29,5 +29,5 @@
       "summaryEn": "Split backup recovery export"
     }
   },
-  "summaryEn": "Quota archive post-commit verification"
+  "summaryEn": "Pending material stack optimization"
 }
