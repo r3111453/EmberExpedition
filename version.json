@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 453,
-  "summary": "全局整合及驗收",
+  "build": 455,
+  "summary": "裝備強化與材料循環",
   "pages": {
     "main": {
-      "build": 453,
-      "summary": "全局整合及驗收",
-      "summaryEn": "Integration and regression checks"
+      "build": 455,
+      "summary": "裝備強化與材料循環",
+      "summaryEn": "Equipment enhancement and material circulation"
     },
     "tavern": {
       "build": 453,
@@ -29,5 +29,5 @@
       "summaryEn": "Integration and regression checks"
     }
   },
-  "summaryEn": "Integration and regression checks"
+  "summaryEn": "Equipment enhancement and material circulation"
 }
