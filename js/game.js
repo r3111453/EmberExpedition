@@ -541,7 +541,9 @@ function autoMapCandidate(stats,hp,potions,s=state){
   if(!explored.has(map.id)||s.hero.level<map.level||(!potions&&map.id!==s.map))continue;
   const estimate=huntMapEstimate(map,stats,hp,s);
   if(!estimate.safe)continue;
-  const score=estimate.efficiency;
+  const r=s.huntMetrics?.[map.id];
+  const observed=r&&r.kills>=30&&r.ticks>=1200&&Number.isFinite(r.exp)&&Number.isFinite(r.ticks)&&r.exp>0 ? r.exp/r.ticks*4*1.1/Math.max(.1,Number(stats.speed)||1) : null;
+  const score=observed===null?estimate.efficiency:estimate.efficiency*.8+clamp(observed,estimate.efficiency*.5,estimate.efficiency*1.5)*.2;
   if(map.id===s.map)current={map,score};
   if(!best||score>best.score)best={map,score};
  }
@@ -559,9 +561,22 @@ function huntMapEstimate(map,stats,hp,s=state){
   const elemental=element?affinity*(1+Math.max(0,Number(stats.mastery)||0)*.015)*(1+Math.max(0,Number(s.hero.elementLevel)||0)*.03):1;
   const normal=Math.max(1,base*elemental-row[4]),critical=Math.max(1,base*elemental*Math.max(1,Number(stats.critDamage)||1)-row[4]);
   const expected=Math.max(1,(normal+(critical-normal)*crit*.75)*hitRate);
-  const n=Math.ceil(row[2]*growth.hp*(growth.exp>1?1.25:1)/expected);
+  // Auto skills occur after the enemy turn; never credit them for the first hit.
+  const skills=s.settings?.autoSkill!==false?(DATA.classes.find(c=>c.id===s.hero.classId)?.skills||[]):[];
+  let bonus=0,healing=0;
+  for(const id of skills){
+   const sk=DATA.skills[id]; if(!sk||!(sk.cost>0)||!(sk.cd>0)||!(s.hero.mp>=sk.cost))continue;
+   const rank=clamp(Number(s.hero.skillLevels?.[id])||1,1,5),factor=1+(rank-1)*.12;
+   const rate=Math.min(.25,1/Math.max(1,sk.cd),s.hero.mp/sk.cost/24);
+   const e=sk.element,aff=e&&row[8]?(e===row[8]?.75:((e==='fire'&&row[8]==='ice')||(e==='ice'&&row[8]==='fire')||(e==='holy'&&row[8]==='dark'))?1.35:1):1;
+   const mult=e?aff*(1+Math.max(0,Number(stats.mastery)||0)*.015)*(1+Math.max(0,Number(s.hero.elementLevel)||0)*.03):1;
+   if(sk.power>0)bonus=Math.max(bonus,Math.max(1,(e?stats.magic:stats.atk)*sk.power*factor*mult-row[4])*hitRate*rate*.5);
+   if(sk.heal>0)healing=Math.max(healing,stats.maxHp*sk.heal*factor*rate*.5);
+  }
+  const health=row[2]*growth.hp*(growth.exp>1?1.25:1);
+  const n=1+Math.ceil(Math.max(0,health-expected)/(expected+Math.min(expected*.5,bonus)));
   const gross=hit*n,leech=clamp(Number(stats.specials?.lifesteal)||0,0,.5);
-  const loss=Math.ceil(Math.max(gross*.5,gross-expected*leech*Math.max(0,n-1)*.5));
+  const loss=Math.ceil(Math.max(gross*.5,gross-(expected*leech*.5+Math.min(hit*.25,healing))*Math.max(0,n-1)));
   turns+=n;damage+=loss;exp+=fieldHuntExperience(row[7],growth);worst=Math.max(worst,gross);
   if(n>12||hit>=hp||gross>=hp||loss>Math.min(hp*.6,stats.maxHp*.45))safe=false;
  }
@@ -569,7 +584,7 @@ function huntMapEstimate(map,stats,hp,s=state){
 }
 function huntMapEstimateRows(){
  const stats=playerStats(),hp=state.hero.hp;
- return '<details><summary>各地圖狩獵能力預估</summary><p>普通怪物簡化估算，含命中、保守暴擊、汲血及普攻元素相剋，不含技能、治療及特殊事件；非通關保證。經驗效率以每回合計算。</p><p>目前生命 '+Math.round(hp)+' · 生命藥水 '+gemCount('healthPotion')+'</p>'+maps.filter(m=>state.stats.explored.includes(m.id)&&state.hero.level>=m.level).map(m=>{const r=huntMapEstimate(m,stats,hp);return '<div class="notice"><b>'+m.name+(m.id===state.map?'（目前）':'')+'</b> · '+(r.risk?'預估生命不足':r.safe?'符合智慧安全門檻':'可嘗試・未達智慧安全門檻')+'<p>平均 '+r.turns.toFixed(1)+' 回合 · 受傷 '+Math.round(r.damage)+' · 未扣汲血最差 '+r.worst+' · EXP/回合 '+r.efficiency.toFixed(1)+'</p></div>'}).join('')+'</details>';
+ return '<details><summary>各地圖狩獵能力預估</summary><p>普通怪物簡化估算，含命中、保守暴擊、汲血及普攻元素相剋，含保守技能與治療估算，不含特殊事件；非通關保證。經驗效率以每回合計算。</p><p>目前生命 '+Math.round(hp)+' · 生命藥水 '+gemCount('healthPotion')+'</p>'+maps.filter(m=>state.stats.explored.includes(m.id)&&state.hero.level>=m.level).map(m=>{const r=huntMapEstimate(m,stats,hp);return '<div class="notice"><b>'+m.name+(m.id===state.map?'（目前）':'')+'</b> · '+(r.risk?'預估生命不足':r.safe?'符合智慧安全門檻':'可嘗試・未達智慧安全門檻')+'<p>平均 '+r.turns.toFixed(1)+' 回合 · 受傷 '+Math.round(r.damage)+' · 未扣汲血最差 '+r.worst+' · EXP/回合 '+r.efficiency.toFixed(1)+'</p></div>'}).join('')+'</details>';
 }
 function chooseAutoMap(){
  if(state.autoMap!==true||!auto||target||expedition||dungeon||state.bossRoom||lastSaveFailure||!autoMapDue(autoMapKills))return;
@@ -2365,7 +2380,7 @@ function backgroundCatchup(){
 }
 function offlineProgress(backgroundSeconds=null){if(!state)return;if(state.bossRoom){delete state.bossRoom;state.inCamp=true;bossRoomReadyAt=0;saveGame(false);return false}if(backgroundSeconds===null&&activeSlot!==1&&!offlineSlotEligible(localStorage,activeSlot,state,now()))return;let policy=offlinePolicy();if(!policy.enabled)return;let totalElapsed=backgroundSeconds===null?Math.max(0,(now()-offlineStart(state,now(),onlineMarkers()))/1000):Math.max(0,backgroundSeconds),elapsed=Math.min(policy.hours*3600,totalElapsed);if(elapsed<60)return;let h=state.hero,m=currentMap(),p=playerStats(),scale=fieldHuntProfile(m,fieldMonsterScale(h.level,m.level)),rows=m.monsters.map(id=>({id,d:DATA.monsters[id]})),before=JSON.stringify(state),kills=0,exp=0,gold=0,lootRows=[],used={},stopped=false,died=false,eligibleRows=0;for(let {id,d} of rows){let damage=Math.max(1,Math.max(p.atk,p.magic)-d[4]),seconds=Math.max(8,Math.ceil(d[2]*scale.hp/damage)*2),risk=Math.max(1,d[3]*scale.atk-p.def);if(h.hp<=0||(policy.safe&&risk*seconds/2>h.maxHp*.65))continue;eligibleRows++;let planned=Math.floor(elapsed*.4/rows.length/seconds),n=offlineSurvival(h,Math.ceil(risk*seconds/2),planned,used,policy.safe);if(h.hp===0)died=true;if(n<planned)stopped=true;lootRows.push({id,d,n});kills+=n;const rewardExp=fieldHuntExperience(d[7],scale);exp+=n*rewardExp;gold+=n*killGold(rewardExp);state.quests.kills[id]=(state.quests.kills[id]||0)+n;if(stopped)break}if(backgroundSeconds!==null&&!kills&&!stopped&&!died&&eligibleRows>0){restoreStateSnapshot(JSON.parse(before));return 'deferred'}trackMaterialHunt(m.id,'offlineSeconds',Math.floor(elapsed));if(!kills){if(died)applyOfflineDeath(h);state.offlineSummary={background:backgroundSeconds!==null,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,map:m.name,kills:0,exp:0,gold:0,potions:used,hp:h.hp,died,reason:died?'冒險狩獵死亡，已返回營地。':stopped?'補給不足，已停止狩獵。':eligibleRows===0?'沒有符合安全條件的怪物。':'時間不足以完成擊殺。'};if(!saveGame(false)){restoreStateSnapshot(JSON.parse(before));return}return true}let totals=()=>{let gear=0,materials=0,pending=0;for(let e of [...state.inventory,...(state.pendingLoot||[]),...(state.materialVault||[])]){if(DATA.items[e.item].slot)gear+=e.qty;else if(DATA.items[e.item].type==='material')materials+=e.qty}for(let e of state.pendingLoot||[])pending+=e.qty;return {gear,materials,pending}};migrateUsage(state);let initial=totals(),sold=huntStats().sold,skipped=huntStats().skipped,saleGold=huntStats().gold,dismantled=(state.usageStats?.counts?.autoDismantleGear||0),lootKills=0;let allocation=offlineLootAllocation(lootRows);for(let [idx,{id,d,n}] of lootRows.entries()){let count=allocation[idx];for(let i=0;i<count;i++){rollLoot({id,name:d[0],rank:d[5],boss:false,huntTier:scale.tier},true);lootKills++}}let end=totals(),lootSummary={lootKills,gear:end.gear-initial.gear,materials:end.materials-initial.materials,pending:end.pending-initial.pending,sold:huntStats().sold-sold,skipped:huntStats().skipped-skipped,saleGold:huntStats().gold-saleGold,dismantled:(state.usageStats?.counts?.autoDismantleGear||0)-dismantled};h.exp+=exp;goldChange((gold),'offline');h.kills+=kills;recordWeeklyExpedition('hunt',m.id,kills);recordQuestKill(kills);levelUp();if(died)applyOfflineDeath(h);usageAdd('offlineClaim');state.offlineSummary={background:backgroundSeconds!==null,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,map:m.name,kills,exp,gold,potions:used,hp:h.hp,died,reason:died?'冒險狩獵死亡，已返回營地。':stopped?'補給不足，已停止狩獵。':'',...lootSummary};if(!saveGame(false)){restoreStateSnapshot(JSON.parse(before));return}addLog((backgroundSeconds===null?'離線狩獵 ':'背景狩獵補算 ')+state.offlineSummary.minutes+' 分鐘：'+m.name+'，擊殺 '+kills+'，獲得 '+exp+' EXP、'+gold+' 金幣。','good');return true}
 
-const RELEASE_BUILD=559;
+const RELEASE_BUILD=561;
 function newerRelease(v){return !!(v&&v.series==='2.9'&&Number.isInteger(v.build)&&v.build>RELEASE_BUILD&&v.build<=100000)}
 function releaseSummary(v){return v&&typeof v.summary==='string'?v.summary.replace(/\s+/g,' ').trim().slice(0,80):''}
 function releaseNoticeText(build,summary){return typeof document!=='undefined'&&document.documentElement&&document.documentElement.lang==='en'?'New version v2.9 R'+build+'｜'+(latestSummaryEn||'Update when safe.'):'新版本 v2.9 R'+build+'｜'+(summary||'請在安全時更新遊戲。')}

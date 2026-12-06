@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 559,
-  "summary": "精簡社群入口、普攻元素狩獵評估",
+  "build": 561,
+  "summary": "智慧選圖參考歷史狩獵效率",
   "pages": {
     "main": {
-      "build": 559,
-      "summary": "精簡社群入口、普攻元素狩獵評估",
-      "summaryEn": "Simplified community navigation and elemental hunting estimates"
+      "build": 561,
+      "summary": "智慧選圖參考歷史狩獵效率",
+      "summaryEn": "Smart hunting uses historical efficiency"
     },
     "tavern": {
       "build": 554,
@@ -39,5 +39,5 @@
       "summaryEn": "Simplified career sharing"
     }
   },
-  "summaryEn": "Smart map estimates account for accuracy, critical hits and leech"
+  "summaryEn": "Smart hunting uses historical efficiency"
 }
