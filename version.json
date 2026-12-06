@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 466,
-  "summary": "自動輪迴與自動配點",
+  "build": 468,
+  "summary": "角色設定保存修正",
   "pages": {
     "main": {
-      "build": 466,
-      "summary": "自動輪迴與自動配點",
-      "summaryEn": "Auto rebirth and stat allocation"
+      "build": 468,
+      "summary": "角色設定保存修正",
+      "summaryEn": "Character settings persistence fix"
     },
     "tavern": {
       "build": 453,
@@ -29,5 +29,5 @@
       "summaryEn": "Save recovery and veteran hunting"
     }
   },
-  "summaryEn": "Auto rebirth and stat allocation"
+  "summaryEn": "Character settings persistence fix"
 }
