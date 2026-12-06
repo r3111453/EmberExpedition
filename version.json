@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 468,
-  "summary": "角色設定保存修正",
+  "build": 477,
+  "summary": "進階職業與終局養成比較",
   "pages": {
     "main": {
-      "build": 468,
-      "summary": "角色設定保存修正",
-      "summaryEn": "Character settings persistence fix"
+      "build": 477,
+      "summary": "進階職業與終局養成比較",
+      "summaryEn": "Advanced class and finale progression comparison"
     },
     "tavern": {
       "build": 453,
@@ -29,5 +29,5 @@
       "summaryEn": "Save recovery and veteran hunting"
     }
   },
-  "summaryEn": "Character settings persistence fix"
+  "summaryEn": "Advanced class and finale progression comparison"
 }
