@@ -1,22 +1,22 @@
 {
   "series": "2.9",
-  "build": 550,
-  "summary": "收藏與展示設定備份",
+  "build": 554,
+  "summary": "戰績分享精簡",
   "pages": {
     "main": {
-      "build": 550,
-      "summary": "收藏與展示設定備份",
-      "summaryEn": "Collection and display settings backup"
+      "build": 554,
+      "summary": "戰績分享精簡",
+      "summaryEn": "Simplified career sharing"
     },
     "tavern": {
-      "build": 550,
-      "summary": "收藏與展示設定備份",
-      "summaryEn": "Collection and display settings backup"
+      "build": 554,
+      "summary": "戰績分享精簡",
+      "summaryEn": "Simplified career sharing"
     },
     "survivors": {
-      "build": 550,
-      "summary": "收藏與展示設定備份",
-      "summaryEn": "Collection and display settings backup"
+      "build": 554,
+      "summary": "戰績分享精簡",
+      "summaryEn": "Simplified career sharing"
     },
     "wiki": {
       "build": 458,
@@ -27,7 +27,17 @@
       "build": 506,
       "summary": "獨立待補領備份救援匯出",
       "summaryEn": "Split backup recovery export"
+    },
+    "career": {
+      "build": 554,
+      "summary": "戰績分享精簡",
+      "summaryEn": "Simplified career sharing"
+    },
+    "community": {
+      "build": 554,
+      "summary": "戰績分享精簡",
+      "summaryEn": "Simplified career sharing"
     }
   },
-  "summaryEn": "Collection and display settings backup"
+  "summaryEn": "Discord-only community"
 }
