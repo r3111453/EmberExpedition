@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 498,
-  "summary": "自動輪迴後恢復狩獵",
+  "build": 505,
+  "summary": "大型待補領稀疏字典編碼",
   "pages": {
     "main": {
-      "build": 498,
-      "summary": "自動輪迴後恢復狩獵",
-      "summaryEn": "Resume hunting after automatic rebirth"
+      "build": 505,
+      "summary": "大型待補領稀疏字典編碼",
+      "summaryEn": "Sparse dictionary encoding for large pending loot"
     },
     "tavern": {
       "build": 453,
@@ -29,5 +29,5 @@
       "summaryEn": "Save recovery and veteran hunting"
     }
   },
-  "summaryEn": "Resume hunting after automatic rebirth"
+  "summaryEn": "Reduce duplicate split-save validation"
 }
