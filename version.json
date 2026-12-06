@@ -1,22 +1,22 @@
 {
   "series": "2.9",
-  "build": 515,
-  "summary": "背景狩獵零擊殺修正",
+  "build": 536,
+  "summary": "小遊戲歷史戰績與分享卡",
   "pages": {
     "main": {
-      "build": 515,
-      "summary": "背景狩獵零擊殺修正",
-      "summaryEn": "Background hunting zero-kill fix"
+      "build": 536,
+      "summary": "小遊戲歷史戰績與分享卡",
+      "summaryEn": "Minigame career and share cards"
     },
     "tavern": {
-      "build": 453,
-      "summary": "全局整合及驗收",
-      "summaryEn": "Integration and regression checks"
+      "build": 536,
+      "summary": "小遊戲歷史戰績與分享卡",
+      "summaryEn": "Minigame career and share cards"
     },
     "survivors": {
-      "build": 453,
-      "summary": "全局整合及驗收",
-      "summaryEn": "Integration and regression checks"
+      "build": 536,
+      "summary": "小遊戲歷史戰績與分享卡",
+      "summaryEn": "Minigame career and share cards"
     },
     "wiki": {
       "build": 458,
@@ -29,5 +29,5 @@
       "summaryEn": "Split backup recovery export"
     }
   },
-  "summaryEn": "Background hunting zero-kill fix"
+  "summaryEn": "Regional boss mastery damage bonus"
 }
