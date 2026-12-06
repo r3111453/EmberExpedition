@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 480,
-  "summary": "右上角更新通知與終局收益統計",
+  "build": 484,
+  "summary": "存檔容量修復與補償",
   "pages": {
     "main": {
-      "build": 480,
-      "summary": "右上角更新通知與終局收益統計",
-      "summaryEn": "Compact update notice and finale yield tracking"
+      "build": 484,
+      "summary": "存檔容量修復與補償",
+      "summaryEn": "Save quota relief and compensation"
     },
     "tavern": {
       "build": 453,
@@ -29,5 +29,5 @@
       "summaryEn": "Save recovery and veteran hunting"
     }
   },
-  "summaryEn": "Compact update notice and finale yield tracking"
+  "summaryEn": "Save quota relief and compensation"
 }
