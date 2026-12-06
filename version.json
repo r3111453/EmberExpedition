@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 484,
-  "summary": "存檔容量修復與補償",
+  "build": 498,
+  "summary": "自動輪迴後恢復狩獵",
   "pages": {
     "main": {
-      "build": 484,
-      "summary": "存檔容量修復與補償",
-      "summaryEn": "Save quota relief and compensation"
+      "build": 498,
+      "summary": "自動輪迴後恢復狩獵",
+      "summaryEn": "Resume hunting after automatic rebirth"
     },
     "tavern": {
       "build": 453,
@@ -29,5 +29,5 @@
       "summaryEn": "Save recovery and veteran hunting"
     }
   },
-  "summaryEn": "Save quota relief and compensation"
+  "summaryEn": "Resume hunting after automatic rebirth"
 }
