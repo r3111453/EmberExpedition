@@ -129,6 +129,23 @@ Object.assign(DATA.items,{sanctumSword:{name:'聖域誓約劍',type:'weapon',slo
 DATA.maps.push({id:'sanctum',name:'神聖領域',level:122,desc:'Lv.120 終局領域，守衛具有強化異常攻擊。',terrain:'tower',monsters:['sanctumWatcher','sanctumHunter','sanctumJudge','sanctumWarden'],boss:'divineGuardian',drops:['sanctumSword','sanctumArmor','sanctumPendant','sanctumShard','sanctumCore'],regionalGear:['sanctumArmor','sanctumPendant']});
 DATA.sanctumDivineGear=[...DATA.divineGear,'divineHelm','divineBoots'];
 
+// R458: regional boss equipment uses the same independent roll as the existing sets.
+DATA.exclusiveBossGearChance=.05;
+const regionalBossEquipment={
+ lorencia:['emberwatchHelm',{name:'餘火守望盔',type:'armor',slot:'頭盔',rarity:'legendary',def:42,hp:92,vit:8,price:3500}],
+ elfland:['mistwalkerBoots',{name:'霧林巡行靴',type:'armor',slot:'鞋子',rarity:'legendary',def:36,agi:12,vit:4,price:3500}],
+ ice:['winterheartPendant',{name:'永凍之心墜飾',type:'armor',slot:'飾品',rarity:'legendary',def:18,hp:125,spi:10,price:3500}],
+ dungeon:['cryptwardenArmor',{name:'墓誓鎧甲',type:'armor',slot:'盔甲',rarity:'legendary',def:61,hp:145,vit:9,price:4500}],
+ sanctum:['radiantVerdict',{name:'聖庭判令',type:'armor',slot:'飾品',rarity:'legendary',atk:33,mastery:8,spi:7,price:4500}]
+};
+for(const map of DATA.maps){
+ const entry=regionalBossEquipment[map.id];
+ if(!entry)continue;
+ const [id,item]=entry;
+ DATA.items[id]=item;
+ map.exclusiveGear=[id];
+}
+
 // R395: shared divine armor set, compatible with either weapon and all classes.
 DATA.sets.divineOath={name:'神聖誓約',pieces:['divineArmor','divineSeal','divineHelm','divineBoots'],tiers:{2:{def:12,hp:80},3:{mastery:6},4:{atk:18,def:12,hp:120}}};
 

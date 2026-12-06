@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 455,
-  "summary": "裝備強化與材料循環",
+  "build": 466,
+  "summary": "自動輪迴與自動配點",
   "pages": {
     "main": {
-      "build": 455,
-      "summary": "裝備強化與材料循環",
-      "summaryEn": "Equipment enhancement and material circulation"
+      "build": 466,
+      "summary": "自動輪迴與自動配點",
+      "summaryEn": "Auto rebirth and stat allocation"
     },
     "tavern": {
       "build": 453,
@@ -19,15 +19,15 @@
       "summaryEn": "Integration and regression checks"
     },
     "wiki": {
-      "build": 453,
-      "summary": "全局整合及驗收",
-      "summaryEn": "Integration and regression checks"
+      "build": 458,
+      "summary": "區域首領限定裝備",
+      "summaryEn": "Regional boss equipment"
     },
     "recovery": {
-      "build": 453,
-      "summary": "全局整合及驗收",
-      "summaryEn": "Integration and regression checks"
+      "build": 456,
+      "summary": "存檔救援與進階狩獵",
+      "summaryEn": "Save recovery and veteran hunting"
     }
   },
-  "summaryEn": "Equipment enhancement and material circulation"
+  "summaryEn": "Auto rebirth and stat allocation"
 }
