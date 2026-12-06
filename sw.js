@@ -1,10 +1,10 @@
 /* Ember Expedition R456 development preview service worker. */
 'use strict';
-const CACHE_NAME = 'ember-expedition-static-r455-r456-receipts-preview';
+const CACHE_NAME = 'ember-expedition-static-r455-r456-field-preview';
 const APP_SHELL = ["./recovery.html","./js/recovery.js","./index.html","./wiki.html","./survivors.html","./tavern.html","./assets/favicon.png",
 "./css/game.css?v=d730886cfe4f3090",
 "./js/data.js?v=37aba2e6fdbd5814",
-"./js/game.js?v=1abc4e78287ffd3c",
+"./js/game.js?v=ed5ab6ea4e2b4e01",
 "./js/i18n.js?v=ed7408f88942ab38",
 "./js/register-sw.js?v=0982048cc595b65a",
 "./js/survivors.js?v=17f5f4cd0a3c95ac",
