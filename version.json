@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 509,
-  "summary": "待補領材料堆疊效能改善",
+  "build": 514,
+  "summary": "智慧狩獵即時評估",
   "pages": {
     "main": {
-      "build": 509,
-      "summary": "待補領材料堆疊效能改善",
-      "summaryEn": "Pending material stack optimization"
+      "build": 514,
+      "summary": "智慧狩獵即時評估",
+      "summaryEn": "Smart hunting reassessment"
     },
     "tavern": {
       "build": 453,
@@ -29,5 +29,5 @@
       "summaryEn": "Split backup recovery export"
     }
   },
-  "summaryEn": "Pending material stack optimization"
+  "summaryEn": "Smart hunting reassessment"
 }
