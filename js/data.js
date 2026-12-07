@@ -297,3 +297,5 @@ DATA.skillEnglish={
  hollowChain:['Hollow Chain','Arcane damage. Staggers the target for one turn on hit.'],
  emberPact:['Ember Pact','Fire damage. Restores health equal to 25% of damage dealt.']
 };
+
+Object.assign(DATA.itemEnglish,{moonHerb:'Moon Herb',livingBark:'Living Bark',ironOre:'Iron Ore',iceCrystal:'Ice Crystal',frozenCore:'Frozen Core',ancientSeal:'Ancient Seal',bossEmber:'Boss Ember',tideShard:'Tide Shard',tideCore:'Tide Core',blessingJewel:'Blessing Jewel',soulJewel:'Soul Jewel',lifeJewel:'Life Jewel',elementScroll:'Element Scroll',trialSeal:'Trial Seal',kalimaSeal:'Kalima Seal',chaosCrystal:'Chaos Crystal',goldenBox:'Golden Box'});

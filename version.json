@@ -1,43 +1,43 @@
 {
   "series": "2.9",
-  "build": 570,
-  "summary": "區域天候實戰效果",
+  "build": 572,
+  "summary": "區域材料與經濟循環",
   "pages": {
     "main": {
-      "build": 570,
-      "summary": "區域天候實戰效果",
-      "summaryEn": "Regional weather combat effects"
+      "build": 572,
+      "summary": "區域材料與經濟循環",
+      "summaryEn": "Regional materials and economy"
     },
     "tavern": {
-      "build": 570,
-      "summary": "區域天候實戰效果",
-      "summaryEn": "Regional weather combat effects"
+      "build": 572,
+      "summary": "區域材料與經濟循環",
+      "summaryEn": "Regional materials and economy"
     },
     "survivors": {
-      "build": 570,
-      "summary": "區域天候實戰效果",
-      "summaryEn": "Regional weather combat effects"
+      "build": 572,
+      "summary": "區域材料與經濟循環",
+      "summaryEn": "Regional materials and economy"
     },
     "wiki": {
-      "build": 570,
-      "summary": "區域天候實戰效果",
-      "summaryEn": "Regional weather combat effects"
+      "build": 572,
+      "summary": "區域材料與經濟循環",
+      "summaryEn": "Regional materials and economy"
     },
     "recovery": {
-      "build": 570,
-      "summary": "區域天候實戰效果",
-      "summaryEn": "Regional weather combat effects"
+      "build": 572,
+      "summary": "區域材料與經濟循環",
+      "summaryEn": "Regional materials and economy"
     },
     "career": {
-      "build": 570,
-      "summary": "區域天候實戰效果",
-      "summaryEn": "Regional weather combat effects"
+      "build": 572,
+      "summary": "區域材料與經濟循環",
+      "summaryEn": "Regional materials and economy"
     },
     "community": {
-      "build": 570,
-      "summary": "區域天候實戰效果",
-      "summaryEn": "Regional weather combat effects"
+      "build": 572,
+      "summary": "區域材料與經濟循環",
+      "summaryEn": "Regional materials and economy"
     }
   },
-  "summaryEn": "Regional weather combat effects"
+  "summaryEn": "Regional materials and economy"
 }
