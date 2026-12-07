@@ -1825,12 +1825,25 @@ let lastAutoRebirthBlock='';
 const REBIRTH_IDLE_MS=300000;
 let lastRebirthInteraction=-Infinity;
 function recordRebirthInteraction(event){if(event.isTrusted===true&&!document.hidden)lastRebirthInteraction=Date.now();}
+// R574: derived protection only; no new persisted preferences.
+function rebirthChallengeGoal(s,at=Date.now()){
+ if(!s)return 0;
+ const month=finaleMonth(at),spec=finaleRotation(month);
+ let goal=(s.finaleHistory||[]).some(r=>r.month===month&&r.best>=spec.goal)?0:spec.level;
+ const w=s.weeklyExpedition;
+ if(w&&w.week===expeditionWeek(at)&&weeklyRoutes[w.route]&&w.progress<weeklyRoutes[w.route].goal){
+  const map=maps.find(m=>m.id===w.map);
+  goal=Math.max(goal,w.route==='endless'?eventModes.endless.level:Math.max(20,map?.level||0));
+ }
+ return goal;
+}
 function rebirthPauseReason(at=Date.now()){
- if(expedition||dungeon||state?.bossRoom||(!document.hidden&&document.getElementById('startFinale')))return 'challenge';
+ if(expedition||dungeon||state?.bossRoom||(!document.hidden&&(document.getElementById('startFinale')||document.getElementById('eventDifficulty'))))return 'challenge';
  if(!document.hidden&&at-lastRebirthInteraction<REBIRTH_IDLE_MS)return 'active';
+ if(state?.autoRebirth===true&&rebirthChallengeGoal(state,at)>0)return 'qualification';
  return '';
 }
-function rebirthStatus(){let reason=rebirthPauseReason();return state.autoRebirth!==true?localized('已關閉','Disabled'):reason==='challenge'?localized('暫停・挑戰中','Paused · challenge'):reason==='active'?localized('暫停・操作中（閒置5分鐘恢復）','Paused · resumes after 5 min idle'):localized('運作中','Enabled');}
+function rebirthStatus(){let reason=rebirthPauseReason();return state.autoRebirth!==true?localized('已關閉','Disabled'):reason==='challenge'?localized('暫停・挑戰中','Paused · challenge'):reason==='qualification'?localized('暫停・保留挑戰資格','Paused · challenge eligibility'):reason==='active'?localized('暫停・操作中（閒置5分鐘恢復）','Paused · resumes after 5 min idle'):localized('運作中','Enabled');}
 
 function autoRebirthAtBoundary(){
  if(state.autoRebirth!==true||rebirthPauseReason()||!auto||target||expedition||dungeon||state.bossRoom||lastSaveFailure||
@@ -2666,7 +2679,7 @@ function offlineEncounterEstimate(row,profile,stats,hero,weather={power:1,hit:1,
 }
 function offlineProgress(backgroundSeconds=null){if(!state)return;if(state.bossRoom){delete state.bossRoom;state.inCamp=true;bossRoomReadyAt=0;saveGame(false);return false}if(backgroundSeconds===null&&activeSlot!==1&&!offlineSlotEligible(localStorage,activeSlot,state,now()))return;let policy=offlinePolicy();if(!policy.enabled)return;let totalElapsed=backgroundSeconds===null?Math.max(0,(now()-offlineStart(state,now(),onlineMarkers()))/1000):Math.max(0,backgroundSeconds),elapsed=Math.min(policy.hours*3600,totalElapsed);if(elapsed<60)return;let h=state.hero,m=currentMap(),p=playerStats(),scale=fieldHuntProfile(m,fieldMonsterScale(h.level,m.level)),rows=m.monsters.map(id=>({id,d:DATA.monsters[id]})),before=JSON.stringify(state),kills=0,exp=0,gold=0,lootRows=[],used={},stopped=false,died=false,eligibleRows=0;for(let {id,d} of rows){const end=now(),element=basicAttackElement(h.classId),weather=weatherAverage(m,element,end-elapsed*1000,end),estimate=offlineEncounterEstimate(d,scale,p,h,weather);if(policy.safe&&offlineEncounterEstimate(d,scale,p,h,weatherWorst(m,element)).damage>h.maxHp*.65)continue;if(h.hp<=0||(policy.safe&&estimate.damage>h.maxHp*.65))continue;eligibleRows++;let planned=Math.floor(elapsed*.4/rows.length/estimate.seconds),n=offlineSurvival(h,estimate.damage,planned,used,policy.safe);if(h.hp===0)died=true;if(n<planned)stopped=true;lootRows.push({id,d,n});kills+=n;const rewardExp=fieldHuntExperience(d[7],scale);exp+=n*rewardExp;gold+=n*killGold(rewardExp);state.quests.kills[id]=(state.quests.kills[id]||0)+n;if(stopped)break}if(backgroundSeconds!==null&&!kills&&!stopped&&!died&&eligibleRows>0){restoreStateSnapshot(JSON.parse(before));return 'deferred'}trackMaterialHunt(m.id,'offlineSeconds',Math.floor(elapsed));if(!kills){if(died)applyOfflineDeath(h);state.offlineSummary={background:backgroundSeconds!==null,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,map:m.name,kills:0,exp:0,gold:0,potions:used,hp:h.hp,died,reason:died?'冒險狩獵死亡，已返回營地。':stopped?'補給不足，已停止狩獵。':eligibleRows===0?'沒有符合安全條件的怪物。':'時間不足以完成擊殺。'};if(!saveGame(false)){restoreStateSnapshot(JSON.parse(before));return}return true}let totals=()=>{let gear=0,materials=0,pending=0;for(let e of [...state.inventory,...(state.pendingLoot||[]),...(state.materialVault||[])]){if(DATA.items[e.item].slot)gear+=e.qty;else if(DATA.items[e.item].type==='material')materials+=e.qty}for(let e of state.pendingLoot||[])pending+=e.qty;return {gear,materials,pending}};migrateUsage(state);let initial=totals(),sold=huntStats().sold,skipped=huntStats().skipped,saleGold=huntStats().gold,dismantled=(state.usageStats?.counts?.autoDismantleGear||0),lootKills=0;let allocation=offlineLootAllocation(lootRows);for(let [idx,{id,d,n}] of lootRows.entries()){let count=allocation[idx];for(let i=0;i<count;i++){rollLoot({id,name:d[0],rank:d[5],boss:false,huntTier:scale.tier},true);lootKills++}}let end=totals(),lootSummary={lootKills,gear:end.gear-initial.gear,materials:end.materials-initial.materials,pending:end.pending-initial.pending,sold:huntStats().sold-sold,skipped:huntStats().skipped-skipped,saleGold:huntStats().gold-saleGold,dismantled:(state.usageStats?.counts?.autoDismantleGear||0)-dismantled};h.exp+=exp;goldChange((gold),'offline');h.kills+=kills;recordWeeklyExpedition('hunt',m.id,kills);recordQuestKill(kills);levelUp();if(died)applyOfflineDeath(h);usageAdd('offlineClaim');state.offlineSummary={background:backgroundSeconds!==null,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,map:m.name,kills,exp,gold,potions:used,hp:h.hp,died,reason:died?'冒險狩獵死亡，已返回營地。':stopped?'補給不足，已停止狩獵。':'',...lootSummary};if(!saveGame(false)){restoreStateSnapshot(JSON.parse(before));return}addLog((backgroundSeconds===null?'離線狩獵 ':'背景狩獵補算 ')+state.offlineSummary.minutes+' 分鐘：'+m.name+'，擊殺 '+kills+'，獲得 '+exp+' EXP、'+gold+' 金幣。','good');return true}
 
-const RELEASE_BUILD=573;
+const RELEASE_BUILD=574;
 function newerRelease(v){return !!(v&&v.series==='2.9'&&Number.isInteger(v.build)&&v.build>RELEASE_BUILD&&v.build<=100000)}
 function releaseSummary(v){return v&&typeof v.summary==='string'?v.summary.replace(/\s+/g,' ').trim().slice(0,80):''}
 function releaseNoticeText(build,summary){return typeof document!=='undefined'&&document.documentElement&&document.documentElement.lang==='en'?'New version v2.9 R'+build+'｜'+(latestSummaryEn||'Update when safe.'):'新版本 v2.9 R'+build+'｜'+(summary||'請在安全時更新遊戲。')}
