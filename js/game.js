@@ -565,10 +565,9 @@ function openBossRoom(){let active=bossRoomMap(),c=state.usageStats?.counts||{};
 let autoMapKills=0;
 function autoMapDue(kills){return kills>=10;}
 function autoMapCandidate(stats,hp,potions,s=state){
- const explored=new Set(s.stats.explored);
  let best=null,current=null;
  for(const map of maps){
-  if(!explored.has(map.id)||s.hero.level<map.level||(!potions&&map.id!==s.map))continue;
+  if(s.hero.level<map.level||(!potions&&map.id!==s.map))continue;
   const estimate=huntMapEstimate(map,stats,hp,s);
   if(!estimate.safe)continue;
   const r=s.huntMetrics?.[map.id];
@@ -582,7 +581,7 @@ function autoMapCandidate(stats,hp,potions,s=state){
 // Read-only estimates; deliberately independent of smart-map selection.
 function huntMapEstimate(map,stats,hp,s=state){
  const growth=fieldHuntProfile(map,fieldMonsterScale(s.hero.level,map.level),true,s),weather=weatherWorst(map,basicAttackElement(s.hero.classId));
- let turns=0,damage=0,exp=0,worst=0,safe=true;
+ let turns=0,damage=0,exp=0,worst=0,safe=true,maxTurns=0,maxLoss=0;
  for(const id of map.monsters){
   const row=DATA.monsters[id],hit=Math.max(1,Math.ceil((row[3]*growth.atk*(growth.exp>1?1.2:1)-stats.def)*weather.risk));
   const element=basicAttackElement(s.hero.classId),base=element?stats.magic:stats.atk;
@@ -609,12 +608,28 @@ function huntMapEstimate(map,stats,hp,s=state){
   const loss=Math.ceil(Math.max(gross*.5,gross-(expected*leech*.5+Math.min(hit*.25,healing))*Math.max(0,n-1)));
   turns+=n;damage+=loss;exp+=fieldHuntExperience(row[7],growth);worst=Math.max(worst,gross);
   if(n>12||hit>=hp||gross>=hp||loss>Math.min(hp*.6,stats.maxHp*.45))safe=false;
+  maxTurns=Math.max(maxTurns,n);maxLoss=Math.max(maxLoss,loss);
  }
- return {turns:turns/map.monsters.length,damage:damage/map.monsters.length,worst,efficiency:exp/Math.max(1,turns),safe,risk:worst>=hp};
+ return {turns:turns/map.monsters.length,damage:damage/map.monsters.length,worst,efficiency:exp/Math.max(1,turns),safe,maxTurns,maxLoss,risk:worst>=hp};
+}
+function autoMapStatus(){
+ const stats=playerStats(),hp=state.hero.hp,potions=gemCount('healthPotion'),current=currentMap();
+ const next=maps.find(m=>m.level>current.level&&!state.stats.explored.includes(m.id))||maps.find(m=>m.level>current.level);
+ if(!next)return localized('目前已在最高區域。','Already in the highest region.');
+ const prefix=regionName(next)+' · ';
+ if(state.hero.level<next.level)return prefix+localized('等級 ','Level ')+state.hero.level+' / '+next.level;
+ if(!potions)return prefix+localized('生命藥水 0，需至少 1 瓶。','Health potions 0; need at least 1.');
+ const r=huntMapEstimate(next,stats,hp),limit=Math.min(hp*.6,stats.maxHp*.45),reasons=[];
+ if(r.maxTurns>12)reasons.push(localized('最長戰鬥 ','Longest fight ')+r.maxTurns+' / 12');
+ if(r.worst>=hp)reasons.push(localized('預估總傷害 / 目前生命 ','Estimated gross damage / HP ')+r.worst+' / '+Math.floor(hp));
+ if(r.maxLoss>limit)reasons.push(localized('預估淨傷害 / 安全上限 ','Estimated net damage / safe limit ')+r.maxLoss+' / '+Math.floor(limit));
+ if(reasons.length)return prefix+reasons.join(' · ');
+ const chosen=autoMapCandidate(stats,hp,potions);
+ return prefix+localized('安全條件符合；下次評估優先區域：','Safety met; next evaluation prefers: ')+(chosen?regionName(chosen):localized('無','None'))+localized('（依經驗效率及換圖門檻）',' (XP efficiency and switching threshold)');
 }
 function huntMapEstimateRows(){
  const stats=playerStats(),hp=state.hero.hp;
- return '<details><summary>各地圖狩獵能力預估</summary><p>普通怪物簡化估算，含命中、保守暴擊、汲血及普攻元素相剋，含保守技能與治療估算，不含特殊事件；非通關保證。經驗效率以每回合計算。</p><p>目前生命 '+Math.round(hp)+' · 生命藥水 '+gemCount('healthPotion')+'</p>'+maps.filter(m=>state.stats.explored.includes(m.id)&&state.hero.level>=m.level).map(m=>{const r=huntMapEstimate(m,stats,hp);return '<div class="notice"><b>'+m.name+(m.id===state.map?'（目前）':'')+'</b> · '+(r.risk?'預估生命不足':r.safe?'符合智慧安全門檻':'可嘗試・未達智慧安全門檻')+'<p>平均 '+r.turns.toFixed(1)+' 回合 · 受傷 '+Math.round(r.damage)+' · 未扣汲血最差 '+r.worst+' · EXP/回合 '+r.efficiency.toFixed(1)+'</p></div>'}).join('')+'</details>';
+ return '<details><summary>各地圖狩獵能力預估</summary><p>'+autoMapStatus()+'</p><p>普通怪物簡化估算，非通關保證。經驗效率以每回合計算。</p><p>目前生命 '+Math.round(hp)+' · 生命藥水 '+gemCount('healthPotion')+'</p>'+maps.filter(m=>state.hero.level>=m.level).map(m=>{const r=huntMapEstimate(m,stats,hp);return '<div class="notice"><b>'+regionName(m)+(m.id===state.map?'（目前）':'')+'</b> · '+(r.risk?'預估生命不足':r.safe?'符合智慧安全門檻':'可嘗試・未達智慧安全門檻')+'<p>平均 '+r.turns.toFixed(1)+' 回合 · 受傷 '+Math.round(r.damage)+' · 未扣汲血最差 '+r.worst+' · EXP/回合 '+r.efficiency.toFixed(1)+'</p></div>'}).join('')+'</details>';
 }
 function chooseAutoMap(){
  if(state.autoMap!==true||!auto||target||expedition||dungeon||state.bossRoom||lastSaveFailure||!autoMapDue(autoMapKills))return;
@@ -623,6 +638,8 @@ function chooseAutoMap(){
  if(!map||map.id===state.map)return;
  const snapshot=JSON.parse(JSON.stringify(state));
  state.map=map.id;
+ usageAdd("visit:"+map.id);
+ if(!state.stats.explored.includes(map.id)){state.stats.explored.push(map.id);guildAward("map:"+map.id,25);}
  if(!saveGame(false,'智慧地圖切換')){restoreStateSnapshot(snapshot);return;}
  addLog('智慧狩獵前往 '+map.name+'（依預估安全與經驗效率，並非原地圖無法通關）。','good');
 }
@@ -847,7 +864,7 @@ function scoreSalePanel(where){return '<div class="score-tools"><label>潛力評
 function huntLootDecision(e,offline=false){if((!auto&&!offline)||expedition)return 'keep';let p=huntPolicy();if(p.potentialOnly!==true)return 'keep';if(scoreBelow(e,p.scoreLimit))return 'sell';if(scoreBelow(e,p.dismantleScoreLimit))return 'dismantle';return 'keep'}
 function huntMode(p){if(p.smart==='sell'||p.smart==='dismantle')return p.smart;if(p.smart==='mark')return 'keep';return p.sell?'sell':p.filter==='rare'?'rare':p.filter==='uncommon'?'uncommon':'keep'}
 function huntModePolicy(mode){return {sell:mode==='sell',filter:['rare','uncommon'].includes(mode)?mode:'all',smart:mode==='sell'||mode==='dismantle'?mode:mode==='keep'?'mark':'legacy'}}
-function openHuntPolicy(){let p=huntPolicy(),t=huntStats(),r=autoSupplyPolicy();showModal('狩獵掉落管理',veteranFieldControls()+'<div class="setting"><label><input id="autoMapEnabled" type="checkbox" '+(state.autoMap===true?'checked':'')+'> 智慧地圖選擇</label><small>開始狩獵、輪迴或死亡續戰後立即評估，其後每 10 次野外擊殺評估已探索地圖，依戰力與現有補給調整。手動選圖不會變更此設定；若要固定地圖，請取消勾選並儲存。</small><label><input id="autoRebirthEnabled" type="checkbox" '+(state.autoRebirth===true?'checked':'')+'> 自動輪迴</label><small>達條件後自動輪迴，從勇者大陸繼續狩獵。</small><small>'+rebirthStatus()+'</small><label><input id="autoRebirthStow" type="checkbox" '+(state.autoRebirthStow===true?'checked':'')+'> 輪迴時將不符等級的裝備移入背包</label><small>背包空間不足時暫緩輪迴，繼續原狩獵。</small></div><p>僅自動野外狩獵的普通掉落適用；材料保留；裝備依潛力評分門檻處理。</p><section class="hunt-score-panel"><h4>潛力評分自動處理</h4><div class="hunt-score-grid"><label for="huntScore"><span>自動出售潛力評分低於</span><input id="huntScore" type="number" min="0" max="1000000000" step="0.1" value="'+(p.potentialOnly===true&&validScoreLimit(p.scoreLimit)?p.scoreLimit:'')+'" placeholder="留空停用"></label><label for="huntDismantleScore"><span>自動分解潛力評分低於</span><input id="huntDismantleScore" type="number" min="0" max="1000000000" step="0.1" value="'+(p.potentialOnly===true&&validScoreLimit(p.dismantleScoreLimit)?p.dismantleScoreLimit:'')+'" placeholder="留空停用"></label></div><p>線上及離線普通狩獵適用。低於門檻才處理；留空停用；同時符合時出售優先。分解取得鐵礦。</p><p>更新後請重新設定門檻。</p><label><input id="autoCleanBag" type="checkbox" '+(state.autoCleanBag===true?'checked':'')+'> 自動整理背包既有裝備（每次最多20件）</label><p>預設關閉；野外自動狩獵擊殺後依上述評分門檻整理。</p></section><p>鎖定及穿戴裝備不會自動處理。</p><p>累計自動出售 '+t.sold+' 件 · 自動分解 '+(state.usageStats?.counts?.autoDismantleGear||0)+' 件 · 收益 '+t.gold+' 金幣 · 略過 '+t.skipped+' 件</p>'+huntMapEstimateRows()+huntMetricRows()+'<h4>死亡後自動續戰</h4><label><input id="autoResumeHunt" type="checkbox" '+(state.autoResumeHunt===true?'checked':'')+'> 野外自動狩獵死亡後回營恢復並返回原區域</label><p>預設關閉；續戰後須擊敗 20 隻才可再次續戰。緊急撤退及活動死亡不續戰。</p><h4>自動補領</h4><label><input id="autoClaim" type="checkbox" '+(autoClaimEnabled()?'checked':'')+'> 整理背包及野外擊殺後自動補領（普通道具預留兩格）</label><h4>自動材料存倉</h4><label><input id="autoWarehouse" type="checkbox" '+(state.autoWarehouse?'checked':'')+'> 野外擊殺後將超額材料存入倉庫</label><label>每種材料背包保留 <input id="materialKeep" type="number" min="0" max="999999" value="'+(state.materialKeep===undefined?99:state.materialKeep)+'"></label><h4>自動回城補給</h4><label><input id="autoSupply" type="checkbox" '+(r.enabled?'checked':'')+'> 啟用（僅野外擊殺後）</label><p>低於或等於以下庫存時補給，目標沿用商店一鍵補給（預設各30瓶）。</p><label>生命 <input id="autoHp" type="number" min="0" max="7919" value="'+r.hp+'"></label><label>魔力 <input id="autoMp" type="number" min="0" max="7919" value="'+r.mp+'"></label><p id="huntSaveFeedback" role="status" aria-live="polite"></p><button id="huntApply">儲存設定</button>');for(const tier of Object.keys(fieldDifficultyLabels))$('fieldTier-'+tier).onclick=()=>{
+function openHuntPolicy(){let p=huntPolicy(),t=huntStats(),r=autoSupplyPolicy();showModal('狩獵掉落管理',veteranFieldControls()+'<div class="setting"><label><input id="autoMapEnabled" type="checkbox" '+(state.autoMap===true?'checked':'')+'> 智慧地圖選擇</label><small>開始狩獵、輪迴或死亡續戰後立即評估，其後每 10 次野外擊殺評估符合等級的地圖（含未探索區域），依戰力與現有補給調整。手動選圖不會變更此設定；若要固定地圖，請取消勾選並儲存。</small><small>'+(state.autoMap===true?autoMapStatus():localized("智慧選圖已關閉","Smart map disabled"))+'</small><label><input id="autoRebirthEnabled" type="checkbox" '+(state.autoRebirth===true?'checked':'')+'> 自動輪迴</label><small>達條件後自動輪迴，從勇者大陸繼續狩獵。</small><small>'+rebirthStatus()+'</small><label><input id="autoRebirthStow" type="checkbox" '+(state.autoRebirthStow===true?'checked':'')+'> 輪迴時將不符等級的裝備移入背包</label><small>背包空間不足時暫緩輪迴，繼續原狩獵。</small></div><p>僅自動野外狩獵的普通掉落適用；材料保留；裝備依潛力評分門檻處理。</p><section class="hunt-score-panel"><h4>潛力評分自動處理</h4><div class="hunt-score-grid"><label for="huntScore"><span>自動出售潛力評分低於</span><input id="huntScore" type="number" min="0" max="1000000000" step="0.1" value="'+(p.potentialOnly===true&&validScoreLimit(p.scoreLimit)?p.scoreLimit:'')+'" placeholder="留空停用"></label><label for="huntDismantleScore"><span>自動分解潛力評分低於</span><input id="huntDismantleScore" type="number" min="0" max="1000000000" step="0.1" value="'+(p.potentialOnly===true&&validScoreLimit(p.dismantleScoreLimit)?p.dismantleScoreLimit:'')+'" placeholder="留空停用"></label></div><p>線上及離線普通狩獵適用。低於門檻才處理；留空停用；同時符合時出售優先。分解取得鐵礦。</p><p>更新後請重新設定門檻。</p><label><input id="autoCleanBag" type="checkbox" '+(state.autoCleanBag===true?'checked':'')+'> 自動整理背包既有裝備（每次最多20件）</label><p>預設關閉；野外自動狩獵擊殺後依上述評分門檻整理。</p></section><p>鎖定及穿戴裝備不會自動處理。</p><p>累計自動出售 '+t.sold+' 件 · 自動分解 '+(state.usageStats?.counts?.autoDismantleGear||0)+' 件 · 收益 '+t.gold+' 金幣 · 略過 '+t.skipped+' 件</p>'+huntMapEstimateRows()+huntMetricRows()+'<h4>死亡後自動續戰</h4><label><input id="autoResumeHunt" type="checkbox" '+(state.autoResumeHunt===true?'checked':'')+'> 野外自動狩獵死亡後回營恢復並返回原區域</label><p>預設關閉；續戰後須擊敗 20 隻才可再次續戰。緊急撤退及活動死亡不續戰。</p><h4>自動補領</h4><label><input id="autoClaim" type="checkbox" '+(autoClaimEnabled()?'checked':'')+'> 整理背包及野外擊殺後自動補領（普通道具預留兩格）</label><h4>自動材料存倉</h4><label><input id="autoWarehouse" type="checkbox" '+(state.autoWarehouse?'checked':'')+'> 野外擊殺後將超額材料存入倉庫</label><label>每種材料背包保留 <input id="materialKeep" type="number" min="0" max="999999" value="'+(state.materialKeep===undefined?99:state.materialKeep)+'"></label><h4>自動回城補給</h4><label><input id="autoSupply" type="checkbox" '+(r.enabled?'checked':'')+'> 啟用（僅野外擊殺後）</label><p>低於或等於以下庫存時補給，目標沿用商店一鍵補給（預設各30瓶）。</p><label>生命 <input id="autoHp" type="number" min="0" max="7919" value="'+r.hp+'"></label><label>魔力 <input id="autoMp" type="number" min="0" max="7919" value="'+r.mp+'"></label><p id="huntSaveFeedback" role="status" aria-live="polite"></p><button id="huntApply">儲存設定</button>');for(const tier of Object.keys(fieldDifficultyLabels))$('fieldTier-'+tier).onclick=()=>{
  const map=currentMap(),result=$('fieldVeteranResult');
  const changed=tier==='master'?setFieldDifficulty(map,tier):setVeteranField(map,tier==='veteran');
  if(!changed){result.textContent='無法切換難度，請停止戰鬥並確認存檔。';return;}
@@ -1849,7 +1866,21 @@ function rebirthPauseReason(at=Date.now()){
  if(state?.autoRebirth===true&&rebirthChallengeGoal(state,at)>0)return 'qualification';
  return '';
 }
-function rebirthStatus(){let reason=rebirthPauseReason();return state.autoRebirth!==true?localized('已關閉','Disabled'):reason==='challenge'?localized('暫停・挑戰中','Paused · challenge'):reason==='qualification'?localized('暫停・保留挑戰資格','Paused · challenge eligibility'):reason==='active'?localized('暫停・操作中（閒置5分鐘恢復）','Paused · resumes after 5 min idle'):localized('運作中','Enabled');}
+function rebirthStatus(){
+ if(state.autoRebirth!==true)return localized('已關閉','Disabled');
+ const at=Date.now(),h=state.hero,rows=[],need=rebirthPlan(h.rebirth).level;
+ if(h.level<need)rows.push(localized('輪迴等級 Lv.','Rebirth level Lv.')+h.level+' / '+need);
+ const month=finaleMonth(at),spec=finaleRotation(month);
+ if(!(state.finaleHistory||[]).some(r=>r.month===month&&r.best>=spec.goal))rows.push(localized('本月終局挑戰：','Monthly finale: ')+localized(spec.name,({ward:'Month of Iron Ward',fury:'Month of Fury',pierce:'Month of Armor Break'})[spec.key])+' · Lv.'+h.level+' / '+spec.level+localized('，手動通關 '+spec.goal+' 波後恢復','; manually clear '+spec.goal+' waves to resume'));
+ const w=state.weeklyExpedition;
+ if(w&&w.week===expeditionWeek(at)&&weeklyRoutes[w.route]&&w.progress<weeklyRoutes[w.route].goal)rows.push(localized('每週遠征 ','Weekly expedition ')+localized(weeklyRoutes[w.route].name,({hunt:'Regional hunt',boss:'Regional boss hunt',endless:'Endless waves'})[w.route])+' '+w.progress+' / '+weeklyRoutes[w.route].goal+localized('，完成後解除此限制','; complete to remove this restriction'));
+ if(expedition||dungeon||state.bossRoom||(!document.hidden&&(document.getElementById('startFinale')||document.getElementById('eventDifficulty'))))rows.push(localized('挑戰或準備中，結束後恢復','Challenge or preparation active; finish to resume'));
+ if(!document.hidden&&at-lastRebirthInteraction<REBIRTH_IDLE_MS)rows.push(localized('操作保護剩餘 ','Interaction protection: ')+Math.ceil((REBIRTH_IDLE_MS-at+lastRebirthInteraction)/1000)+localized(' 秒',' sec'));
+ if(!auto)rows.push(localized('尚未開始自動狩獵','Start auto hunting'));
+ if(lastSaveFailure)rows.push(localized('存檔失敗，請先恢復存檔','Save failed; restore saving first'));
+ const gear=rebirthGearToStow();if(gear.length&&state.autoRebirthStow!==true)rows.push(localized('需卸下等級不足裝備 ','Unequip level-restricted gear: ')+gear.length);else if(gear.length&&state.inventory.length+gear.length>bagCapacity())rows.push(localized('背包需額外空格 ','Additional bag slots required: ')+(state.inventory.length+gear.length-bagCapacity()));
+ return rows.length?localized('暫停：','Paused: ')+rows.join(' · '):localized('運作中','Enabled');
+}
 
 function autoRebirthAtBoundary(){
  if(state.autoRebirth!==true||rebirthPauseReason()||!auto||target||expedition||dungeon||state.bossRoom||lastSaveFailure||
@@ -2700,7 +2731,7 @@ function offlineEncounterEstimate(row,profile,stats,hero,weather={power:1,hit:1,
 }
 function offlineProgress(backgroundSeconds=null){if(!state)return;if(state.bossRoom){delete state.bossRoom;state.inCamp=true;bossRoomReadyAt=0;saveGame(false);return false}if(backgroundSeconds===null&&activeSlot!==1&&!offlineSlotEligible(localStorage,activeSlot,state,now()))return;let policy=offlinePolicy();if(!policy.enabled)return;let totalElapsed=backgroundSeconds===null?Math.max(0,(now()-offlineStart(state,now(),onlineMarkers()))/1000):Math.max(0,backgroundSeconds),elapsed=Math.min(policy.hours*3600,totalElapsed);if(elapsed<60)return;let h=state.hero,m=currentMap(),p=playerStats(),scale=fieldHuntProfile(m,fieldMonsterScale(h.level,m.level)),rows=m.monsters.map(id=>({id,d:DATA.monsters[id]})),before=JSON.stringify(state),kills=0,exp=0,gold=0,lootRows=[],used={},stopped=false,died=false,eligibleRows=0;for(let {id,d} of rows){const end=now(),element=basicAttackElement(h.classId),weather=weatherAverage(m,element,end-elapsed*1000,end),estimate=offlineEncounterEstimate(d,scale,p,h,weather);if(policy.safe&&offlineEncounterEstimate(d,scale,p,h,weatherWorst(m,element)).damage>h.maxHp*.65)continue;if(h.hp<=0||(policy.safe&&estimate.damage>h.maxHp*.65))continue;eligibleRows++;let planned=Math.floor(elapsed*.4/rows.length/estimate.seconds),n=offlineSurvival(h,estimate.damage,planned,used,policy.safe);if(h.hp===0)died=true;if(n<planned)stopped=true;lootRows.push({id,d,n});kills+=n;const rewardExp=fieldHuntExperience(d[7],scale);exp+=n*rewardExp;gold+=n*killGold(rewardExp);state.quests.kills[id]=(state.quests.kills[id]||0)+n;if(stopped)break}if(backgroundSeconds!==null&&!kills&&!stopped&&!died&&eligibleRows>0){restoreStateSnapshot(JSON.parse(before));return 'deferred'}trackMaterialHunt(m.id,'offlineSeconds',Math.floor(elapsed));if(!kills){if(died)applyOfflineDeath(h);state.offlineSummary={background:backgroundSeconds!==null,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,map:m.name,kills:0,exp:0,gold:0,potions:used,hp:h.hp,died,reason:died?'冒險狩獵死亡，已返回營地。':stopped?'補給不足，已停止狩獵。':eligibleRows===0?'沒有符合安全條件的怪物。':'時間不足以完成擊殺。'};if(!saveGame(false)){restoreStateSnapshot(JSON.parse(before));return}return true}let totals=()=>{let gear=0,materials=0,pending=0;for(let e of [...state.inventory,...(state.pendingLoot||[]),...(state.materialVault||[])]){if(DATA.items[e.item].slot)gear+=e.qty;else if(DATA.items[e.item].type==='material')materials+=e.qty}for(let e of state.pendingLoot||[])pending+=e.qty;return {gear,materials,pending}};migrateUsage(state);let initial=totals(),sold=huntStats().sold,skipped=huntStats().skipped,saleGold=huntStats().gold,dismantled=(state.usageStats?.counts?.autoDismantleGear||0),lootKills=0;let allocation=offlineLootAllocation(lootRows);for(let [idx,{id,d,n}] of lootRows.entries()){let count=allocation[idx];for(let i=0;i<count;i++){rollLoot({id,name:d[0],rank:d[5],boss:false,huntTier:scale.tier},true);lootKills++}}let end=totals(),lootSummary={lootKills,gear:end.gear-initial.gear,materials:end.materials-initial.materials,pending:end.pending-initial.pending,sold:huntStats().sold-sold,skipped:huntStats().skipped-skipped,saleGold:huntStats().gold-saleGold,dismantled:(state.usageStats?.counts?.autoDismantleGear||0)-dismantled};h.exp+=exp;goldChange((gold),'offline');h.kills+=kills;recordWeeklyExpedition('hunt',m.id,kills);recordQuestKill(kills);levelUp();if(died)applyOfflineDeath(h);usageAdd('offlineClaim');state.offlineSummary={background:backgroundSeconds!==null,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,map:m.name,kills,exp,gold,potions:used,hp:h.hp,died,reason:died?'冒險狩獵死亡，已返回營地。':stopped?'補給不足，已停止狩獵。':'',...lootSummary};if(!saveGame(false)){restoreStateSnapshot(JSON.parse(before));return}addLog((backgroundSeconds===null?'離線狩獵 ':'背景狩獵補算 ')+state.offlineSummary.minutes+' 分鐘：'+m.name+'，擊殺 '+kills+'，獲得 '+exp+' EXP、'+gold+' 金幣。','good');return true}
 
-const RELEASE_BUILD=577;
+const RELEASE_BUILD=578;
 function newerRelease(v){return !!(v&&v.series==='2.9'&&Number.isInteger(v.build)&&v.build>RELEASE_BUILD&&v.build<=100000)}
 function releaseSummary(v){return v&&typeof v.summary==='string'?v.summary.replace(/\s+/g,' ').trim().slice(0,80):''}
 function releaseNoticeText(build,summary){return typeof document!=='undefined'&&document.documentElement&&document.documentElement.lang==='en'?'New version v2.9 R'+build+'｜'+(latestSummaryEn||'Update when safe.'):'新版本 v2.9 R'+build+'｜'+(summary||'請在安全時更新遊戲。')}

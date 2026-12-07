@@ -1,43 +1,43 @@
 {
   "series": "2.9",
-  "build": 577,
-  "summary": "每日備份任務異常補償",
+  "build": 578,
+  "summary": "智慧選圖與輪迴原因透明化",
   "pages": {
     "main": {
-      "build": 577,
-      "summary": "每日備份任務異常補償",
-      "summaryEn": "Daily backup reward compensation"
+      "build": 578,
+      "summary": "智慧選圖與輪迴原因透明化",
+      "summaryEn": "Smart map exploration and rebirth explanations"
     },
     "tavern": {
-      "build": 577,
-      "summary": "每日備份任務異常補償",
-      "summaryEn": "Daily backup reward compensation"
+      "build": 578,
+      "summary": "智慧選圖與輪迴原因透明化",
+      "summaryEn": "Smart map exploration and rebirth explanations"
     },
     "survivors": {
-      "build": 577,
-      "summary": "每日備份任務異常補償",
-      "summaryEn": "Daily backup reward compensation"
+      "build": 578,
+      "summary": "智慧選圖與輪迴原因透明化",
+      "summaryEn": "Smart map exploration and rebirth explanations"
     },
     "wiki": {
-      "build": 577,
-      "summary": "每日備份任務異常補償",
-      "summaryEn": "Daily backup reward compensation"
+      "build": 578,
+      "summary": "智慧選圖與輪迴原因透明化",
+      "summaryEn": "Smart map exploration and rebirth explanations"
     },
     "recovery": {
-      "build": 577,
-      "summary": "每日備份任務異常補償",
-      "summaryEn": "Daily backup reward compensation"
+      "build": 578,
+      "summary": "智慧選圖與輪迴原因透明化",
+      "summaryEn": "Smart map exploration and rebirth explanations"
     },
     "career": {
-      "build": 577,
-      "summary": "每日備份任務異常補償",
-      "summaryEn": "Daily backup reward compensation"
+      "build": 578,
+      "summary": "智慧選圖與輪迴原因透明化",
+      "summaryEn": "Smart map exploration and rebirth explanations"
     },
     "community": {
-      "build": 577,
-      "summary": "每日備份任務異常補償",
-      "summaryEn": "Daily backup reward compensation"
+      "build": 578,
+      "summary": "智慧選圖與輪迴原因透明化",
+      "summaryEn": "Smart map exploration and rebirth explanations"
     }
   },
-  "summaryEn": "Daily backup reward compensation"
+  "summaryEn": "Smart map exploration and rebirth explanations"
 }
