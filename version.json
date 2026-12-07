@@ -1,43 +1,43 @@
 {
   "series": "2.9",
-  "build": 565,
-  "summary": "四座狩獵區域與神聖領域平衡",
+  "build": 566,
+  "summary": "全局雙語排版改善",
   "pages": {
     "main": {
-      "build": 565,
-      "summary": "四座狩獵區域與神聖領域平衡",
-      "summaryEn": "Four new hunting regions and Divine Sanctum rebalance"
+      "build": 566,
+      "summary": "全局雙語排版改善",
+      "summaryEn": "Bilingual layout improvements"
     },
     "tavern": {
-      "build": 554,
-      "summary": "戰績分享精簡",
-      "summaryEn": "Simplified career sharing"
+      "build": 566,
+      "summary": "全局雙語排版改善",
+      "summaryEn": "Bilingual layout improvements"
     },
     "survivors": {
-      "build": 564,
-      "summary": "每週變陣",
-      "summaryEn": "Weekly formations"
+      "build": 566,
+      "summary": "全局雙語排版改善",
+      "summaryEn": "Bilingual layout improvements"
     },
     "wiki": {
-      "build": 565,
-      "summary": "四座新區域與英文狩獵圖鑑",
-      "summaryEn": "New regions and English hunting guide"
+      "build": 566,
+      "summary": "全局雙語排版改善",
+      "summaryEn": "Bilingual layout improvements"
     },
     "recovery": {
-      "build": 506,
-      "summary": "獨立待補領備份救援匯出",
-      "summaryEn": "Split backup recovery export"
+      "build": 566,
+      "summary": "全局雙語排版改善",
+      "summaryEn": "Bilingual layout improvements"
     },
     "career": {
-      "build": 554,
-      "summary": "戰績分享精簡",
-      "summaryEn": "Simplified career sharing"
+      "build": 566,
+      "summary": "全局雙語排版改善",
+      "summaryEn": "Bilingual layout improvements"
     },
     "community": {
-      "build": 554,
-      "summary": "戰績分享精簡",
-      "summaryEn": "Simplified career sharing"
+      "build": 566,
+      "summary": "全局雙語排版改善",
+      "summaryEn": "Bilingual layout improvements"
     }
   },
-  "summaryEn": "Four new hunting regions and Divine Sanctum rebalance"
+  "summaryEn": "Bilingual layout improvements"
 }

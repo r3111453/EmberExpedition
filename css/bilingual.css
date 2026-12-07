@@ -1,0 +1,23 @@
+/* R566: shared bilingual sizing; preserve intentional game boards and table scrolling. */
+html { overflow-wrap: break-word; }
+body { min-width: 0; }
+button, select, textarea, input:not([type=checkbox]):not([type=radio]) { box-sizing: border-box; max-width: 100%; }
+button, a, summary, label { overflow-wrap: anywhere; }
+button { white-space: normal; line-height: 1.35; }
+fieldset, section, article, main, nav, header, footer, div { min-width: 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+img, canvas, svg { max-width: 100%; }
+:is(.topmeta,.tabs,.skillbar,.quicklinks,.modalactions,.service-actions,.quantity-actions,.inv-actions,.shareActions,.careerFilters,.combatbuttons,.mapstrip) { min-width: 0; max-width: 100%; flex-wrap: wrap; align-items: stretch; }
+:is(.tabs,.skillbar,.quicklinks,.modalactions,.service-actions,.quantity-actions,.inv-actions,.shareActions,.combatbuttons,.mapstrip) > button { height: auto; min-height: 36px; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+:is(.statgrid,.equipgrid,.sideactions) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.stat { flex-wrap: wrap; gap: 2px 6px; align-items: baseline; }
+.stat b { margin-inline-start: auto; }
+:is(.itemrow,.manage-row,.paneltitle,.modalhead,.worldhead,.targetinfo,.inv-info,.equip,.skill-unlock) { min-width: 0; overflow-wrap: anywhere; }
+:is(.itemrow,.manage-row,.paneltitle,.modalhead,.worldhead) > * { min-width: 0; max-width: 100%; }
+html[lang=en] .brand b { letter-spacing: .03em; }
+html[lang=en] .brand small { letter-spacing: .08em; }
+html[lang=en] :is(.paneltitle h3,.equipment h3) { letter-spacing: 0; }
+html[lang=en] :is(.sideactions,.servicegrid,.rightfooter,.batch-grid) > button { height: auto; min-height: 36px; align-self: stretch; }
+@media(max-width:760px) {
+ :is(.tabs,.skillbar,.quicklinks,.modalactions,.service-actions,.quantity-actions,.inv-actions,.shareActions,.combatbuttons,.mapstrip,.sideactions,.servicegrid,.rightfooter,.batch-grid) > button { min-height: 44px; }
+}
