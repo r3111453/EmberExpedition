@@ -1,3 +1,10 @@
+## R581 狩獵模式 / Hunt modes
+
+- 安全狩獵低血量時休整。冒險狩獵死亡後回營休整，恢復後續戰。
+- 舊角色首次登入預設安全狩獵。離線結算顯示狩獵及休整時間、死亡、收益與暫停原因。
+- Safe hunting rests at low HP. Adventure hunting recovers at camp after death before resuming.
+- Existing characters start in Safe mode. Offline reports show hunting and rest time, deaths, rewards and pause reasons.
+
 ## R580 自願任務保護
 
 - 每月挑戰須主動接取或開始才暫緩自動輪迴；完成、過期或解除保護後恢復。每週未完成任務可放棄，清除該次進度。保留既有戰鬥及操作保護。

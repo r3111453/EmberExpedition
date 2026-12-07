@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 580,
-  "summary": "自動輪迴與自願任務保護",
+  "build": 581,
+  "summary": "安全與冒險狩獵、離線休整與收益明細",
   "pages": {
     "main": {
-      "build": 580,
-      "summary": "自動輪迴與自願任務保護",
-      "summaryEn": "Auto rebirth and optional quest protection"
+      "build": 581,
+      "summary": "安全與冒險狩獵、離線休整與收益明細",
+      "summaryEn": "Safe and adventure hunting, offline recovery and reward details"
     },
     "tavern": {
       "build": 580,
@@ -39,5 +39,5 @@
       "summaryEn": "Auto rebirth and optional quest protection"
     }
   },
-  "summaryEn": "Auto rebirth and optional quest protection"
+  "summaryEn": "Safe and adventure hunting, offline recovery and reward details"
 }
