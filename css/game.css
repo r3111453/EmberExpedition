@@ -408,3 +408,8 @@ html[lang="en"] :is(.topbar,.score-tools){flex-wrap:wrap}
 
 /* R570: weather information wraps without widening the region header. */
 .worldhead>div:first-child{min-width:0}.worldhead .weather{max-width:45%;min-width:0;overflow-wrap:anywhere;line-height:1.4;text-align:right;flex-shrink:1}
+
+/* R579 shared unlock notice */
+.unlock-notice:not([hidden]){display:grid;gap:8px;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;min-width:0;overflow-wrap:anywhere}.unlock-notice small{display:block;color:var(--muted)}.unlock-notice-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.unlock-notice-actions button{min-height:36px;white-space:normal}
+
+.reforge-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.reforge-compare section{border:1px solid currentColor;border-radius:8px;padding:12px;overflow-wrap:anywhere}.reforge-compare h3{margin:0 0 8px}@media(max-width:480px){.reforge-compare{grid-template-columns:1fr}}
