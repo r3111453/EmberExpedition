@@ -345,10 +345,26 @@ function validFinaleHistory(rows){
 }
 let finaleLastReport=null;
 function finaleNet(gold,supply){return gold-supply;}
+function finaleAccepted(s,clock=Date.now()){
+ const month=finaleMonth(clock),spec=finaleRotation(month);
+ return s?.finaleAcceptedMonth===month&&!(s.finaleHistory||[]).some(r=>r.month===month&&r.best>=spec.goal);
+}
+function setFinaleAcceptance(accept,clock=Date.now()){
+ if(!state||!mainWritable||lastSaveFailure||expedition||dungeon||checkExternalSave())return false;
+ const month=finaleMonth(clock);
+ if(accept&&(state.finaleHistory||[]).some(r=>r.month===month&&r.best>=finaleRotation(month).goal))return false;
+ const before=JSON.parse(JSON.stringify(state));
+ if(accept)state.finaleAcceptedMonth=month;else delete state.finaleAcceptedMonth;
+ if(saveGame(false,'月度挑戰接取狀態'))return true;
+ restoreStateSnapshot(before);return false;
+}
 function startFinale(clock=Date.now()){
  const month=finaleMonth(clock),spec=finaleRotation(month);
  if(!state||!mainWritable||lastSaveFailure||state.bossRoom||state.map!==spec.map||state.hero.level<spec.level||
-    !eventEligible('endless',spec.difficulty)||checkExternalSave()||!saveGame(false,'終局挑戰入場'))return false;
+    !eventEligible('endless',spec.difficulty)||checkExternalSave())return false;
+ const before=JSON.parse(JSON.stringify(state));
+ state.finaleAcceptedMonth=month;
+ if(!saveGame(false,'終局挑戰入場')){restoreStateSnapshot(before);return false;}
  expedition={mode:'endless',difficulty:spec.difficulty,finaleMonth:month,stage:1,score:0,started:now(),deadline:Infinity};
  expedition.flow={gold:0,supply:0,loot:0,materials:0,gear:0,other:0};finaleLastReport=null;
  combatCounter=0;playerGuard=0;state.inCamp=false;target=null;
@@ -414,10 +430,11 @@ function openFinale(message=''){
  }).join('');
  showModal('每月終局挑戰','<p>台灣時間每月 1 日更新。每波保存本期最高進度，重載或退出後重新從第一波開始。</p>'+
   '<h4>'+finaleMonthText(month)+' · '+spec.name+'</h4><p>'+map.name+' · Lv.'+spec.level+' · '+eventDifficulties[spec.difficulty].name+' · '+spec.goal+' 波<br>'+spec.modifier+'<br>通關獎勵：'+DATA.items[spec.reward].name+' ×1</p>'+
-  '<div class="service-actions"><button id="startFinale" '+(ready?'':'disabled')+'>開始挑戰</button></div>'+
+  '<p>'+localized('只有接取後才暫緩自動輪迴。','Auto rebirth pauses only after accepting.')+'</p><div class="service-actions"><button id="finaleAccept" '+(expedition||dungeon?'disabled':'')+'>'+ (finaleAccepted(state)?localized('放棄輪迴保護','Release rebirth protection'):localized('接取挑戰','Accept challenge'))+'</button><button id="startFinale" '+(ready?'':'disabled')+'>開始挑戰</button></div>'+
   '<h4>徽章收藏 '+unlocked.size+' / '+finaleRotations.length+'</h4><p>'+finaleRotations.map(v=>v.name+(unlocked.has(v.key)?'（已收藏）':'')).join('、')+'</p>'+
   (finaleLastReport?.owner===state?'<h4>本次已結算收益</h4><p>波數 '+finaleLastReport.waves+' · 擊殺金幣 '+finaleLastReport.gold+' · 補給估值 '+finaleLastReport.supply+' · 淨額 '+finaleNet(finaleLastReport.gold,finaleLastReport.supply)+' · 掉落件數 '+finaleLastReport.loot+' · 材料 '+(finaleLastReport.materials||0)+' · 裝備 '+(finaleLastReport.gear||0)+' · 其他 '+(finaleLastReport.other||0)+'</p><small>補給按商店價格估算；不含出售、任務及其他收入。僅本次頁面有效。</small>':'')+'<h4>挑戰回顧</h4>'+ (rows||'<p>尚無挑戰紀錄。</p>')+
   '<p role="status">'+escapeLog(message||(!account?'帳號領獎紀錄暫時無法查閱。':''))+'</p>',true);
+ $('finaleAccept').onclick=()=>openFinale(setFinaleAcceptance(!finaleAccepted(state))?localized('已保存','Saved'):localized('未能保存','Unable to save'));
  $('startFinale').onclick=()=>{if(startFinale()){closeModal();renderAll();}else openFinale('未能開始，請確認地區、等級及存檔。');};
  document.querySelectorAll('[data-finale-claim]').forEach(button=>button.onclick=()=>{
   openFinale(claimFinale(Number(button.dataset.finaleClaim))?'已保存獎勵與徽章。':'未能領獎，請確認戰鬥狀態及存檔。');
@@ -1150,6 +1167,12 @@ function acceptWeeklyExpedition(route,map,clock=Date.now()){
  restoreStateSnapshot(snapshot);
  return false;
 }
+function abandonWeeklyExpedition(clock=Date.now()){
+ if(!state||!mainWritable||lastSaveFailure||combatLocked()||checkExternalSave()||state.weeklyExpedition?.week!==expeditionWeek(clock)||state.weeklyExpedition.progress>=weeklyRoutes[state.weeklyExpedition.route].goal)return false;
+ const before=JSON.parse(JSON.stringify(state));delete state.weeklyExpedition;
+ if(saveGame(false,'放棄每週遠征'))return true;
+ restoreStateSnapshot(before);return false;
+}
 function recordWeeklyExpedition(route,map,amount=1,clock=Date.now()){
  const current=state?.weeklyExpedition;
  if(!current||current.week!==expeditionWeek(clock)||current.route!==route||current.map!==map||
@@ -1187,11 +1210,12 @@ function openWeeklyExpedition(message=''){
  if(!account)body+='<p>帳號資料暫時無法驗證。</p>';
  else if(receipt?.week>=week)body+='<p>本期領獎已結算。</p>';
  else if(current)body+='<p>'+weeklyRouteText(current)+' · '+current.progress+' / '+weeklyRoutes[current.route].goal+'</p>'+
-  (current.progress>=weeklyRoutes[current.route].goal?'<div class="service-actions">'+rewards+'</div>':'<p>可在不同時段接續進度。</p>');
+  (current.progress>=weeklyRoutes[current.route].goal?'<div class="service-actions">'+rewards+'</div>':'<p>可在不同時段接續進度。</p><div class="service-actions"><button id="weeklyAbandon" '+locked+'>'+localized('放棄任務','Abandon quest')+'</button></div>');
  else if(!offers.length)body+='<p>角色達 Lv.20 開放。</p>';
  else body+=offers.map((offer,index)=>'<div class="itemrow"><span>'+weeklyRouteText(offer)+'</span><button data-weekly-accept="'+index+'" '+locked+'>接取</button></div>').join('');
  body+='<p>累計完成 '+total+' 週'+(next?' · 下一里程碑 '+next+' 週':'')+'。無須連續完成。</p><p role="status">'+escapeLog(message)+'</p>';
  showModal('每週遠征',body);
+ if($('weeklyAbandon'))$('weeklyAbandon').onclick=()=>{if(confirm(localized('放棄後本次進度將清除，確定？','Abandon and reset this quest progress?')))openWeeklyExpedition(abandonWeeklyExpedition()?localized('已放棄','Abandoned'):localized('未能保存','Unable to save'));};
  document.querySelectorAll('[data-weekly-accept]').forEach(button=>button.onclick=()=>{
   const offer=offers[Number(button.dataset.weeklyAccept)];
   if(!offer||!confirm('接取後本期將採用此路線。確定接取？'))return;
@@ -1882,7 +1906,7 @@ function recordRebirthInteraction(event){if(event.isTrusted===true&&!document.hi
 function rebirthChallengeGoal(s,at=Date.now()){
  if(!s)return 0;
  const month=finaleMonth(at),spec=finaleRotation(month);
- let goal=(s.finaleHistory||[]).some(r=>r.month===month&&r.best>=spec.goal)?0:spec.level;
+ let goal=finaleAccepted(s,at)?spec.level:0;
  const w=s.weeklyExpedition;
  if(w&&w.week===expeditionWeek(at)&&weeklyRoutes[w.route]&&w.progress<weeklyRoutes[w.route].goal){
   const map=maps.find(m=>m.id===w.map);
@@ -1901,7 +1925,7 @@ function rebirthStatus(){
  const at=Date.now(),h=state.hero,rows=[],need=rebirthPlan(h.rebirth).level;
  if(h.level<need)rows.push(localized('輪迴等級 Lv.','Rebirth level Lv.')+h.level+' / '+need);
  const month=finaleMonth(at),spec=finaleRotation(month);
- if(!(state.finaleHistory||[]).some(r=>r.month===month&&r.best>=spec.goal))rows.push(localized('本月終局挑戰：','Monthly finale: ')+localized(spec.name,({ward:'Month of Iron Ward',fury:'Month of Fury',pierce:'Month of Armor Break'})[spec.key])+' · Lv.'+h.level+' / '+spec.level+localized('，手動通關 '+spec.goal+' 波後恢復','; manually clear '+spec.goal+' waves to resume'));
+ if(finaleAccepted(state,at))rows.push(localized('本月終局挑戰：','Monthly finale: ')+localized(spec.name,({ward:'Month of Iron Ward',fury:'Month of Fury',pierce:'Month of Armor Break'})[spec.key])+' · Lv.'+h.level+' / '+spec.level+localized('，手動通關 '+spec.goal+' 波後恢復','; manually clear '+spec.goal+' waves to resume'));
  const w=state.weeklyExpedition;
  if(w&&w.week===expeditionWeek(at)&&weeklyRoutes[w.route]&&w.progress<weeklyRoutes[w.route].goal)rows.push(localized('每週遠征 ','Weekly expedition ')+localized(weeklyRoutes[w.route].name,({hunt:'Regional hunt',boss:'Regional boss hunt',endless:'Endless waves'})[w.route])+' '+w.progress+' / '+weeklyRoutes[w.route].goal+localized('，完成後解除此限制','; complete to remove this restriction'));
  if(expedition||dungeon||state.bossRoom||(!document.hidden&&(document.getElementById('startFinale')||document.getElementById('eventDifficulty'))))rows.push(localized('挑戰或準備中，結束後恢復','Challenge or preparation active; finish to resume'));
@@ -2043,6 +2067,7 @@ function validateSave(s){
  if(s&&s.bossMastery!==undefined){let r=s.bossMastery;if(!r||typeof r!=="object"||Array.isArray(r))return false;s.bossMastery=Object.fromEntries(Object.entries(r).filter(([k,v])=>maps.some(m=>m.id===k)&&Number.isSafeInteger(v)&&v>=0));}
  s=unpackSave(s);
  if(s?.expeditionFocus!==undefined&&!validExpeditionFocus(s.expeditionFocus))delete s.expeditionFocus;
+ if(s?.finaleAcceptedMonth!==undefined&&!validFinaleMonth(s.finaleAcceptedMonth))throw Error('invalid finale acceptance');
  if(s?.finaleHistory!==undefined&&!validFinaleHistory(s.finaleHistory))throw Error('invalid finale history');
  if(s?.finaleClaims!==undefined&&(!Array.isArray(s.finaleClaims)||new Set(s.finaleClaims).size!==s.finaleClaims.length||!s.finaleClaims.every(validFinaleMonth)))throw Error('invalid finale claims');
  if(s?.materialFlow!==undefined&&!validMaterialFlow(s.materialFlow))delete s.materialFlow;
@@ -2761,7 +2786,7 @@ function offlineEncounterEstimate(row,profile,stats,hero,weather={power:1,hit:1,
 }
 function offlineProgress(backgroundSeconds=null){if(!state)return;if(state.bossRoom){const snapshot=JSON.parse(JSON.stringify(state)),ready=bossRoomReadyAt;delete state.bossRoom;state.inCamp=true;bossRoomReadyAt=0;if(!saveGame(false)){restoreStateSnapshot(snapshot);bossRoomReadyAt=ready;}return false}if(backgroundSeconds===null&&activeSlot!==1&&!offlineSlotEligible(localStorage,activeSlot,state,now()))return;let policy=offlinePolicy();if(!policy.enabled)return;let totalElapsed=backgroundSeconds===null?Math.max(0,(now()-offlineStart(state,now(),onlineMarkers()))/1000):Math.max(0,backgroundSeconds),elapsed=Math.min(policy.hours*3600,totalElapsed);if(elapsed<60)return;let h=state.hero,m=currentMap(),p=playerStats(),scale=fieldHuntProfile(m,fieldMonsterScale(h.level,m.level)),rows=m.monsters.map(id=>({id,d:DATA.monsters[id]})),before=JSON.stringify(state),runtimeBefore={auto,target},kills=0,exp=0,gold=0,lootRows=[],used={},stopped=false,died=false,eligibleRows=0;for(let {id,d} of rows){const end=now(),element=basicAttackElement(h.classId),weather=weatherAverage(m,element,end-elapsed*1000,end),estimate=offlineEncounterEstimate(d,scale,p,h,weather);if(policy.safe&&offlineEncounterEstimate(d,scale,p,h,weatherWorst(m,element)).damage>h.maxHp*.65)continue;if(h.hp<=0||(policy.safe&&estimate.damage>h.maxHp*.65))continue;eligibleRows++;let planned=Math.floor(elapsed*.4/rows.length/estimate.seconds),n=offlineSurvival(h,estimate.damage,planned,used,policy.safe);if(h.hp===0)died=true;if(n<planned)stopped=true;lootRows.push({id,d,n});kills+=n;const rewardExp=fieldHuntExperience(d[7],scale);exp+=n*rewardExp;gold+=n*killGold(rewardExp);state.quests.kills[id]=(state.quests.kills[id]||0)+n;if(stopped)break}if(backgroundSeconds!==null&&!kills&&!stopped&&!died&&eligibleRows>0){restoreStateSnapshot(JSON.parse(before));return 'deferred'}trackMaterialHunt(m.id,'offlineSeconds',Math.floor(elapsed));if(!kills){if(died)applyOfflineDeath(h);state.offlineSummary={background:backgroundSeconds!==null,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,map:m.name,kills:0,exp:0,gold:0,potions:used,hp:h.hp,died,reason:died?'冒險狩獵死亡，已返回營地。':stopped?'補給不足，已停止狩獵。':eligibleRows===0?'沒有符合安全條件的怪物。':'時間不足以完成擊殺。'};if(!saveGame(false)){restoreStateSnapshot(JSON.parse(before));auto=runtimeBefore.auto;target=runtimeBefore.target;return}return true}let totals=()=>{let gear=0,materials=0,pending=0;for(let e of [...state.inventory,...(state.pendingLoot||[]),...(state.materialVault||[])]){if(DATA.items[e.item].slot)gear+=e.qty;else if(DATA.items[e.item].type==='material')materials+=e.qty}for(let e of state.pendingLoot||[])pending+=e.qty;return {gear,materials,pending}};migrateUsage(state);let initial=totals(),sold=huntStats().sold,skipped=huntStats().skipped,saleGold=huntStats().gold,dismantled=(state.usageStats?.counts?.autoDismantleGear||0),lootKills=0;let allocation=offlineLootAllocation(lootRows);for(let [idx,{id,d,n}] of lootRows.entries()){let count=allocation[idx];for(let i=0;i<count;i++){rollLoot({id,name:d[0],rank:d[5],boss:false,huntTier:scale.tier},true);lootKills++}}let end=totals(),lootSummary={lootKills,gear:end.gear-initial.gear,materials:end.materials-initial.materials,pending:end.pending-initial.pending,sold:huntStats().sold-sold,skipped:huntStats().skipped-skipped,saleGold:huntStats().gold-saleGold,dismantled:(state.usageStats?.counts?.autoDismantleGear||0)-dismantled};h.exp+=exp;goldChange((gold),'offline');h.kills+=kills;recordWeeklyExpedition('hunt',m.id,kills);recordQuestKill(kills);levelUp();if(died)applyOfflineDeath(h);usageAdd('offlineClaim');state.offlineSummary={background:backgroundSeconds!==null,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,map:m.name,kills,exp,gold,potions:used,hp:h.hp,died,reason:died?'冒險狩獵死亡，已返回營地。':stopped?'補給不足，已停止狩獵。':'',...lootSummary};if(!saveGame(false)){restoreStateSnapshot(JSON.parse(before));auto=runtimeBefore.auto;target=runtimeBefore.target;return}addLog((backgroundSeconds===null?'離線狩獵 ':'背景狩獵補算 ')+state.offlineSummary.minutes+' 分鐘：'+m.name+'，擊殺 '+kills+'，獲得 '+exp+' EXP、'+gold+' 金幣。','good');return true}
 
-const RELEASE_BUILD=579;
+const RELEASE_BUILD=580;
 function newerRelease(v){return !!(v&&v.series==='2.9'&&Number.isInteger(v.build)&&v.build>RELEASE_BUILD&&v.build<=100000)}
 function releaseSummary(v){return v&&typeof v.summary==='string'?v.summary.replace(/\s+/g,' ').trim().slice(0,80):''}
 function releaseNoticeText(build,summary){return typeof document!=='undefined'&&document.documentElement&&document.documentElement.lang==='en'?'New version v2.9 R'+build+'｜'+(latestSummaryEn||'Update when safe.'):'新版本 v2.9 R'+build+'｜'+(summary||'請在安全時更新遊戲。')}

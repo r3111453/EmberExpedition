@@ -1,43 +1,43 @@
 {
   "series": "2.9",
-  "build": 579,
-  "summary": "寶石、詞綴重鑄與存檔安全改善",
+  "build": 580,
+  "summary": "自動輪迴與自願任務保護",
   "pages": {
     "main": {
-      "build": 579,
-      "summary": "寶石、詞綴重鑄與存檔安全改善",
-      "summaryEn": "Jewels, affix reforging and save safety improvements"
+      "build": 580,
+      "summary": "自動輪迴與自願任務保護",
+      "summaryEn": "Auto rebirth and optional quest protection"
     },
     "tavern": {
-      "build": 579,
-      "summary": "寶石、詞綴重鑄與存檔安全改善",
-      "summaryEn": "Jewels, affix reforging and save safety improvements"
+      "build": 580,
+      "summary": "自動輪迴與自願任務保護",
+      "summaryEn": "Auto rebirth and optional quest protection"
     },
     "survivors": {
-      "build": 579,
-      "summary": "寶石、詞綴重鑄與存檔安全改善",
-      "summaryEn": "Jewels, affix reforging and save safety improvements"
+      "build": 580,
+      "summary": "自動輪迴與自願任務保護",
+      "summaryEn": "Auto rebirth and optional quest protection"
     },
     "wiki": {
-      "build": 579,
-      "summary": "寶石、詞綴重鑄與存檔安全改善",
-      "summaryEn": "Jewels, affix reforging and save safety improvements"
+      "build": 580,
+      "summary": "自動輪迴與自願任務保護",
+      "summaryEn": "Auto rebirth and optional quest protection"
     },
     "recovery": {
-      "build": 579,
-      "summary": "寶石、詞綴重鑄與存檔安全改善",
-      "summaryEn": "Jewels, affix reforging and save safety improvements"
+      "build": 580,
+      "summary": "自動輪迴與自願任務保護",
+      "summaryEn": "Auto rebirth and optional quest protection"
     },
     "career": {
-      "build": 579,
-      "summary": "寶石、詞綴重鑄與存檔安全改善",
-      "summaryEn": "Jewels, affix reforging and save safety improvements"
+      "build": 580,
+      "summary": "自動輪迴與自願任務保護",
+      "summaryEn": "Auto rebirth and optional quest protection"
     },
     "community": {
-      "build": 579,
-      "summary": "寶石、詞綴重鑄與存檔安全改善",
-      "summaryEn": "Jewels, affix reforging and save safety improvements"
+      "build": 580,
+      "summary": "自動輪迴與自願任務保護",
+      "summaryEn": "Auto rebirth and optional quest protection"
     }
   },
-  "summaryEn": "Jewels, affix reforging and save safety improvements"
+  "summaryEn": "Auto rebirth and optional quest protection"
 }
