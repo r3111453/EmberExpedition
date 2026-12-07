@@ -1,43 +1,43 @@
 {
   "series": "2.9",
-  "build": 574,
-  "summary": "智慧輪迴挑戰保護",
+  "build": 575,
+  "summary": "每日存檔備份",
   "pages": {
     "main": {
-      "build": 574,
-      "summary": "智慧輪迴挑戰保護",
-      "summaryEn": "Smart rebirth challenge protection"
+      "build": 575,
+      "summary": "每日存檔備份",
+      "summaryEn": "Daily save backup"
     },
     "tavern": {
-      "build": 574,
-      "summary": "智慧輪迴挑戰保護",
-      "summaryEn": "Smart rebirth challenge protection"
+      "build": 575,
+      "summary": "每日存檔備份",
+      "summaryEn": "Daily save backup"
     },
     "survivors": {
-      "build": 574,
-      "summary": "智慧輪迴挑戰保護",
-      "summaryEn": "Smart rebirth challenge protection"
+      "build": 575,
+      "summary": "每日存檔備份",
+      "summaryEn": "Daily save backup"
     },
     "wiki": {
-      "build": 574,
-      "summary": "智慧輪迴挑戰保護",
-      "summaryEn": "Smart rebirth challenge protection"
+      "build": 575,
+      "summary": "每日存檔備份",
+      "summaryEn": "Daily save backup"
     },
     "recovery": {
-      "build": 574,
-      "summary": "智慧輪迴挑戰保護",
-      "summaryEn": "Smart rebirth challenge protection"
+      "build": 575,
+      "summary": "每日存檔備份",
+      "summaryEn": "Daily save backup"
     },
     "career": {
-      "build": 574,
-      "summary": "智慧輪迴挑戰保護",
-      "summaryEn": "Smart rebirth challenge protection"
+      "build": 575,
+      "summary": "每日存檔備份",
+      "summaryEn": "Daily save backup"
     },
     "community": {
-      "build": 574,
-      "summary": "智慧輪迴挑戰保護",
-      "summaryEn": "Smart rebirth challenge protection"
+      "build": 575,
+      "summary": "每日存檔備份",
+      "summaryEn": "Daily save backup"
     }
   },
-  "summaryEn": "Smart rebirth challenge protection"
+  "summaryEn": "Daily save backup"
 }
