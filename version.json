@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 567,
-  "summary": "恢復 R565 緊湊按鈕排版",
+  "build": 568,
+  "summary": "狩獵區域單行橫向捲動",
   "pages": {
     "main": {
-      "build": 567,
-      "summary": "恢復 R565 緊湊按鈕排版",
-      "summaryEn": "Restore compact R565 controls"
+      "build": 568,
+      "summary": "狩獵區域單行橫向捲動",
+      "summaryEn": "Single-row scrolling hunting regions"
     },
     "tavern": {
       "build": 567,

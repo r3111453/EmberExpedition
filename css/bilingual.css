@@ -7,8 +7,8 @@ html[lang=en] button:not(.topmeta button) { white-space: normal; line-height: 1.
 fieldset, section, article, main, nav, header, footer, div { min-width: 0; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 img, canvas, svg { max-width: 100%; }
-html[lang=en] :is(.tabs,.skillbar,.quicklinks,.modalactions,.service-actions,.quantity-actions,.inv-actions,.shareActions,.careerFilters,.combatbuttons,.mapstrip) { min-width: 0; max-width: 100%; flex-wrap: wrap; align-items: stretch; }
-html[lang=en] :is(.tabs,.skillbar,.quicklinks,.modalactions,.service-actions,.quantity-actions,.inv-actions,.shareActions,.combatbuttons,.mapstrip) > button { height: auto; min-height: 36px; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+html[lang=en] :is(.tabs,.skillbar,.quicklinks,.modalactions,.service-actions,.quantity-actions,.inv-actions,.shareActions,.careerFilters,.combatbuttons) { min-width: 0; max-width: 100%; flex-wrap: wrap; align-items: stretch; }
+html[lang=en] :is(.tabs,.skillbar,.quicklinks,.modalactions,.service-actions,.quantity-actions,.inv-actions,.shareActions,.combatbuttons) > button { height: auto; min-height: 36px; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 html[lang=en] :is(.statgrid,.equipgrid,.sideactions) { grid-template-columns: repeat(2,minmax(0,1fr)); }
 html[lang=en] .stat { flex-wrap: wrap; gap: 2px 6px; align-items: baseline; }
 html[lang=en] .stat b { margin-inline-start: auto; }
@@ -19,9 +19,17 @@ html[lang=en] .brand small { letter-spacing: .08em; }
 html[lang=en] :is(.paneltitle h3,.equipment h3) { letter-spacing: 0; }
 html[lang=en] :is(.sideactions,.servicegrid,.rightfooter,.batch-grid) > button { height: auto; min-height: 36px; align-self: stretch; }
 @media(max-width:760px) {
- html[lang=en] :is(.tabs,.skillbar,.quicklinks,.modalactions,.service-actions,.quantity-actions,.inv-actions,.shareActions,.combatbuttons,.mapstrip,.sideactions,.servicegrid,.rightfooter,.batch-grid) > button { min-height: 44px; }
+ html[lang=en] :is(.tabs,.skillbar,.quicklinks,.modalactions,.service-actions,.quantity-actions,.inv-actions,.shareActions,.combatbuttons,.sideactions,.servicegrid,.rightfooter,.batch-grid) > button { min-height: 44px; }
 }
 
 /* R567: preserve R565 header geometry; wrap whole English controls, not their container height. */
 .topmeta { align-items: center; }
 html[lang=en] .topmeta > :is(button,a) { flex: 0 0 auto; max-width: 100%; overflow-wrap: normal; }
+
+/* R568: compact single-line region rail, both languages. */
+.maprail { display:flex; align-items:center; gap:4px; min-width:0; }
+.maprail .mapstrip { flex:1 1 0; min-width:0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+.maprail .mapstrip::-webkit-scrollbar { display:none; }
+html .maprail .mapstrip > button, html[lang=en] .maprail .mapstrip > button { flex:0 0 auto; white-space:nowrap; overflow-wrap:normal; min-height:30px; font-size:10px; padding:6px 9px; }
+.maprail .maparrow { flex:0 0 auto; padding:3px 7px; min-height:30px; }
+.maprail .maparrow[hidden] { display:none; }
