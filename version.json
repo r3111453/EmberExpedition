@@ -1,43 +1,43 @@
 {
   "series": "2.9",
-  "build": 566,
-  "summary": "全局雙語排版改善",
+  "build": 567,
+  "summary": "恢復 R565 緊湊按鈕排版",
   "pages": {
     "main": {
-      "build": 566,
-      "summary": "全局雙語排版改善",
-      "summaryEn": "Bilingual layout improvements"
+      "build": 567,
+      "summary": "恢復 R565 緊湊按鈕排版",
+      "summaryEn": "Restore compact R565 controls"
     },
     "tavern": {
-      "build": 566,
-      "summary": "全局雙語排版改善",
-      "summaryEn": "Bilingual layout improvements"
+      "build": 567,
+      "summary": "恢復 R565 緊湊按鈕排版",
+      "summaryEn": "Restore compact R565 controls"
     },
     "survivors": {
-      "build": 566,
-      "summary": "全局雙語排版改善",
-      "summaryEn": "Bilingual layout improvements"
+      "build": 567,
+      "summary": "恢復 R565 緊湊按鈕排版",
+      "summaryEn": "Restore compact R565 controls"
     },
     "wiki": {
-      "build": 566,
-      "summary": "全局雙語排版改善",
-      "summaryEn": "Bilingual layout improvements"
+      "build": 567,
+      "summary": "恢復 R565 緊湊按鈕排版",
+      "summaryEn": "Restore compact R565 controls"
     },
     "recovery": {
-      "build": 566,
-      "summary": "全局雙語排版改善",
-      "summaryEn": "Bilingual layout improvements"
+      "build": 567,
+      "summary": "恢復 R565 緊湊按鈕排版",
+      "summaryEn": "Restore compact R565 controls"
     },
     "career": {
-      "build": 566,
-      "summary": "全局雙語排版改善",
-      "summaryEn": "Bilingual layout improvements"
+      "build": 567,
+      "summary": "恢復 R565 緊湊按鈕排版",
+      "summaryEn": "Restore compact R565 controls"
     },
     "community": {
-      "build": 566,
-      "summary": "全局雙語排版改善",
-      "summaryEn": "Bilingual layout improvements"
+      "build": 567,
+      "summary": "恢復 R565 緊湊按鈕排版",
+      "summaryEn": "Restore compact R565 controls"
     }
   },
-  "summaryEn": "Bilingual layout improvements"
+  "summaryEn": "Restore compact R565 controls"
 }
