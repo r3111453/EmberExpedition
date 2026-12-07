@@ -1,43 +1,43 @@
 {
   "series": "2.9",
-  "build": 569,
-  "summary": "精簡頂部導覽及酒館戰績入口",
+  "build": 570,
+  "summary": "區域天候實戰效果",
   "pages": {
     "main": {
-      "build": 569,
-      "summary": "精簡頂部導覽及酒館戰績入口",
-      "summaryEn": "Compact navigation and tavern career entry"
+      "build": 570,
+      "summary": "區域天候實戰效果",
+      "summaryEn": "Regional weather combat effects"
     },
     "tavern": {
-      "build": 569,
-      "summary": "精簡頂部導覽及酒館戰績入口",
-      "summaryEn": "Compact navigation and tavern career entry"
+      "build": 570,
+      "summary": "區域天候實戰效果",
+      "summaryEn": "Regional weather combat effects"
     },
     "survivors": {
-      "build": 569,
-      "summary": "精簡頂部導覽及酒館戰績入口",
-      "summaryEn": "Compact navigation and tavern career entry"
+      "build": 570,
+      "summary": "區域天候實戰效果",
+      "summaryEn": "Regional weather combat effects"
     },
     "wiki": {
-      "build": 569,
-      "summary": "精簡頂部導覽及酒館戰績入口",
-      "summaryEn": "Compact navigation and tavern career entry"
+      "build": 570,
+      "summary": "區域天候實戰效果",
+      "summaryEn": "Regional weather combat effects"
     },
     "recovery": {
-      "build": 569,
-      "summary": "精簡頂部導覽及酒館戰績入口",
-      "summaryEn": "Compact navigation and tavern career entry"
+      "build": 570,
+      "summary": "區域天候實戰效果",
+      "summaryEn": "Regional weather combat effects"
     },
     "career": {
-      "build": 569,
-      "summary": "精簡頂部導覽及酒館戰績入口",
-      "summaryEn": "Compact navigation and tavern career entry"
+      "build": 570,
+      "summary": "區域天候實戰效果",
+      "summaryEn": "Regional weather combat effects"
     },
     "community": {
-      "build": 569,
-      "summary": "精簡頂部導覽及酒館戰績入口",
-      "summaryEn": "Compact navigation and tavern career entry"
+      "build": 570,
+      "summary": "區域天候實戰效果",
+      "summaryEn": "Regional weather combat effects"
     }
   },
-  "summaryEn": "Compact navigation and tavern career entry"
+  "summaryEn": "Regional weather combat effects"
 }
