@@ -1,43 +1,43 @@
 {
   "series": "2.9",
-  "build": 575,
-  "summary": "每日存檔備份",
+  "build": 577,
+  "summary": "每日備份任務異常補償",
   "pages": {
     "main": {
-      "build": 575,
-      "summary": "每日存檔備份",
-      "summaryEn": "Daily save backup"
+      "build": 577,
+      "summary": "每日備份任務異常補償",
+      "summaryEn": "Daily backup reward compensation"
     },
     "tavern": {
-      "build": 575,
-      "summary": "每日存檔備份",
-      "summaryEn": "Daily save backup"
+      "build": 577,
+      "summary": "每日備份任務異常補償",
+      "summaryEn": "Daily backup reward compensation"
     },
     "survivors": {
-      "build": 575,
-      "summary": "每日存檔備份",
-      "summaryEn": "Daily save backup"
+      "build": 577,
+      "summary": "每日備份任務異常補償",
+      "summaryEn": "Daily backup reward compensation"
     },
     "wiki": {
-      "build": 575,
-      "summary": "每日存檔備份",
-      "summaryEn": "Daily save backup"
+      "build": 577,
+      "summary": "每日備份任務異常補償",
+      "summaryEn": "Daily backup reward compensation"
     },
     "recovery": {
-      "build": 575,
-      "summary": "每日存檔備份",
-      "summaryEn": "Daily save backup"
+      "build": 577,
+      "summary": "每日備份任務異常補償",
+      "summaryEn": "Daily backup reward compensation"
     },
     "career": {
-      "build": 575,
-      "summary": "每日存檔備份",
-      "summaryEn": "Daily save backup"
+      "build": 577,
+      "summary": "每日備份任務異常補償",
+      "summaryEn": "Daily backup reward compensation"
     },
     "community": {
-      "build": 575,
-      "summary": "每日存檔備份",
-      "summaryEn": "Daily save backup"
+      "build": 577,
+      "summary": "每日備份任務異常補償",
+      "summaryEn": "Daily backup reward compensation"
     }
   },
-  "summaryEn": "Daily save backup"
+  "summaryEn": "Daily backup reward compensation"
 }
