@@ -204,3 +204,96 @@ Object.assign(DATA.skills,{
  hollowChain:{name:'空魂鎖',icon:'☽',cost:12,cd:9,power:1.65,element:'arcane',stagger:true,desc:'秘能攻擊，命中後震懾 1 回合。'},
  emberPact:{name:'餘火密契',icon:'☽',cost:10,cd:7,power:1.6,element:'fire',leech:.25,desc:'火屬性攻擊，將 25% 的傷害轉為生命。'}
 });
+
+// R565: four field regions bridge the desert and the final Sanctum.
+DATA.regionEnglish={
+ lorencia:['Lorencia','A frontier guarded by embers and ancient oaths.'],
+ elfland:['Elven Forest','Woodland predators and awakened guardians roam the forest.'],
+ ice:['Frozen Reach','Ice and wind conceal the trail of the glacier wyrm.'],
+ dungeon:['Forgotten Crypt','Descend among cursed guardians and restless spirits.'],
+ tower:['Lost Tower','Astral constructs guard the upper reaches.'],
+ desert:['Death Desert','Sandstorms sweep the ruins beneath the dunes.'],
+ sanctum:['Divine Sanctum','The final hunting region. Its guardians wield disabling attacks.'],
+ basaltMarch:['Basalt March','Break through a sentry line that weakens armor.'],
+ stormCauseway:['Storm Causeway','Cross a storm front where enemies drain momentum.'],
+ duskObservatory:['Dusk Observatory','Prepare elemental defenses against astral and shadow attacks.'],
+ oathGate:['Oathgate','Survive the wardens’ freezing attacks before entering the Sanctum.']
+};
+DATA.monsterEnglish={
+ basaltGuard:'Basalt Sentry',emberRam:'Ember Ram',forgeBrute:'Forge Brute',basaltMarshal:'Basalt Marshal',
+ galeStalker:'Gale Stalker',stormHerald:'Storm Herald',thunderIdol:'Thunder Idol',tempestKnight:'Tempest Knight',
+ duskScribe:'Dusk Scribe',voidHound:'Void Hound',starMirror:'Astral Mirror',eclipseOracle:'Eclipse Oracle',
+ oathSentry:'Oath Sentry',frostVotary:'Frost Votary',lumenWarden:'Lumen Warden',gateArbiter:'Gate Arbiter',
+ sanctumWatcher:'Sanctum Watcher',sanctumHunter:'Starlight Hunter',sanctumJudge:'Judgment Apostle',
+ sanctumWarden:'Eternal Warden',divineGuardian:'Divine Guardian',
+ ancientGuardian:'Ancient Guardian',elderTreant:'Elder Treant',glacierWyrm:'Glacier Wyrm',cryptLord:'Crypt Lord',
+ astralSentinel:'Astral Sentinel',sandColossus:'Sand Colossus'
+};
+DATA.itemEnglish={basaltAegis:'Basalt Aegis',tempestGreaves:'Tempest Greaves',eclipseLens:'Eclipse Lens',oathguardHelm:'Oathguard Helm'};
+Object.assign(DATA.monsters,{
+ basaltGuard:['玄岩哨兵',60,3000,137,96,'普通','♜',2050,'earth'],
+ emberRam:['餘火角獸',63,3800,155,110,'強力','♈',2580,'fire'],
+ forgeBrute:['熔鑄巨卒',67,4650,175,128,'精英','⚒',3220,'fire'],
+ basaltMarshal:['玄岩統領',72,32000,335,205,'首領','♜',21300,'earth'],
+ galeStalker:['疾風巡獵者',78,4650,181,127,'普通','➶',2760,null],
+ stormHerald:['風暴傳令者',81,5500,206,149,'強力','ϟ',3380,'arcane'],
+ thunderIdol:['雷鳴石像',85,6750,232,174,'精英','♟',4130,'earth'],
+ tempestKnight:['雷脊騎士',90,49000,450,265,'首領','ϟ',25300,'arcane'],
+ duskScribe:['暮星書吏',94,6850,239,172,'普通','✧',3520,'arcane'],
+ voidHound:['虛空獵犬',97,8250,274,202,'強力','♢',4480,'dark'],
+ starMirror:['星鏡衛士',101,10100,312,234,'精英','◈',5470,'arcane'],
+ eclipseOracle:['蝕星先知',106,75000,610,355,'首領','◈',31500,'dark'],
+ oathSentry:['誓門哨衛',108,10600,324,230,'普通','♜',4920,'holy'],
+ frostVotary:['霜誓信徒',112,12600,365,263,'強力','❄',5810,'ice'],
+ lumenWarden:['逐光鎮守者',116,15100,420,306,'精英','⛨',6750,'holy'],
+ gateArbiter:['誓門仲裁者',121,115000,795,495,'首領','⛨',38100,'ice'],
+ sanctumWatcher:['聖域巡守',122,15700,440,310,'普通','♜',5650,'holy'],
+ sanctumHunter:['星輝獵手',125,19000,490,355,'強力','🏹',6900,'arcane'],
+ sanctumJudge:['裁決使徒',129,22800,560,410,'精英','⚔',8500,'fire'],
+ sanctumWarden:['永恆守衛',132,27100,635,475,'精英','🛡',10500,'holy'],
+ divineGuardian:['神聖守護者',140,166000,995,625,'首領','☼',45000,'holy']
+});
+Object.assign(DATA.items,{
+ basaltAegis:{name:'玄岩護陣鎧',type:'armor',slot:'盔甲',rarity:'legendary',def:58,hp:160,vit:10,price:4400},
+ tempestGreaves:{name:'疾雷長靴',type:'armor',slot:'鞋子',rarity:'legendary',def:40,agi:14,crit:3,price:4400},
+ eclipseLens:{name:'蝕星透鏡',type:'armor',slot:'飾品',rarity:'legendary',def:20,int:8,mastery:10,price:4500},
+ oathguardHelm:{name:'守誓者戰盔',type:'armor',slot:'頭盔',rarity:'legendary',def:48,hp:130,spi:10,price:4600}
+});
+const sanctumRegion=DATA.maps.find(map=>map.id==='sanctum');
+sanctumRegion.desc='最終狩獵區域。守衛擅長破甲、燃燒和凍結。';
+DATA.maps.splice(DATA.maps.indexOf(sanctumRegion),0,
+ {id:'basaltMarch',name:'玄岩邊境',level:60,questRank:6,terrain:'desert',desc:'破甲哨兵與火屬性的巨卒守在熔岩隘口。',monsters:['basaltGuard','emberRam','forgeBrute'],boss:'basaltMarshal',drops:['sunCrescent','solarArmor','solarPendant','sunstone','desertRelic'],regionalGear:['solarArmor','solarPendant'],exclusiveGear:['basaltAegis']},
+ {id:'stormCauseway',name:'雷脊古道',level:78,questRank:7,terrain:'tower',desc:'狹窄古道上，風暴與突襲使長時間狩獵更考驗續航。',monsters:['galeStalker','stormHerald','thunderIdol'],boss:'tempestKnight',drops:['starSpear','astralArmor','astralPendant','voidEssence','celestialRune'],regionalGear:['astralArmor','astralPendant'],exclusiveGear:['tempestGreaves']},
+ {id:'duskObservatory',name:'暮星觀測臺',level:94,questRank:8,terrain:'tower',desc:'星鏡映出陰影，元素抗性與破防能左右戰局。',monsters:['duskScribe','voidHound','starMirror'],boss:'eclipseOracle',drops:['starSpear','astralArmor','astralPendant','soulShard','celestialRune'],regionalGear:['astralArmor','astralPendant'],exclusiveGear:['eclipseLens']},
+ {id:'oathGate',name:'守誓之門',level:108,questRank:9,terrain:'ice',desc:'霜與聖光封住最後一道山口，這裡可先收集聖域碎晶。',monsters:['oathSentry','frostVotary','lumenWarden'],boss:'gateArbiter',drops:['sanctumSword','sanctumArmor','sanctumPendant','celestialRune','sanctumShard'],regionalGear:['sanctumArmor','sanctumPendant'],exclusiveGear:['oathguardHelm']}
+);
+sanctumRegion.questRank=6;
+
+Object.assign(DATA.monsterEnglish,{
+ slime:'Marsh Slime',goblin:'Wild Goblin',wolf:'Ashfang Wolf',orc:'Wasteland Orc',ashKnight:'Ash Knight',
+ thornSprite:'Thorn Sprite',mushroom:'Mistcap',forestStalker:'Forest Stalker',venomDryad:'Venom Dryad',
+ frostBat:'Frostwing Bat',iceWolf:'Tundra Wolf',snowGhoul:'Snowbound Ghoul',frostKnight:'Frozen Knight',
+ boneSoldier:'Crypt Skeleton',cryptMage:'Crypt Mage',plagueHound:'Plague Hound',abyssGuard:'Abyssal Guard',
+ chaosImp:'Chaos Imp',voidArcher:'Void Archer',fallenAngel:'Fallen Angel',towerWarden:'Tower Warden',
+ sandCrawler:'Sand Crawler',scorpion:'Red Sand Scorpion',duneReaver:'Dune Reaver',sunCultist:'Sun Cultist'
+});
+Object.assign(DATA.itemEnglish,{
+ sunCrescent:'Sun Crescent',solarArmor:'Solar Armor',solarPendant:'Solar Pendant',sunstone:'Sunstone',desertRelic:'Desert Relic',
+ starSpear:'Star Spear',astralArmor:'Astral Armor',astralPendant:'Astral Pendant',voidEssence:'Void Essence',
+ celestialRune:'Celestial Rune',soulShard:'Soul Shard',sanctumSword:'Sanctum Oathblade',sanctumArmor:'Sanctum Armor',
+ sanctumPendant:'Sanctum Pendant',sanctumShard:'Sanctum Shard',sanctumCore:'Sanctum Core',radiantVerdict:'Radiant Verdict'
+});
+DATA.skillEnglish={
+ bulwarkCut:['Bulwark Cleave','Strike and reduce incoming damage for two turns.'],
+ cinderRiposte:['Cinder Riposte','Deals ×1.5 damage at or below 30% health.'],
+ glacialLance:['Glacial Lance','Ice damage. Staggers the target for one turn on hit.'],
+ manaEmber:['Ember Sigil','Low-cost fire damage and three turns of damage over time.'],
+ pinningArrow:['Pinning Arrow','Staggers the target for one turn on hit.'],
+ horizonShot:['Horizon Shot','Deals ×1.5 damage to targets at or below 30% health.'],
+ vigilLight:['Vigil Light','Heals and reduces incoming damage for two turns.'],
+ dawnBrand:['Dawn Brand','Holy damage and three turns of damage over time.'],
+ severTendon:['Sever Tendon','Staggers the target for one turn on hit.'],
+ veilStrike:['Bloodveil Blade','Restores health equal to 22% of damage dealt.'],
+ hollowChain:['Hollow Chain','Arcane damage. Staggers the target for one turn on hit.'],
+ emberPact:['Ember Pact','Fire damage. Restores health equal to 25% of damage dealt.']
+};

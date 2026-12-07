@@ -401,3 +401,7 @@ html[lang="en"] :is(.topbar,.score-tools){flex-wrap:wrap}
 /* Optional techniques use the same row grid as existing skill actions. */
 .skill-unlock { display: block; margin: .25rem 0; }
 [data-skill-slot] { max-width: 100%; }
+
+/* Keep all region choices visible when the route wraps. */
+.mapstrip { flex-wrap: wrap; }
+.mapstrip button { min-height: 30px; }

@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 564,
-  "summary": "職業實用、技能分支與每週變陣",
+  "build": 565,
+  "summary": "四座狩獵區域與神聖領域平衡",
   "pages": {
     "main": {
-      "build": 564,
-      "summary": "職業實用、技能分支與每週變陣",
-      "summaryEn": "Class gear utility, combat techniques, and weekly formations"
+      "build": 565,
+      "summary": "四座狩獵區域與神聖領域平衡",
+      "summaryEn": "Four new hunting regions and Divine Sanctum rebalance"
     },
     "tavern": {
       "build": 554,
@@ -19,9 +19,9 @@
       "summaryEn": "Weekly formations"
     },
     "wiki": {
-      "build": 564,
-      "summary": "職業技能分支",
-      "summaryEn": "Class combat techniques"
+      "build": 565,
+      "summary": "四座新區域與英文狩獵圖鑑",
+      "summaryEn": "New regions and English hunting guide"
     },
     "recovery": {
       "build": 506,
@@ -39,5 +39,5 @@
       "summaryEn": "Simplified career sharing"
     }
   },
-  "summaryEn": "Class gear utility, combat techniques, and weekly formations"
+  "summaryEn": "Four new hunting regions and Divine Sanctum rebalance"
 }

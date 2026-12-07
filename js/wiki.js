@@ -21,8 +21,26 @@ if(skillRoot&&typeof DATA !== 'undefined'){
  }).join('');
 }
 const mapRoot=document.getElementById('mapCards');
-if(mapRoot&&typeof DATA !== 'undefined'){mapRoot.innerHTML=DATA.maps.map(m=>{const names=m.monsters.map(id=>DATA.monsters[id]?.[0]||id);const boss=DATA.monsters[m.boss]?.[0]||m.boss;const drops=m.drops.map(id=>DATA.items[id]?.name||id);return `<article class="card" data-search><h3>${esc(m.name)} · 建議 Lv.${m.level}</h3><p>${esc(m.desc)}</p><p><b>一般魔物：</b>${names.map(esc).join('、')}</p><p><b>區域首領：</b>${esc(boss)}</p><p><b>區域掉落池：</b>${drops.map(esc).join('、')}</p>${m.exclusiveGear?`<p><b>Lv.100 野外區域首領限定：</b>${m.exclusiveGear.map(id=>esc(DATA.items[id].name)).join('、')}（${DATA.exclusiveBossGearChance*100}% ${m.exclusiveGear.length===1?'取得':'抽取一件'}${m.id==='tower'?'；星穹必有元素精通詞綴':m.id==='desert'?'；日蝕必有暴擊詞綴':''}）</p>`:''}</article>`}).join('');}
+function renderMaps(){
+ if(!mapRoot||typeof DATA==='undefined')return;
+ const en=document.documentElement?.lang==='en',t=(zh,eng)=>en?eng:zh;
+ const item=id=>esc(t(DATA.items[id]?.name||id,DATA.itemEnglish[id]||DATA.items[id]?.name||id));
+ const monster=id=>esc(t(DATA.monsters[id]?.[0]||id,DATA.monsterEnglish[id]||DATA.monsters[id]?.[0]||id));
+ mapRoot.innerHTML=DATA.maps.map(m=>{
+  const [name,desc]=en?DATA.regionEnglish[m.id]:[m.name,m.desc];
+  const exclusive=m.exclusiveGear?.length?'<p><b>'+t('Lv.100 野外區域首領限定：','Lv.100 regional boss exclusives: ')+'</b>'+m.exclusiveGear.map(item).join('、')+
+   '（'+DATA.exclusiveBossGearChance*100+'% '+(m.exclusiveGear.length===1?t('取得','drop chance'):t('抽取一件','chance to drop one item'))+
+   (m.id==='tower'?t('；星穹必有元素精通詞綴','; Astral set includes elemental mastery'):m.id==='desert'?t('；日蝕必有暴擊詞綴','; Eclipse set includes critical chance'):'')+'）</p>':'';
+  return '<article class="card" data-search><h3>'+esc(name)+t(' · 建議 Lv.',' · Recommended Lv.')+m.level+'</h3><p>'+esc(desc)+
+   '</p><p><b>'+t('一般魔物：','Monsters: ')+'</b>'+m.monsters.map(monster).join('、')+
+   '</p><p><b>'+t('區域首領：','Regional boss: ')+'</b>'+monster(m.boss)+
+   '</p><p><b>'+t('區域掉落池：','Regional loot: ')+'</b>'+m.drops.map(item).join('、')+'</p>'+exclusive+'</article>';
+ }).join('');
+}
+renderMaps();
 const input=document.getElementById('wikiSearch'),empty=document.getElementById('noResults');
 function filter(){const q=(input?.value||'').trim().toLocaleLowerCase();let shown=0;document.querySelectorAll('[data-search]').forEach(el=>{const hit=!q||el.textContent.toLocaleLowerCase().includes(q);el.hidden=!hit;if(hit)shown++});document.querySelectorAll('[data-section]').forEach(s=>{const visible=[...s.querySelectorAll('[data-search]')].some(x=>!x.hidden);s.hidden=!!q&&!visible});if(empty)empty.style.display=shown?'none':'block';}
 input?.addEventListener('input',filter);
+document.addEventListener?.('DOMContentLoaded',()=>{renderMaps();filter()},{once:true});
+if(typeof window!=='undefined')window.addEventListener?.('ember-language',()=>{renderMaps();filter()});
 })();
