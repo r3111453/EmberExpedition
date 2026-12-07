@@ -1,43 +1,43 @@
 {
   "series": "2.9",
-  "build": 568,
-  "summary": "狩獵區域單行橫向捲動",
+  "build": 569,
+  "summary": "精簡頂部導覽及酒館戰績入口",
   "pages": {
     "main": {
-      "build": 568,
-      "summary": "狩獵區域單行橫向捲動",
-      "summaryEn": "Single-row scrolling hunting regions"
+      "build": 569,
+      "summary": "精簡頂部導覽及酒館戰績入口",
+      "summaryEn": "Compact navigation and tavern career entry"
     },
     "tavern": {
-      "build": 567,
-      "summary": "恢復 R565 緊湊按鈕排版",
-      "summaryEn": "Restore compact R565 controls"
+      "build": 569,
+      "summary": "精簡頂部導覽及酒館戰績入口",
+      "summaryEn": "Compact navigation and tavern career entry"
     },
     "survivors": {
-      "build": 567,
-      "summary": "恢復 R565 緊湊按鈕排版",
-      "summaryEn": "Restore compact R565 controls"
+      "build": 569,
+      "summary": "精簡頂部導覽及酒館戰績入口",
+      "summaryEn": "Compact navigation and tavern career entry"
     },
     "wiki": {
-      "build": 567,
-      "summary": "恢復 R565 緊湊按鈕排版",
-      "summaryEn": "Restore compact R565 controls"
+      "build": 569,
+      "summary": "精簡頂部導覽及酒館戰績入口",
+      "summaryEn": "Compact navigation and tavern career entry"
     },
     "recovery": {
-      "build": 567,
-      "summary": "恢復 R565 緊湊按鈕排版",
-      "summaryEn": "Restore compact R565 controls"
+      "build": 569,
+      "summary": "精簡頂部導覽及酒館戰績入口",
+      "summaryEn": "Compact navigation and tavern career entry"
     },
     "career": {
-      "build": 567,
-      "summary": "恢復 R565 緊湊按鈕排版",
-      "summaryEn": "Restore compact R565 controls"
+      "build": 569,
+      "summary": "精簡頂部導覽及酒館戰績入口",
+      "summaryEn": "Compact navigation and tavern career entry"
     },
     "community": {
-      "build": 567,
-      "summary": "恢復 R565 緊湊按鈕排版",
-      "summaryEn": "Restore compact R565 controls"
+      "build": 569,
+      "summary": "精簡頂部導覽及酒館戰績入口",
+      "summaryEn": "Compact navigation and tavern career entry"
     }
   },
-  "summaryEn": "Restore compact R565 controls"
+  "summaryEn": "Compact navigation and tavern career entry"
 }
