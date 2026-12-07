@@ -180,3 +180,27 @@ for(const [id,name,slot,rarity,stats,source] of [
  ['abyssOathPendant','深淵誓約墜飾','項鍊','legendary',{def:22,hp:100,mastery:6},'深淵遠征'],
  ['tideResolveRing','魔潮堅毅之戒','戒指','legendary',{vit:8,def:18,hp:80},'無盡魔潮']
 ]) DATA.items[id]={name,type:'armor',slot:'飾品',rarity,...stats,price:1200,desc:source+'專屬掉落'};
+
+// Optional combat techniques inherit the base class after promotion.
+DATA.skillBranches = {
+ knight:[['bulwarkCut',20],['cinderRiposte',35]],
+ wizard:[['glacialLance',20],['manaEmber',35]],
+ ranger:[['pinningArrow',20],['horizonShot',35]],
+ cleric:[['vigilLight',20],['dawnBrand',35]],
+ assassin:[['severTendon',20],['veilStrike',35]],
+ summoner:[['hollowChain',20],['emberPact',35]]
+};
+Object.assign(DATA.skills,{
+ bulwarkCut:{name:'磐盾破陣',icon:'⛨',cost:11,cd:10,power:1.35,guard:2,desc:'攻擊並減傷 2 回合，適合高承傷狩獵。'},
+ cinderRiposte:{name:'灰鋒反擊',icon:'⚔',cost:12,cd:7,power:2.15,desperate:true,desc:'生命不高於 30% 時，傷害 ×1.5。'},
+ glacialLance:{name:'冰棘穿刺',icon:'❄',cost:13,cd:9,power:1.85,element:'ice',stagger:true,desc:'冰屬性攻擊，命中後震懾 1 回合。'},
+ manaEmber:{name:'伏火印',icon:'✧',cost:8,cd:6,power:1.3,element:'fire',dot:3,desc:'低耗魔火屬性攻擊，附加 3 回合持續傷害。'},
+ pinningArrow:{name:'鎖足箭',icon:'➶',cost:11,cd:10,power:1.6,stagger:true,desc:'命中後震懾 1 回合，打斷敵人當回合行動。'},
+ horizonShot:{name:'逐日狙擊',icon:'➶',cost:14,cd:8,power:2.1,execute:true,desc:'目標生命不高於 30% 時，傷害 ×1.5。'},
+ vigilLight:{name:'守夜聖光',icon:'✚',cost:14,cd:11,heal:.16,guard:2,desc:'少量治療並減傷 2 回合，適合高承傷狩獵。'},
+ dawnBrand:{name:'破曉聖印',icon:'✚',cost:9,cd:6,power:1.55,element:'holy',dot:3,desc:'神聖攻擊，附加 3 回合持續傷害。'},
+ severTendon:{name:'斷筋刃',icon:'♢',cost:11,cd:8,power:1.55,stagger:true,desc:'命中後震懾 1 回合，打斷敵人當回合行動。'},
+ veilStrike:{name:'血幕飛刃',icon:'♢',cost:12,cd:7,power:1.75,leech:.22,desc:'將 22% 的傷害轉為生命，適合長時間狩獵。'},
+ hollowChain:{name:'空魂鎖',icon:'☽',cost:12,cd:9,power:1.65,element:'arcane',stagger:true,desc:'秘能攻擊，命中後震懾 1 回合。'},
+ emberPact:{name:'餘火密契',icon:'☽',cost:10,cd:7,power:1.6,element:'fire',leech:.25,desc:'火屬性攻擊，將 25% 的傷害轉為生命。'}
+});

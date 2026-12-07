@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 563,
-  "summary": "遠征路線與回歸指引",
+  "build": 564,
+  "summary": "職業實用、技能分支與每週變陣",
   "pages": {
     "main": {
-      "build": 563,
-      "summary": "遠征路線與回歸指引",
-      "summaryEn": "Expedition goals and returning-player guide"
+      "build": 564,
+      "summary": "職業實用、技能分支與每週變陣",
+      "summaryEn": "Class gear utility, combat techniques, and weekly formations"
     },
     "tavern": {
       "build": 554,
@@ -14,14 +14,14 @@
       "summaryEn": "Simplified career sharing"
     },
     "survivors": {
-      "build": 554,
-      "summary": "戰績分享精簡",
-      "summaryEn": "Simplified career sharing"
+      "build": 564,
+      "summary": "每週變陣",
+      "summaryEn": "Weekly formations"
     },
     "wiki": {
-      "build": 458,
-      "summary": "區域首領限定裝備",
-      "summaryEn": "Regional boss equipment"
+      "build": 564,
+      "summary": "職業技能分支",
+      "summaryEn": "Class combat techniques"
     },
     "recovery": {
       "build": 506,
@@ -39,5 +39,5 @@
       "summaryEn": "Simplified career sharing"
     }
   },
-  "summaryEn": "Expedition goals and returning-player guide"
+  "summaryEn": "Class gear utility, combat techniques, and weekly formations"
 }
