@@ -299,3 +299,21 @@ DATA.skillEnglish={
 };
 
 Object.assign(DATA.itemEnglish,{moonHerb:'Moon Herb',livingBark:'Living Bark',ironOre:'Iron Ore',iceCrystal:'Ice Crystal',frozenCore:'Frozen Core',ancientSeal:'Ancient Seal',bossEmber:'Boss Ember',tideShard:'Tide Shard',tideCore:'Tide Core',blessingJewel:'Blessing Jewel',soulJewel:'Soul Jewel',lifeJewel:'Life Jewel',elementScroll:'Element Scroll',trialSeal:'Trial Seal',kalimaSeal:'Kalima Seal',chaosCrystal:'Chaos Crystal',goldenBox:'Golden Box'});
+
+// R582 ecology: region-specific field samples and room-only seals.
+DATA.ecologyField={lorencia:['勇者鐵印','Valor Iron Mark','ironOre'],elfland:['森靈芽核','Sylvan Seed Core','moonHerb'],ice:['永凍晶印','Permafrost Mark','iceCrystal'],dungeon:['冥界魂核','Underworld Soul Core','soulShard'],tower:['星塔符印','Astral Tower Mark','celestialRune'],desert:['烈陽砂核','Solar Sand Core','sunstone'],sanctum:['神聖光核','Sanctum Light Core','sanctumShard'],basaltMarch:['玄岩礦核','Basalt Ore Core','blessingJewel'],stormCauseway:['雷脊導晶','Storm Conductor','soulJewel'],duskObservatory:['暮星鏡砂','Dusk Mirror Sand','elementScroll'],oathGate:['守誓霜晶','Oath Frost Crystal','lifeJewel']};
+DATA.ecologyRoom={};
+for(const map of DATA.maps){
+ const id='roomSeal_'+map.id;
+ DATA.ecologyRoom[map.id]=id;
+ DATA.items[id]={name:map.name+'首領印記',type:'material',rarity:'rare',price:1};
+ DATA.itemEnglish[id]=(DATA.regionEnglish[map.id]?.[0]||map.id)+' Boss Seal';
+}
+for(const [region,[name,en]] of Object.entries(DATA.ecologyField)){
+ const id='fieldSample_'+region;
+ DATA.items[id]={name,type:'material',rarity:'uncommon',price:1};DATA.itemEnglish[id]=en;
+}
+
+// Exclusive activity materials, separate from gear loot pools.
+DATA.ecologyActivity={world:['界域魂印','World Soul Seal','atk'],endless:['魔潮深核','Tide Depth Core','def'],abyssExpedition:['遠征深印','Expedition Deep Seal','hp'],dungeon:['地城秘印','Dungeon Secret Seal','def'],kalima:['卡利瑪古印','Kalima Ancient Seal','atk'],arena:['競技戰印','Arena War Seal','atk'],castle:['血城守印','Castle Guard Seal','hp']};
+for(const [key,[name,en]] of Object.entries(DATA.ecologyActivity)){const id='activitySeal_'+key;DATA.items[id]={name,type:'material',rarity:'rare',price:1};DATA.itemEnglish[id]=en;}

@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 581,
-  "summary": "安全與冒險狩獵、離線休整與收益明細",
+  "build": 582,
+  "summary": "狩獵生態預覽：補償專屬物品例外",
   "pages": {
     "main": {
-      "build": 581,
-      "summary": "安全與冒險狩獵、離線休整與收益明細",
-      "summaryEn": "Safe and adventure hunting, offline recovery and reward details"
+      "build": 582,
+      "summary": "狩獵生態預覽：補償專屬物品例外",
+      "summaryEn": "Ecology preview: compensation reward exception"
     },
     "tavern": {
       "build": 580,
@@ -39,5 +39,5 @@
       "summaryEn": "Auto rebirth and optional quest protection"
     }
   },
-  "summaryEn": "Safe and adventure hunting, offline recovery and reward details"
+  "summaryEn": "Ecology preview: compensation reward exception"
 }
