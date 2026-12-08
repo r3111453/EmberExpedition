@@ -1,11 +1,11 @@
-/* Ember Expedition R582 service worker. */
+/* Ember Expedition R583 service worker. */
 'use strict';
-const CACHE_NAME = 'ember-expedition-static-r582-ecology12';
+const CACHE_NAME = 'ember-expedition-static-r583-preview2';
 const APP_SHELL = ["./recovery.html","./js/recovery.js?v=ea2264212d8fa0de","./index.html","./wiki.html","./survivors.html","./tavern.html","./career.html","./community.html","./assets/favicon.png",
 "./css/bilingual.css?v=a51ddd7cdc7da744",
 "./css/game.css?v=10a52485e9955556",
 "./js/data.js?v=f9f30c915de2a119",
-"./js/game.js?v=e29435f116c1e5de",
+"./js/game.js?v=87b822c7fdea86cc",
 "./js/i18n.js?v=711a50c094508151",
 "./js/register-sw.js?v=0982048cc595b65a",
 "./js/survivors.js?v=2680c4c084fd55e3",

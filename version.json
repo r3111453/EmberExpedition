@@ -1,12 +1,12 @@
 {
   "series": "2.9",
-  "build": 582,
-  "summary": "狩獵生態預覽：補償專屬物品例外",
+  "build": 583,
+  "summary": "離線有效擊殺完整掉落判定",
   "pages": {
     "main": {
-      "build": 582,
-      "summary": "狩獵生態預覽：補償專屬物品例外",
-      "summaryEn": "Ecology preview: compensation reward exception"
+      "build": 583,
+      "summary": "離線有效擊殺完整掉落判定",
+      "summaryEn": "Offline loot rolls for every effective kill"
     },
     "tavern": {
       "build": 580,
@@ -39,5 +39,5 @@
       "summaryEn": "Auto rebirth and optional quest protection"
     }
   },
-  "summaryEn": "Ecology preview: compensation reward exception"
+  "summaryEn": "Offline loot rolls for every effective kill"
 }
