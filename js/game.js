@@ -720,9 +720,8 @@ function encounterName(enemy){
 }
 function renderTarget(){if(!target)return;$('targetName').textContent=encounterName(target);$('targetMeta').textContent=rankName(target.rank)+' · Lv.'+target.level+ (target.element?' · '+target.element:'')+(target.huntTier==='master'?' · 精銳':'')+(target.trait?' · '+target.trait:'')+(bossBuildText(target)?' · '+bossBuildText(target):'');$('targetHp').textContent=Math.max(0,target.hp)+'/'+target.maxHp;$('enemyBar').style.width=clamp(target.hp/target.maxHp*100,0,100)+'%';$('targetIcon').textContent=target.icon;renderCombatStatus()}
 function showModal(title,html,wide){let root=$('modalRoot'),previous=root.querySelector('.modal'),oldTitle=previous?.querySelector('.modalhead h2')?.textContent,oldTop=previous?.scrollTop||0, same=oldTitle===title, controls=same&&previous.querySelectorAll?Array.from(previous.querySelectorAll('input[type="number"],select')).map(e=>({key:e.id||e.getAttribute('data-chaos-qty'),byId:!!e.id,value:e.value})).filter(e=>e.key):[], expanded=same&&previous.querySelectorAll?Array.from(previous.querySelectorAll('details')).map(e=>e.open):[];root.innerHTML='<div class="modalback" id="modalBack"><div class="modal" '+(wide?'style="width:min(760px,96vw)"':'')+'><div class="modalhead"><h2>'+title+'</h2><button class="modalclose" id="modalClose">✕</button></div>'+html+'</div></div>';let next=root.querySelector('.modal');if(next&&same&&next.querySelectorAll){next.querySelectorAll('details').forEach((e,i)=>{if(i<expanded.length)e.open=expanded[i]});next.querySelectorAll('input[type="number"],select').forEach(e=>{let key=e.id||e.getAttribute('data-chaos-qty'),saved=controls.find(c=>c.key===key&&c.byId===!!e.id);if(saved)e.value=saved.value})}if(next)next.scrollTop=detailRefreshTop(oldTitle,next.querySelector('.modalhead h2')?.textContent,oldTop);$('modalClose').onclick=closeModal;$('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()};refreshReminders()}
-let huntModeStartupNotice=false;
 let offlineStartupNotice=false, compensationStartupNotice=false;
-function closeModal(){$('modalRoot').innerHTML='';if(huntModeStartupNotice){huntModeStartupNotice=false;finishHuntModeIntro(true)}else if(offlineStartupNotice){offlineStartupNotice=false;continueHuntStartup()}else if(compensationStartupNotice){compensationStartupNotice=false;const account=accountRewardGuard();if(account&&(!account.dailyReward||dailyRewardDay()>account.dailyReward.day))openDailyReward();else maybeRecommendStartup()}else maybeRecommendStartup()}
+function closeModal(){$('modalRoot').innerHTML='';if(offlineStartupNotice){offlineStartupNotice=false;startupRewards()}else if(compensationStartupNotice){compensationStartupNotice=false;const account=accountRewardGuard();if(account&&(!account.dailyReward||dailyRewardDay()>account.dailyReward.day))openDailyReward();else maybeRecommendStartup()}else maybeRecommendStartup()}
 function offlineSummaryRows(r){
  const time=seconds=>localized(Math.floor(seconds/3600)+' 小時 '+Math.floor(seconds/60)%60+' 分 '+seconds%60+' 秒',Math.floor(seconds/3600)+' h '+Math.floor(seconds/60)%60+' m '+seconds%60+' s');
  const rows=[
@@ -772,7 +771,7 @@ function claimTrialMilestones(){const other=otherTrialClaims('trialMilestones');
 function claimRotation(){const other=otherTrialClaims('trialRotationDays');if(!other)return 0;if(!state)return 0;let r;try{r=JSON.parse(localStorage.getItem('ember_survivors_rotation_v1')||'{}')}catch(e){return 0}if(!r||typeof r!=='object'||Array.isArray(r))return 0;const before=JSON.stringify(state);let day=dailyRewardDay(),claimed=(state.trialRotationDays||[]).filter(d=>d>=day-29),n=0;for(let d=day-29;d<=day;d++){if(r[d]!==true||(claimed.includes(d)||other.has(d)))continue;grantLoginReward('survivorBadge',1,'怪物潮輪替');claimed.push(d);n++;}state.trialRotationDays=claimed;if(n){if(!saveGame(false)){restoreStateSnapshot(JSON.parse(before));return 0;}addLog('怪物潮：已領取 '+n+' 枚試煉徽記。' ,'good');}return n;}
 function claimTrialRewards(){const other=otherTrialClaims('trialRewardDays');if(!other)return 0;if(!state)return 0;claimRotation();let rows;try{rows=trialRewardRows(localStorage)}catch(e){return 0}const before=JSON.stringify(state);let claimed=state.trialRewardDays||(state.trialRewardDays=[]),n=0;for(let r of rows){if(other.has(r.day)||claimed.includes(r.day)||state.hero.gold>Number.MAX_SAFE_INTEGER-r.gold)continue;goldChange(r.gold,'survivorsReward');grantLoginReward('ironOre',r.iron,'怪物潮試煉');if(r.boss)grantLoginReward('chaosCrystal',1,'怪物潮試煉');claimed.push(r.day);usageAdd('survivorsReward');n++;}if(n){state.trialRewardDays=claimed.filter(d=>d>=dailyRewardDay()-29);if(!saveGame(false)){restoreStateSnapshot(JSON.parse(before));return 0;}addLog('怪物潮試煉：已領取 '+n+' 日獎勵。' ,'good');}return n;}
 function syncTrialRewards(){if(!mainWritable||!state||checkExternalSave())return 0;return claimTrialRewards()+claimTrialMilestones();}
-function startGame(offlineNotice=false){recordLoginDay();recommendationStartupShown=false;selectedGear.clear();if(!state){showCharacterCreation();return}migrateUsage(state);initEconomy(state);state.inventory=mergeMaterialStacks(state.inventory);state.warehouse=mergeMaterialStacks(state.warehouse||[]);state.pendingLoot=mergeMaterialStacks(state.pendingLoot||[]);loadSettings();claimTrialRewards();claimTrialMilestones();if((state.huntRest>0&&offlinePolicy().enabled)||(offlineNotice&&state.offlineSummary?.resumeHunt))auto=true;renderAll();spawnMonster();addLog('遠征開始。願餘燼指引你的道路。','good');startLoops();if(offlineNotice)openOfflineSummary(true);else continueHuntStartup()}
+function startGame(offlineNotice=false){recordLoginDay();recommendationStartupShown=false;selectedGear.clear();if(!state){showCharacterCreation();return}migrateUsage(state);initEconomy(state);state.inventory=mergeMaterialStacks(state.inventory);state.warehouse=mergeMaterialStacks(state.warehouse||[]);state.pendingLoot=mergeMaterialStacks(state.pendingLoot||[]);loadSettings();claimTrialRewards();claimTrialMilestones();if((state.huntRest>0&&offlinePolicy().enabled)||(offlineNotice&&state.offlineSummary?.resumeHunt))auto=true;renderAll();spawnMonster();addLog('遠征開始。願餘燼指引你的道路。','good');startLoops();if(offlineNotice)openOfflineSummary(true);else startupRewards()}
 function showCharacterCreation(){let html='<p class="muted">選擇你的初始職業。六種職業皆可於 Lv.20 完成轉職任務。</p><div class="classcards">'+DATA.classes.filter(c=>!c.parent).map(c=>'<div class="classcard '+(selectedClass===c.id?'selected':'')+'" data-class="'+c.id+'"><b>'+c.icon+' '+c.name+'</b><small>'+c.role+'<br>'+c.desc+'</small></div>').join('')+'</div><div style="margin-top:12px"><label class="fieldlabel">角色名稱</label><input id="newName" maxlength="32" aria-label="角色名稱，最多16字" value="灰燼旅人" style="width:100%;background:#100f13;color:#eee;border:1px solid #59483b;padding:9px"></div><div class="modalactions"><button class="goldbtn" id="createHero">踏上遠征</button></div>';showModal('建立遠征者',html,true);$('modalClose').hidden=true;$('modalBack').onclick=null;document.querySelectorAll('[data-class]').forEach(el=>el.onclick=()=>{selectedClass=el.dataset.class;document.querySelectorAll('[data-class]').forEach(x=>x.classList.toggle('selected',x===el))});$('createHero').onclick=()=>{let n=$('newName').value.trim()||'灰燼旅人';if(!validHeroName(n)){alert('角色名稱須為 1–16 字，不可含控制字元或尖括號。');return}state=newState(selectedClass,n);recalc();closeModal();startGame();saveGame()}}
 function panelInterval(mode){return mode==='low'?1000:mode==='high'?250:500}
 let lastPanelRender=0;
@@ -866,7 +865,7 @@ function stopUnsafeHunt(){
  addLog(localized('風險過高，狩獵已暫停。','Hunt paused because the risk is too high.'),'bad');
  saveGame(false);
 }
-function logicTick(){if(!mainWritable||!state||lastSaveFailure||huntModeStartupNotice)return;if(backgroundCatchup())return;markOnline();if(huntRestTick())return;if(!auto||expedition||dungeon||state.bossRoom)recordHuntWindow=null;if(releaseQueued&&releaseReady()){performRelease();return}if(eventExpired()){finishEvent(false);return}if(expedition?.finaleMonth!==undefined)$('sceneOverlay').textContent=finaleRotation(expedition.finaleMonth).name+' · 第 '+expedition.stage+' / '+finaleRotation(expedition.finaleMonth).goal+' 波';else if(expedition&&expedition.mode==='endless')$('sceneOverlay').textContent='無盡魔潮 · 第 '+expedition.stage+' 波 · 已擊敗 '+Math.floor(expedition.score/100)+' 隻 · 最高 '+endlessBest(expedition.difficulty||'normal')+' 波';else if(expedition)$('sceneOverlay').textContent=eventModes[expedition.mode].name+' · '+expedition.stage+'/'+eventModes[expedition.mode].stages+' · 剩餘 '+Math.ceil((expedition.deadline-now())/1000)+' 秒 · 積分 '+expedition.score;let h=state.hero;Object.keys(cooldowns).forEach(k=>cooldowns[k]=Math.max(0,cooldowns[k]-.25));if(state.inCamp&&!auto)return;if(!target||target.hp<=0){target=null;if(state.bossRoom){if(now()<bossRoomReadyAt){bossRoomSpawn();return}if(huntBoundary()){bossRoomEnd("補給停止");return}if(!bossRoomSpawn())return}else{if(huntBoundary())return;spawnMonster()}}if(auto){usageAdd("autoTicks");huntMetric('ticks');if(!expedition&&!dungeon&&!state.bossRoom)trackMaterialHunt(state.map,'ticks',1);smartPotion();let risk=expectedEnemyDamage();if(huntDanger(h,risk))return;combatCounter+=.25;if(combatCounter>=1.1/playerStats().speed){combatCounter-=1.1/playerStats().speed;let before=target;autoAttack();if(target===before&&target&&target.hp>0){let nextRisk=expectedEnemyDamage();if(huntDanger(h,nextRisk))return;enemyTurn();}if(auto&&target===before&&$('autoSkill').checked&&target)autoCast()}}}
+function logicTick(){if(!mainWritable||!state||lastSaveFailure)return;if(backgroundCatchup())return;markOnline();if(huntRestTick())return;if(!auto||expedition||dungeon||state.bossRoom)recordHuntWindow=null;if(releaseQueued&&releaseReady()){performRelease();return}if(eventExpired()){finishEvent(false);return}if(expedition?.finaleMonth!==undefined)$('sceneOverlay').textContent=finaleRotation(expedition.finaleMonth).name+' · 第 '+expedition.stage+' / '+finaleRotation(expedition.finaleMonth).goal+' 波';else if(expedition&&expedition.mode==='endless')$('sceneOverlay').textContent='無盡魔潮 · 第 '+expedition.stage+' 波 · 已擊敗 '+Math.floor(expedition.score/100)+' 隻 · 最高 '+endlessBest(expedition.difficulty||'normal')+' 波';else if(expedition)$('sceneOverlay').textContent=eventModes[expedition.mode].name+' · '+expedition.stage+'/'+eventModes[expedition.mode].stages+' · 剩餘 '+Math.ceil((expedition.deadline-now())/1000)+' 秒 · 積分 '+expedition.score;let h=state.hero;Object.keys(cooldowns).forEach(k=>cooldowns[k]=Math.max(0,cooldowns[k]-.25));if(state.inCamp&&!auto)return;if(!target||target.hp<=0){target=null;if(state.bossRoom){if(now()<bossRoomReadyAt){bossRoomSpawn();return}if(huntBoundary()){bossRoomEnd("補給停止");return}if(!bossRoomSpawn())return}else{if(huntBoundary())return;spawnMonster()}}if(auto){usageAdd("autoTicks");huntMetric('ticks');if(!expedition&&!dungeon&&!state.bossRoom)trackMaterialHunt(state.map,'ticks',1);smartPotion();let risk=expectedEnemyDamage();if(huntDanger(h,risk))return;combatCounter+=.25;if(combatCounter>=1.1/playerStats().speed){combatCounter-=1.1/playerStats().speed;let before=target;autoAttack();if(target===before&&target&&target.hp>0){let nextRisk=expectedEnemyDamage();if(huntDanger(h,nextRisk))return;enemyTurn();}if(auto&&target===before&&$('autoSkill').checked&&target)autoCast()}}}
 
 function attackDamage(mult,element,critBonus){let s=playerStats(),crit=Math.random()<s.crit+(critBonus||0),base=(element?s.magic:s.atk)+rand(0,Math.max(2,state.hero.level*2));let dmg=Math.max(1,Math.round(base*(mult||1)*(crit?s.critDamage:1)*(target.marked?1.35:1)));if(element)dmg=Math.round(dmg*(1+s.mastery*.015)*(1+(state.hero.elementLevel||0)*.03)*(1+masterRank('element')*.01));let affinity="";if(element&&target.element){if((element==='fire'&&target.element==='ice')||(element==='ice'&&target.element==='fire')||(element==='holy'&&target.element==='dark')){dmg=Math.round(dmg*1.35);affinity="元素弱點 ×1.35"}if(element===target.element){dmg=Math.round(dmg*.75);affinity="元素抗性 ×0.75"}}let regional=regionalElementMultiplier(target,element);if(regional!==1)affinity+=(affinity?" · ":"")+"首領元素特性 ×"+regional;return {dmg:Math.round(dmg*fieldWeather(element).power*bossBuildDamage(target,s,crit,element)*regional*(1+regionalMasteryBonus(state,target))),crit,affinity}}
 function bossPhase(){if(target&&target.boss&&target.hp>0&&target.hp<=target.maxHp*.5&&target.phase===1){target.phase=2;target.atk=Math.round(target.atk*1.35);addLog('首領進入第二階段！攻勢變得更加猛烈。','bad')}if(target&&target.boss&&target.finalPhaseEligible&&target.hp>0&&target.hp<=target.maxHp*.2&&target.phase===2){target.phase=3;target.atk=Math.round(target.atk*1.15);addLog('首領進入第三階段！注意強化蓄力攻擊。','bad')}}
@@ -2474,7 +2473,7 @@ function persistentSignature(s,opts){if(!s)return null;const {lastSeen,saveRevis
 function rememberCheckpoint(){checkpointState=state;checkpointSignature=persistentSignature(state,settings);checkpointAt=now();}
 function checkpointChanged(force=false){if(!mainWritable||!state||saving||lastSaveFailure)return false;if(!force&&now()-checkpointAt<10000)return false;checkpointAt=now();let t=perfClock(),same=checkpointState===state&&checkpointSignature===persistentSignature(state,settings);perfSession.checks++;perfSession.checkMs+=perfClock()-t;if(same){perfSession.skipped++;return false}return saveGame(false,force?"操作檢查":"定時檢查");}
 function scheduleCheckpoint(){if(checkpointTimer!==null)return;checkpointTimer=setTimeout(()=>{checkpointTimer=null;checkpointChanged(true)},0);}
-function toggleHunt(){if(!state||!mainWritable||lastSaveFailure||dungeon||huntModeStartupNotice)return false;if(state.bossRoom){bossRoomEnd('手動停止',false);return saveGame(false)}const priorUsage=JSON.parse(JSON.stringify(state.usageStats||{})),priorResume=resumeKills,priorMap=autoMapKills;auto=!auto;if(!auto&&state.huntRest>0)delete state.huntRest;if(auto){restedWithoutKill=false;target=state.autoMap===true&&target?.turn===0&&target.hp===target.maxHp&&!target.boss?null:target;usageAdd('autoStart');resumeKills=20;if(state.autoMap===true)autoMapKills=10}if(!saveGame(false)){state.usageStats=priorUsage;resumeKills=priorResume;autoMapKills=priorMap;auto=false;return false}if(auto)addLog('自動狩獵開始：'+currentMap().name+' · '+(state.autoMap===true?'智慧選關':'固定地圖'),'good');else addLog('自動狩獵已停止。');return true;}
+function toggleHunt(){if(!state||!mainWritable||lastSaveFailure||dungeon)return false;if(state.bossRoom){bossRoomEnd('手動停止',false);return saveGame(false)}const priorUsage=JSON.parse(JSON.stringify(state.usageStats||{})),priorResume=resumeKills,priorMap=autoMapKills;auto=!auto;if(!auto&&state.huntRest>0)delete state.huntRest;if(auto){restedWithoutKill=false;target=state.autoMap===true&&target?.turn===0&&target.hp===target.maxHp&&!target.boss?null:target;usageAdd('autoStart');resumeKills=20;if(state.autoMap===true)autoMapKills=10}if(!saveGame(false)){state.usageStats=priorUsage;resumeKills=priorResume;autoMapKills=priorMap;auto=false;return false}if(auto)addLog('自動狩獵開始：'+currentMap().name+' · '+(state.autoMap===true?'智慧選關':'固定地圖'),'good');else addLog('自動狩獵已停止。');return true;}
 function saveGame(show,reason=show?"手動保存":"功能保存"){if(!mainWritable||!state||saving)return false;let perfAt=perfClock(),perfOk=false;saving=true;try{if(!recoveryLockValid()||!warehouseJournalClear(localStorage))throw saveConflictError();let disk=localStorage.getItem(SAVE_KEY);if(lastSaveFailure==="SaveConflict"||diskSaveConflict(localStorage,state,disk))throw saveConflictError();autoSortPendingMaterials();if(show)usageAdd("manualSave");let removed=reconcileTradeSave(state,readTradeLedger());if(removed){recalc();addLog('交易紀錄比對：已排除 '+removed+' 件已轉出裝備。','bad')}preserveDiscovery(state);migrateUsage(state);sampleGrowth();let saveAt=now();state.settings=Object.assign({},settings);state.version=2.9;let revision=String(now())+"-"+Math.random().toString(36).slice(2);if(activeSlot===1){state.unlockedSlots=permanentSlots(localStorage,state);state.warehouseExpansion=permanentWarehouseExpansion(localStorage,state)}let core=Object.assign({},snapshotPortableTrade(state),{saveRevision:revision,lastSeen:saveAt});delete core.history;delete core.combatEvents;let raw=packSave(core),next=validateSave(JSON.parse(raw));writeMainWithReceipts(localStorage,activeSlot,disk,raw,next);state.lastSeen=saveAt;state.saveRevision=revision;lastSaveFailure="";markOnline(true);try{localStorage.setItem(HISTORY_KEY,JSON.stringify({revision:revision,entries:state.history||[]}));localStorage.setItem(HISTORY_KEY+"_combat",JSON.stringify({revision:revision,entries:state.combatEvents||[]}))}catch(e){}$('saveState').textContent='已保存 '+new Date().toLocaleTimeString();if(show)addLog('遊戲進度已保存。','good');rememberCheckpoint();queueMirror(raw,revision);archiveLargeBackup(activeSlot,raw);perfOk=true;return true}catch(e){lastSaveFailure=String(e&&e.name||'未知錯誤');if(isSaveQuota(e))void recoverQuotaAndRetry(activeSlot,state,localStorage.getItem(SAVE_KEY),localStorage.getItem(BACKUP_KEY),reason);if(lastSaveFailure==="SaveConflict")pauseStaleSave();else {auto=false;$('saveState').textContent='存檔失敗：請立即匯出 JSON';}addLog('存檔失敗（'+(isSaveQuota(e)?'儲存容量不足':String(e&&e.name||'未知錯誤'))+'），請匯出 JSON 備份。','bad');return false}finally{saving=false;recordSavePerf(perfClock()-perfAt,perfOk,reason)}}
 // Internal slot writer: caller must hold the account writer lock. Not exposed in UI.
 function writeCharacterSlot(store,slot,candidate,expectedRaw){
@@ -2962,58 +2961,45 @@ function offlineSurvival(h,damage,planned,used,safe=true,reserve=safe?Math.ceil(
 const OFFLINE_LOOT_LIMIT=2000;
 // R583: every effective kill gets a loot roll; legacy allocation helper remains available.
 function offlineLootAllocation(rows,limit=OFFLINE_LOOT_LIMIT){const total=rows.reduce((sum,r)=>sum+r.n,0);if(total<=limit)return rows.map(r=>r.n);const exact=rows.map(r=>r.n*limit/total),counts=exact.map(Math.floor);let left=limit-counts.reduce((a,b)=>a+b,0);const order=exact.map((v,i)=>({i,f:v-counts[i]})).sort((a,b)=>b.f-a.f||a.i-b.i);for(let j=0;j<left;j++)counts[order[j].i]++;return counts}
-function offlinePolicy(s=state){let p=s?.offlinePolicy;return {enabled:p?.enabled!==false,hours:24,safe:p?.safe!==false}}
+function offlinePolicy(s=state){let p=s?.offlinePolicy;return {enabled:p?.enabled!==false,hours:24,safe:s?.huntPreferenceVersion!==1||p?.safe!==false}}
 function legacyHuntRules(s=state){return s.huntModesMigrated!==true}
 function setHuntMigration(){
- state.offlinePolicy={...offlinePolicy(),safe:true};
+ if(state.huntPreferenceVersion===1)return;
+ state.offlinePolicy=offlinePolicy();
+ state.huntPreferenceVersion=1;
  state.huntModesMigrated=true;
+ delete state.huntDeathCooldown;
 }
 function migrateHuntModes(){
- if(!legacyHuntRules())return true;
+ if(state.huntPreferenceVersion===1)return true;
  const before=JSON.stringify(state);
  setHuntMigration();
  if(saveGame(false))return true;
  restoreStateSnapshot(JSON.parse(before));
  return false;
 }
-function huntModeOptions(){
- return '<label class="fieldlabel" for="huntMode">'+localized('狩獵模式','Hunt mode')+'</label><select id="huntMode"><option value="safe">'+localized('安全狩獵模式','Safe hunting')+'</option><option value="adventure">'+localized('冒險狩獵模式','Adventure hunting')+'</option></select>'+
- '<p>'+localized('安全：低血量時休整，恢復後續戰。','Safe: rest at low HP and resume after recovery.')+'</p><p>'+localized('冒險：可能死亡並承受原有懲罰，回營休整後續戰。','Adventure: death carries the existing penalty. Recover at camp before resuming.')+'</p>';
-}
-function saveHuntMode(safe,enabled,intro){
- const before=JSON.stringify(state);
- state.offlinePolicy={...offlinePolicy(),safe,enabled};
- state.huntModeIntroSeen=true;
- if(!intro)state.recommendationConfigured={...state.recommendationConfigured,offline:true};
+function saveOfflineSetting(enabled,safe=offlinePolicy().safe){
+ const before=JSON.parse(JSON.stringify(state));
+ setHuntMigration();
+ if(state.offlinePolicy.safe!==safe)delete state.huntDeathCooldown;
+ state.offlinePolicy={...offlinePolicy(),enabled,safe};
+ state.recommendationConfigured={...state.recommendationConfigured,offline:true};
  if(saveGame(false))return true;
- restoreStateSnapshot(JSON.parse(before));
- alert(localized('狩獵模式保存失敗，請重試。','Hunt mode could not be saved. Please retry.'));
+ restoreStateSnapshot(before);
+ alert(localized('離線設定保存失敗，請重試。','Offline settings could not be saved. Please retry.'));
  return false;
-}
-function finishHuntModeIntro(safe){
- if(!saveHuntMode(safe,offlinePolicy().enabled,true)){continueHuntStartup();return}
- huntModeStartupNotice=false;
- $('modalRoot').innerHTML='';
- startupRewards();
-}
-function continueHuntStartup(){
- if(state.huntModeIntroSeen===true){startupRewards();return}
- huntModeStartupNotice=true;
- showModal(localized('選擇狩獵模式','Choose hunt mode'),'<div class="setting">'+huntModeOptions()+'</div><div class="modalactions"><button class="goldbtn" id="huntModeConfirm">'+localized('確認','Confirm')+'</button></div>');
- $('huntModeConfirm').onclick=()=>finishHuntModeIntro($('huntMode').value==='safe');
 }
 function offlineSettingsModal(back=settingsModal){
  if(typeof back!=='function')back=settingsModal;
  const policy=offlinePolicy();
  showModal(localized('狩獵與離線設定','Hunt and offline settings'),
- '<div class="setting">'+huntModeOptions()+'<label><input type="checkbox" id="offlineEnabled"> '+localized('啟用離線狩獵','Enable offline hunting')+'</label><p>'+localized('最長 24 小時，離線效率 80%。休整計入離線時間。','Up to 24 hours at 80% offline efficiency. Rest counts toward offline time.')+'</p></div>'+
+ '<div class="setting"><p>'+localized('安全狩獵：低血量時自動休整，恢復後續戰。','Safe hunting rests at low HP and resumes after recovery.')+'</p><label><input type="checkbox" id="offlineEnabled"> '+localized('啟用離線狩獵','Enable offline hunting')+'</label><p>'+localized('最長 24 小時，離線效率 80%。休整計入離線時間。','Up to 24 hours at 80% offline efficiency. Rest counts toward offline time.')+'</p><details class="info-section"'+(policy.safe?'':' open')+'><summary>'+localized('進階狩獵設定','Advanced hunt settings')+'</summary><label><input type="checkbox" id="adventureHunt"> '+localized('啟用冒險狩獵','Enable adventure hunting')+'</label><p>'+localized('冒險狩獵適用於在線及離線自動狩獵。可能死亡並承受原有處置，回營休整後嘗試續戰。','Adventure mode applies to online and offline auto hunts. Death carries the existing penalty, followed by camp recovery and an attempt to resume.')+'</p></details></div>'+
  '<div class="modalactions"><button id="offlineCancel">'+localized('返回','Back')+'</button><button id="offlineApply" class="goldbtn">'+localized('保存設定','Save settings')+'</button></div>');
- $('huntMode').value=policy.safe?'safe':'adventure';
  $('offlineEnabled').checked=policy.enabled;
+ $('adventureHunt').checked=!policy.safe;
  $('offlineCancel').onclick=back;
- $('offlineApply').onclick=()=>{if(saveHuntMode($('huntMode').value==='safe',$('offlineEnabled').checked,false))back()};
+ $('offlineApply').onclick=()=>{if(saveOfflineSetting($('offlineEnabled').checked,!$('adventureHunt').checked))back()};
 }
-function applyOfflineDeath(h){usageAdd("death");h.hp=Math.max(1,Math.round(h.maxHp*.35));h.mp=Math.round(h.maxMp*.3);state.map="lorencia";state.inCamp=true;auto=false;target=null;}
 const ONLINE_KEY="ember-expedition-online-v1";
 let onlineWriteAt=0;
 function recordLoginDay(clock=Date.now()){if(!state||!mainWritable||lastSaveFailure)return false;const day=dailyRewardDay(clock);if((state.loginDays||[]).includes(day))return true;const prior=state.loginDays;state.loginDays=[...new Set([...(prior||[]),day])];if(saveGame(false))return true;if(prior===undefined)delete state.loginDays;else state.loginDays=prior;return false;}
@@ -3170,15 +3156,15 @@ function offlineLootTotals(){
  }
  return {gear,materials,pending};
 }
-function simulateFieldSettlement(map,rows,h,stats,elapsed,at,policy,efficiency,legacy,existing){
+function simulateFieldSettlement(map,rows,h,stats,elapsed,at,efficiency,safe,existing){
  const used={},events={boss:0,riot:0,treasure:0,golden:0};
- const growth=fieldMonsterScale(h.level,map.level);
+ let growth=fieldMonsterScale(h.level,map.level);
  const element=basicAttackElement(h.classId);
  const average=weatherAverage(map,element,at-elapsed*1000,at),worst=weatherWorst(map,element);
- let remaining=elapsed,rest=state.huntRest||0,deathCooldown=state.huntDeathCooldown||0;
- let kills=0,fieldKills=0,exp=0,gold=0,hunting=0,resting=0,deaths=0,pause='',reason='';
+ let remaining=elapsed,rest=state.huntRest||0,deaths=0,deathCooldown=state.huntDeathCooldown||0;
+ let kills=0,fieldKills=0,exp=0,gold=0,hunting=0,resting=0,pause='';
  let encounter=null,existingResolved=false;
- const safeRows=policy.safe?rows.filter(row=>row.worst<=h.maxHp*.65&&row.damage<=h.maxHp*.65):rows;
+ let safeRows=safe?rows.filter(row=>row.worst<=h.maxHp*.65&&row.damage<=h.maxHp*.65):rows;
  while(remaining>0){
   if(rest>0){
    const spent=Math.min(remaining,rest);
@@ -3194,30 +3180,26 @@ function simulateFieldSettlement(map,rows,h,stats,elapsed,at,policy,efficiency,l
   }
   const seconds=encounter.seconds/efficiency;
   if(remaining<seconds)break;
+  if(encounter.misses!==null){
+   state.worldBossMisses=encounter.misses;
+   encounter.misses=null;
+  }
   const floor=Math.ceil(h.maxHp*.25);
-  if(h.hp<=0||(policy.safe&&(encounter.worst>h.maxHp-floor||encounter.damage>h.maxHp-floor))){
+  if(h.hp<=0||(safe&&(encounter.worst>h.maxHp-floor||encounter.damage>h.maxHp-floor))){
    pause='risk';break;
   }
-  const protectedAttempt=!policy.safe&&deathCooldown>0;
-  if(!offlineSurvival(h,encounter.damage,1,used,policy.safe||protectedAttempt,protectedAttempt?1:policy.safe?floor:1)){
-   if(policy.safe){
-    if(legacy){reason='補給不足，已停止狩獵。';break}
-    rest=HUNT_REST_SECONDS;
-    continue;
-   }
+  const protectedAttempt=!safe&&deathCooldown>0;
+  if(!offlineSurvival(h,encounter.damage,1,used,safe||protectedAttempt,safe?floor:1)){
    if(protectedAttempt){pause='death';break}
-   deaths++;remaining-=seconds;hunting+=seconds;
-   if(encounter.misses!==null)state.worldBossMisses=encounter.misses;
-   if(existing)existingResolved=true;
-   encounter=null;
-   if(legacy)break;
-   usageAdd('death');
+   rest=HUNT_REST_SECONDS;
+   if(safe)continue;
+   deaths++;usageAdd('death');
+   remaining-=seconds;hunting+=seconds;
    h.hp=Math.max(1,Math.round(h.maxHp*.35));h.mp=Math.round(h.maxMp*.3);
-   deathCooldown=20;rest=HUNT_REST_SECONDS;
+   deathCooldown=20;existingResolved=!!existing;encounter=null;
    continue;
   }
   const enemy=encounter.enemy;
-  if(encounter.misses!==null)state.worldBossMisses=encounter.misses;
   if(existing)existingResolved=true;
   remaining-=seconds;hunting+=seconds;kills++;
   deathCooldown=Math.max(0,deathCooldown-1);
@@ -3237,18 +3219,24 @@ function simulateFieldSettlement(map,rows,h,stats,elapsed,at,policy,efficiency,l
   exp+=enemy.exp;gold+=killGold(enemy.exp);masterGain(enemy.exp);
   h.exp+=enemy.exp;h.kills++;
   state.quests.kills[enemy.id]=(state.quests.kills[enemy.id]||0)+1;
-  if(h.exp>=expNeed())levelUp();
+  if(h.exp>=expNeed()){
+   levelUp();
+   stats=playerStats();
+   growth=fieldMonsterScale(h.level,map.level);
+   rows=offlineHuntRows(map,stats,h,elapsed,at);
+   safeRows=safe?rows.filter(row=>row.worst<=h.maxHp*.65&&row.damage<=h.maxHp*.65):rows;
+  }
   encounter=null;
  }
  if(rest>0){state.huntRest=rest;state.inCamp=true;pause='rest'}
- else if(state.huntRest>0||deaths||pause==='death'||pause==='risk'){
-  delete state.huntRest;state.inCamp=pause==='death'||pause==='risk';
+ else if(state.huntRest>0||deaths||pause==='risk'||pause==='death'){
+  delete state.huntRest;state.inCamp=pause==='risk'||pause==='death';
  }
- if(deathCooldown||state.huntDeathCooldown!==undefined)state.huntDeathCooldown=deathCooldown;
- return {kills,fieldKills,exp,gold,hunting,resting,deaths,pause,reason,used,events,existingResolved};
+ if(!safe)state.huntDeathCooldown=deathCooldown;
+ return {kills,fieldKills,exp,gold,hunting,resting,deaths,pause,used,events,existingResolved};
 }
 function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
- if(!state)return;
+ if(!state||backgroundSeconds!==null&&(!Number.isFinite(backgroundSeconds)||backgroundSeconds<0))return;
  if(state.bossRoom){
   const snapshot=JSON.parse(JSON.stringify(state)),ready=bossRoomReadyAt;
   delete state.bossRoom;state.inCamp=true;bossRoomReadyAt=0;
@@ -3265,12 +3253,12 @@ function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
  const snapshot=JSON.parse(JSON.stringify(state)),runtimeBefore={auto,target};
  const rollback=()=>{restoreStateSnapshot(snapshot);auto=runtimeBefore.auto;target=runtimeBefore.target};
  const efficiency=background?1:OFFLINE_EFFICIENCY;
- const legacy=legacyHuntRules(),wasResting=state.huntRest>0;
+ const wasResting=state.huntRest>0;
  const h=state.hero,p=playerStats();
  let m=currentMap(),rows=offlineHuntRows(m,p,h,elapsed,at);
  offlineLootBatch=true;
  try{
-  if(!legacy&&policy.safe&&state.autoMap===true&&(rows.some(row=>row.worst>h.maxHp*.65)||!huntMapEstimate(m,p,h.maxHp).safe)){
+  if(policy.safe&&state.autoMap===true&&(rows.some(row=>row.worst>h.maxHp*.65)||!huntMapEstimate(m,p,h.maxHp).safe)){
    const candidate=maps.filter(map=>map.level<=h.level&&huntMapEstimate(map,p,h.maxHp).safe)
     .map(map=>({map,rows:offlineHuntRows(map,p,h,elapsed,at)}))
     .filter(entry=>entry.rows.every(row=>row.worst<=h.maxHp*.65))
@@ -3282,14 +3270,11 @@ function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
   const dismantled=state.usageStats?.counts?.autoDismantleGear||0;
   const existing=background&&target?.hp>0&&!target.explicitChallenge&&rows.some(r=>r.id===target.id)?target:null;
   settlementPendingStacks=indexPendingStacks(state.pendingLoot);
-  const stats=simulateFieldSettlement(m,rows,h,p,elapsed,at,policy,efficiency,legacy,existing);
+  const stats=simulateFieldSettlement(m,rows,h,p,elapsed,at,efficiency,policy.safe,existing);
   settlementPendingStacks=null;
   const {kills,fieldKills,exp,gold,hunting,resting,deaths,pause,used,events}=stats;
-  if(background&&!kills&&!resting&&!hunting&&!pause&&!stats.reason){rollback();return 'deferred'}
-  if(background&&(stats.existingResolved||resting||deaths||pause==='rest'||pause==='death'||pause==='risk'))target=null;
-  const died=legacy&&deaths>0;
-  if(died)applyOfflineDeath(h);
-  const reason=legacy?(died?'冒險狩獵死亡，已返回營地。':stats.reason||(!kills?(pause==='risk'?'沒有符合安全條件的怪物。':'時間不足以完成擊殺。'):'')):'';
+  if(background&&!kills&&!resting&&!hunting&&!pause){rollback();return 'deferred'}
+  if(background&&(stats.existingResolved||resting||pause==='rest'||pause==='risk'||pause==='death'))target=null;
   if(!background)trackMaterialHunt(m.id,'offlineSeconds',Math.floor(hunting));
   const end=offlineLootTotals(),afterHunt=huntStats();
   const lootSummary=kills?{
@@ -3303,15 +3288,15 @@ function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
    recordQuestKill(kills);checkQuest();usageAdd('offlineClaim');
   }
   state.offlineSummary={
-   efficiency,resumeHunt:!legacy&&(wasResting||deaths>0)&&!['death','risk','rest'].includes(pause),
+   efficiency,resumeHunt:(wasResting||deaths>0)&&!['risk','rest','death'].includes(pause),
    totalSeconds:Math.floor(totalElapsed),elapsedSeconds:Math.floor(elapsed),
-   rules:"r583-preview6",windowStart:start,windowEnd:start+elapsed*1000,
+   rules:"r583-preview8",windowStart:start,windowEnd:start+elapsed*1000,
    background,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,
-   map:m.name,mapId:m.id,kills,exp,gold,potions:used,died,reason,hp:h.hp,events,
+   map:m.name,mapId:m.id,kills,exp,gold,potions:used,died:deaths>0,reason:'',hp:h.hp,events,
    huntingSeconds:Math.floor(hunting),restSeconds:Math.floor(resting),deaths,
    pause:pause||(totalElapsed>elapsed?'cap':!kills?'time':''),...lootSummary
   };
-  if(legacy&&migrateAtCommit)setHuntMigration();
+  if(migrateAtCommit)setHuntMigration();
   if(!saveGame(false)){rollback();return}
  }catch(error){
   rollback();
@@ -3324,7 +3309,7 @@ function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
 }
 
 const RELEASE_BUILD=583;
-const RELEASE_PREVIEW=6;
+const RELEASE_PREVIEW=8;
 function newerRelease(v){
  if(!v||v.series!=='2.9'||!Number.isInteger(v.build)||v.build>100000)return false;
  if(v.build!==RELEASE_BUILD)return v.build>RELEASE_BUILD;

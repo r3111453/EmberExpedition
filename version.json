@@ -1,12 +1,12 @@
 {
   "series": "2.9",
   "build": 583,
-  "summary": "離線世界首領與野外事件",
+  "summary": "安全狩獵與離線世界事件",
   "pages": {
     "main": {
       "build": 583,
-      "summary": "離線世界首領與野外事件",
-      "summaryEn": "Offline world bosses and field events"
+      "summary": "安全狩獵與離線世界事件",
+      "summaryEn": "Safe hunting and offline world events"
     },
     "tavern": {
       "build": 580,
@@ -39,7 +39,7 @@
       "summaryEn": "Auto rebirth and optional quest protection"
     }
   },
-  "summaryEn": "Offline world bosses and field events",
-  "preview": 6,
+  "summaryEn": "Safe hunting and offline world events",
+  "preview": 8,
   "channel": "preview"
 }

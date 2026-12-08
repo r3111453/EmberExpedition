@@ -1,8 +1,8 @@
 ## R581 狩獵模式 / Hunt modes
 
-- 安全狩獵低血量時休整。冒險狩獵死亡後回營休整，恢復後續戰。
+- 自動狩獵預設使用安全模式，低血量時休整，恢復後續戰。冒險狩獵可在進階設定主動開啟。
 - 舊角色首次登入預設安全狩獵。離線結算顯示狩獵及休整時間、死亡、收益與暫停原因。
-- Safe hunting rests at low HP. Adventure hunting recovers at camp after death before resuming.
+- Safe hunting is the default. Enable adventure hunting in advanced settings.
 - Existing characters start in Safe mode. Offline reports show hunting and rest time, deaths, rewards and pause reasons.
 
 ## R580 自願任務保護
