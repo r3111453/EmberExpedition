@@ -1,12 +1,12 @@
 /* Ember Expedition R584 service worker. */
 'use strict';
-const CACHE_NAME = 'ember-expedition-static-r584-preview11';
+const CACHE_NAME = 'ember-expedition-static-r584-preview19';
 const APP_SHELL = ["./recovery.html","./js/recovery.js?v=6bf60dbba09777dc","./index.html","./wiki.html","./survivors.html","./tavern.html","./career.html","./community.html","./assets/favicon.png",
 "./css/bilingual.css?v=a51ddd7cdc7da744",
-"./css/game.css?v=10a52485e9955556",
+"./css/game.css?v=a5eae651173c64c1",
 "./js/data.js?v=f9f30c915de2a119",
-"./js/game.js?v=2df58c3c86cd1c76",
-"./js/i18n.js?v=f145ece2fa6081f9",
+"./js/game.js?v=ef05ed80a35c9cd3",
+"./js/i18n.js?v=360bc6dbc84438d4",
 "./js/register-sw.js?v=0982048cc595b65a",
 "./js/survivors.js?v=2680c4c084fd55e3",
 "./js/wiki.js?v=a75f29c14cf227a8",

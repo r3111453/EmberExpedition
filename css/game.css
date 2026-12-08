@@ -269,8 +269,8 @@ button{box-sizing:border-box;vertical-align:middle;text-align:center;line-height
 .info-fields dt,.info-fields dd{min-width:0;overflow-wrap:anywhere;margin-block:0;line-height:1.45}.info-fields dd{font-variant-numeric:tabular-nums}.notice p,.info-entry p{line-height:1.5;margin-block:6px}.modalactions>button,.service-actions>button{min-height:34px}@media(max-width:760px){.modalactions>button,.service-actions>button{min-height:44px}}
 
 /* R236: inventory workspace, full central width and taller scroll area. */
-.center:has(#detailContent[data-view="inventory"]) .lowergrid{order:-1;grid-template-columns:minmax(0,1fr)}
-.lowergrid:has(#detailContent[data-view="inventory"]) .detailpanel{order:-1}
+
+
 #detailContent[data-view="inventory"]{max-height:clamp(360px,72vh,900px);overscroll-behavior:contain}
 #detailContent[data-view="inventory"] .inv-actions{justify-content:flex-start}
 #detailContent[data-view="inventory"] .batch-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
@@ -416,3 +416,85 @@ html[lang="en"] :is(.topbar,.score-tools){flex-wrap:wrap}
 
 /* R582 relic display */
 .rarity-relic{color:#ff3344!important}
+
+/* R584 P13: compact readable skill buttons, no new CSS API dependency. */
+.sparring-actions>button{flex-direction:column;flex:1 1 120px;min-height:44px}.sparring-actions>button small{display:block;font-size:.78em;line-height:1.3;white-space:normal}
+
+/* R584 P14 adventure overview: compact, wrapped, no new API dependency. */
+.adventure-overview-strip{display:flex;align-items:center;flex-wrap:wrap;margin-bottom:6px;gap:6px;min-width:0}.adventure-overview-strip button{flex:0 0 auto;white-space:normal}.adventure-overview-strip small{flex:1 1 100px;min-width:0;color:var(--muted);overflow-wrap:break-word}.overview-row>div{flex:1 1 130px;min-width:0;overflow-wrap:break-word}.overview-row small{display:block;color:var(--muted);margin-top:3px}.overview-row button{flex:0 0 auto;min-width:64px}.overview-section summary{white-space:normal;overflow-wrap:break-word}@media(max-width:760px){.adventure-overview-strip button,.overview-row button{min-height:44px}}
+.adventure-overview-strip button{margin-right:4px;margin-bottom:2px}.overview-row button{margin-left:4px}
+
+/* R584 P15: use existing navigation slot; no world-height strip. */
+.sideactions>.overview-entry{position:relative;min-height:36px;padding:4px 5px;line-height:1.2;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#3a3023;border-color:#a38a50}
+.overview-entry>span,.overview-entry>small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.overview-entry>small{font-size:10px;color:var(--gold2);font-weight:normal}
+.overview-services{margin:8px 0}.overview-point-links{margin:0 0 6px;justify-content:flex-end}
+@media(max-width:760px){.sideactions>.overview-entry{min-height:44px}}
+
+/* R584 P16: shared workspace layout; retain inventory and live combat log. */
+.lowergrid[data-detail-view]{grid-template-columns:minmax(0,1fr)}
+.lowergrid[data-detail-view] .detailpanel{min-height:0;align-self:start}
+.lowergrid[data-detail-view="inventory"] .detailpanel{order:-1}
+#detailContent[data-view]:not([data-view="inventory"]){max-height:none;height:auto;overflow:visible}
+.center .lowergrid[data-detail-view="inventory"]{order:-1}
+.modalback{display:flex;align-items:center;justify-content:center;z-index:40;top:0;right:0;bottom:0;left:0;padding:12px;overflow:hidden}
+.modalback .modal{width:100%;max-width:620px;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;min-width:0}
+.modalback .workspace-modal{width:100%;max-width:1280px;max-height:calc(100vh - 24px);padding:16px}
+.workspace-modal .modalhead{top:-16px;align-items:center}
+.workspace-modal .modalgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.workspace-modal .modalgrid>*{min-width:0}
+.modalclose{flex-shrink:0;min-width:44px;min-height:36px}
+.contribution-items{max-height:none;overflow:visible}
+@media(max-width:760px){
+ .modalback{padding:6px;align-items:flex-start}
+ .modalback .modal,.modalback .workspace-modal{max-height:calc(100vh - 12px);max-width:100%;padding:12px}
+ .workspace-modal .modalhead{top:-12px}
+ .workspace-modal .modalgrid{grid-template-columns:minmax(0,1fr)}
+ .modalclose{min-height:44px}
+}
+
+.overview-workspace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:8px}
+.overview-workspace>.overview-section{min-width:0;margin:0}
+@media(max-width:760px){.overview-workspace{grid-template-columns:minmax(0,1fr)}}
+
+/* R584 P17: inventory-style upper workspace for all main feature tabs. */
+.center .lowergrid[data-detail-view]{order:-1}
+.lowergrid[data-detail-view] .detailpanel{order:-1}
+#detailContent[data-view]:not([data-view="inventory"]){max-height:70vh;height:auto;overflow:auto;overscroll-behavior:contain}
+#returnToBattle{display:none}
+.lowergrid[data-detail-view] #returnToBattle{display:inline-flex;flex-shrink:0}
+.center.battle-view .lowergrid[data-detail-view],.center.workspace-open .lowergrid[data-detail-view]{order:0}
+.center.battle-view .lowergrid[data-detail-view] .detailpanel{order:0}
+.center.battle-view #returnToBattle{display:none}
+.center.workspace-open .detailpanel{display:none}
+#modalRoot.inline-workspace-root{order:-2;min-width:0;max-width:100%;scroll-margin-top:8px;scroll-margin-bottom:76px}
+#modalRoot.inline-workspace-root .modalback{position:static;display:block;inset:auto;background:none;padding:0;overflow:visible;z-index:auto}
+#modalRoot.inline-workspace-root .modal{width:100%;max-width:100%;max-height:calc(70vh + 58px);padding:12px;overflow:auto;overscroll-behavior:contain;box-shadow:none;box-sizing:border-box}
+#modalRoot.inline-workspace-root .modalhead{top:-12px}
+@media(max-width:1050px){#modalRoot.inline-workspace-root .overview-workspace{grid-template-columns:minmax(0,1fr)}}
+
+/* R584 P18: top-level overview replaces recommendations in the existing header slot. */
+.topmeta>.overview-entry{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;min-height:32px;padding:3px 8px;line-height:1.15;background:#3a3023;border-color:#a38a50;max-width:130px}
+.topmeta>.overview-entry small{max-width:100%;font-size:10px;line-height:1.15;color:var(--gold2)}
+@media(max-width:760px){.topmeta>.overview-entry{display:none}}
+
+/* R584 P19: one-line header controls and compact, naturally sized sidebars. */
+.topmeta > .smallbtn,.topmeta > button:not([hidden]){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:34px;padding:6px 10px;line-height:1.3;white-space:nowrap;text-decoration:none;color:var(--text);font-size:12px;font-weight:normal;gap:4px}
+.topmeta > .smallbtn[hidden],.topmeta > button[hidden]{display:none!important}
+.topmeta > .community-link{background:linear-gradient(180deg,#40343a,#292229);border-color:#766047;color:var(--text)}
+.topmeta > .community-link:hover{background:linear-gradient(180deg,#51413e,#332831);border-color:#d0ad6e}
+.topmeta > .overview-entry{flex-direction:row;background:linear-gradient(180deg,#40343a,#292229);border-color:#766047;max-width:none}
+.overview-entry .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#adventureOverviewBadge{display:inline-block;min-width:16px;padding:0 4px;border-radius:8px;background:#57432b;color:#f0d18b;font-size:10px;line-height:16px;text-align:center}
+#adventureOverviewBadge[hidden]{display:none!important}
+.left,.right{height:auto;min-height:0;align-self:start;overflow:visible}
+.left .portrait{padding-bottom:8px;gap:8px}.left .barline{margin:6px 0}.left .sideactions{margin:10px 0;gap:5px}.left .sideactions>button{min-height:34px;padding:5px 6px;font-size:12px;line-height:1.3}
+.left .side-detail,.left .equipment{margin-top:6px;padding-top:6px;border-top:1px solid #51443b}.left .statgrid{margin:6px 0}
+.right .rightsection{padding:6px 0}.right .rightsection:last-child{border-bottom:0}.right .fieldlabel{margin:6px 0 3px}.right .hunt-options{margin-top:6px}
+.hunt-actions,.quest-actions,.backup-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px;align-items:stretch}
+.hunt-actions>button,.quest-actions>button,.backup-actions>button,.backup-actions>a{min-width:0;width:100%;height:auto;margin:0;padding:5px 6px;line-height:1.3;min-height:34px;font-size:12px;white-space:normal;overflow-wrap:break-word}
+.hunt-actions>button:last-child,.backup-actions>a{grid-column:1/-1}.backup-actions>a{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--text)}
+.right .rightfooter{display:block;padding-top:8px}.rightfooter>#saveBtn{min-height:34px;height:auto;width:100%;font-size:12px}.save-tools{margin-top:6px}
+@media(max-width:760px){.topmeta>.overview-entry{display:none!important}.topmeta>.smallbtn,.topmeta>button:not([hidden]){min-height:44px;white-space:normal}.left,.right{align-self:stretch}.left .sideactions>button,.hunt-actions>button,.quest-actions>button,.backup-actions>button,.backup-actions>a,.rightfooter>#saveBtn{min-height:44px}}
+
+.side-core-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}.side-core-stats>div{min-width:0;text-align:center;background:#100f13;border:1px solid #403631;border-radius:4px;padding:4px 2px}.side-core-stats small,.side-core-stats b{display:block;line-height:1.4;overflow-wrap:break-word}.side-core-stats small{font-size:10px;color:var(--muted)}.side-core-stats b{font-size:12px}

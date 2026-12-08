@@ -1,12 +1,12 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "不同角色存檔救援與匯入前封存（預覽）",
+  "summary": "ESC 導覽、側欄精簡及按鈕一致性（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "不同角色存檔救援與匯入前封存（預覽）",
-      "summaryEn": "Character replacement recovery and pre-import archives (preview)"
+      "summary": "ESC 導覽、側欄精簡及按鈕一致性（預覽）",
+      "summaryEn": "Escape navigation, compact sidebars and consistent buttons (preview)"
     },
     "tavern": {
       "build": 580,
@@ -39,7 +39,7 @@
       "summaryEn": "Auto rebirth and optional quest protection"
     }
   },
-  "summaryEn": "Character replacement recovery and pre-import archives (preview)",
+  "summaryEn": "Escape navigation, compact sidebars and consistent buttons (preview)",
   "channel": "preview",
-  "preview": 11
+  "preview": 19
 }
