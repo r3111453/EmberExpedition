@@ -1,12 +1,12 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "修正角色存檔匯入入口（預覽）",
+  "summary": "不同角色存檔救援與匯入前封存（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "修正角色存檔匯入入口（預覽）",
-      "summaryEn": "Character save import fix (preview)"
+      "summary": "不同角色存檔救援與匯入前封存（預覽）",
+      "summaryEn": "Character replacement recovery and pre-import archives (preview)"
     },
     "tavern": {
       "build": 580,
@@ -24,9 +24,9 @@
       "summaryEn": "Offline world bosses and field events"
     },
     "recovery": {
-      "build": 580,
-      "summary": "自動輪迴與自願任務保護",
-      "summaryEn": "Auto rebirth and optional quest protection"
+      "build": 584,
+      "summary": "匯入前封存資料匯出",
+      "summaryEn": "Export pre-import archives"
     },
     "career": {
       "build": 580,
@@ -39,6 +39,7 @@
       "summaryEn": "Auto rebirth and optional quest protection"
     }
   },
-  "summaryEn": "Character save import fix (preview)",
-  "channel": "release"
+  "summaryEn": "Character replacement recovery and pre-import archives (preview)",
+  "channel": "preview",
+  "preview": 11
 }
