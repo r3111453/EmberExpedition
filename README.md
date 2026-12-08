@@ -1,3 +1,13 @@
+## R583 安全狩獵與離線世界事件
+
+- 安全狩獵預設，低血量休整後續戰；冒險模式由玩家在進階設定開啟。
+- 在線背景補算 100%，離線有效時間 80%、上限 24 小時，兩者開關獨立。
+- 離線可遇野外世界事件及取得符合資格的聖物，沿用原掉落池與保底。
+- 舊角色安全遷移，未結算時間保留，已領取收益不追溯。
+- 改善大量待補領結算及存檔失敗回滾。
+
+Safe hunting by default; optional adventure mode. Online background settlement 100%, offline effective time 80% (24-hour cap). Shared eligible field events and loot.
+
 ## R581 狩獵模式 / Hunt modes
 
 - 自動狩獵預設使用安全模式，低血量時休整，恢復後續戰。冒險狩獵可在進階設定主動開啟。

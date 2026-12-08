@@ -2993,7 +2993,7 @@ function offlineSettingsModal(back=settingsModal){
  if(typeof back!=='function')back=settingsModal;
  const policy=offlinePolicy();
  showModal(localized('狩獵與離線設定','Hunt and offline settings'),
- '<div class="setting"><p>'+localized('安全狩獵：低血量時自動休整，恢復後續戰。','Safe hunting rests at low HP and resumes after recovery.')+'</p><label><input type="checkbox" id="offlineEnabled"> '+localized('啟用離線狩獵','Enable offline hunting')+'</label><p>'+localized('最長 24 小時，離線效率 80%。休整計入離線時間。','Up to 24 hours at 80% offline efficiency. Rest counts toward offline time.')+'</p><details class="info-section"'+(policy.safe?'':' open')+'><summary>'+localized('進階狩獵設定','Advanced hunt settings')+'</summary><label><input type="checkbox" id="adventureHunt"> '+localized('啟用冒險狩獵','Enable adventure hunting')+'</label><p>'+localized('冒險狩獵適用於在線及離線自動狩獵。可能死亡並承受原有處置，回營休整後嘗試續戰。','Adventure mode applies to online and offline auto hunts. Death carries the existing penalty, followed by camp recovery and an attempt to resume.')+'</p></details></div>'+
+ '<div class="setting"><p>'+localized('安全狩獵：低血量時自動休整，恢復後續戰。','Safe hunting rests at low HP and resumes after recovery.')+'</p><label><input type="checkbox" id="offlineEnabled"> '+localized('啟用離線狩獵','Enable offline hunting')+'</label><p>'+localized('最長 24 小時，離線效率 80%。在線背景補算不受此開關影響。休整計入離線時間。','Up to 24 hours at 80% offline efficiency. This toggle does not affect online background hunting. Rest counts toward offline time.')+'</p><details class="info-section"'+(policy.safe?'':' open')+'><summary>'+localized('進階狩獵設定','Advanced hunt settings')+'</summary><label><input type="checkbox" id="adventureHunt"> '+localized('啟用冒險狩獵','Enable adventure hunting')+'</label><p>'+localized('冒險狩獵適用於在線及離線自動狩獵。可能死亡並承受原有處置，回營休整後嘗試續戰。','Adventure mode applies to online and offline auto hunts. Death carries the existing penalty, followed by camp recovery and an attempt to resume.')+'</p></details></div>'+
  '<div class="modalactions"><button id="offlineCancel">'+localized('返回','Back')+'</button><button id="offlineApply" class="goldbtn">'+localized('保存設定','Save settings')+'</button></div>');
  $('offlineEnabled').checked=policy.enabled;
  $('adventureHunt').checked=!policy.safe;
@@ -3019,7 +3019,7 @@ function backgroundGap(previous,at,hidden,eligible,key){
  return {clock:{at,hidden,eligible,key,pending:elapsed||!hidden?0:pending,retryAt:elapsed||!hidden?60000:retryAt},elapsed};
 }
 function backgroundCatchup(){
- const eligible=!!(state&&auto&&(!state.inCamp||state.huntRest>0)&&!expedition&&!dungeon&&!state.bossRoom&&offlinePolicy().enabled&&state.hero.hp>0);
+ const eligible=!!(state&&auto&&(!state.inCamp||state.huntRest>0)&&!expedition&&!dungeon&&!state.bossRoom&&state.hero.hp>0);
  const step=backgroundGap(backgroundClock,now(),document.hidden,eligible,state?state.created+':'+state.map:'');backgroundClock=step.clock;
  if(!step.elapsed)return false;
  if(checkExternalSave())return true;
@@ -3246,7 +3246,7 @@ function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
  const at=now(),background=backgroundSeconds!==null;
  if(!background&&activeSlot!==1&&!offlineSlotEligible(localStorage,activeSlot,state,at))return;
  const policy=offlinePolicy();
- if(!policy.enabled)return;
+ if(!background&&!policy.enabled)return;
  const start=background?at-Math.max(0,backgroundSeconds)*1000:offlineStart(state,at,onlineMarkers());
  const totalElapsed=(at-start)/1000,elapsed=Math.min(policy.hours*3600,totalElapsed);
  if(elapsed<60&&!(state.huntRest>0&&elapsed>0))return;
@@ -3290,7 +3290,7 @@ function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
   state.offlineSummary={
    efficiency,resumeHunt:(wasResting||deaths>0)&&!['risk','rest','death'].includes(pause),
    totalSeconds:Math.floor(totalElapsed),elapsedSeconds:Math.floor(elapsed),
-   rules:"r583-preview8",windowStart:start,windowEnd:start+elapsed*1000,
+   rules:"r583-preview9",windowStart:start,windowEnd:start+elapsed*1000,
    background,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,
    map:m.name,mapId:m.id,kills,exp,gold,potions:used,died:deaths>0,reason:'',hp:h.hp,events,
    huntingSeconds:Math.floor(hunting),restSeconds:Math.floor(resting),deaths,
@@ -3309,11 +3309,11 @@ function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
 }
 
 const RELEASE_BUILD=583;
-const RELEASE_PREVIEW=8;
+const RELEASE_PREVIEW=0;
 function newerRelease(v){
  if(!v||v.series!=='2.9'||!Number.isInteger(v.build)||v.build>100000)return false;
  if(v.build!==RELEASE_BUILD)return v.build>RELEASE_BUILD;
- return v.channel==='release'||(Number.isInteger(v.preview)&&v.preview>RELEASE_PREVIEW);
+ return RELEASE_PREVIEW>0&&(v.channel==='release'||(Number.isInteger(v.preview)&&v.preview>RELEASE_PREVIEW));
 }
 function releaseSummary(v){return v&&typeof v.summary==='string'?v.summary.replace(/\s+/g,' ').trim().slice(0,80):''}
 function releaseNoticeText(build,summary){return typeof document!=='undefined'&&document.documentElement&&document.documentElement.lang==='en'?'New version v2.9 R'+build+'｜'+(latestSummaryEn||'Update when safe.'):'新版本 v2.9 R'+build+'｜'+(summary||'請在安全時更新遊戲。')}
