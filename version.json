@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "ESC 導覽、側欄精簡及按鈕一致性（預覽）",
+  "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "ESC 導覽、側欄精簡及按鈕一致性（預覽）",
-      "summaryEn": "Escape navigation, compact sidebars and consistent buttons (preview)"
+      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
+      "summaryEn": "Expedition reward preview and entry information (preview)"
     },
     "tavern": {
-      "build": 580,
-      "summary": "自動輪迴與自願任務保護",
-      "summaryEn": "Auto rebirth and optional quest protection"
+      "build": 584,
+      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
+      "summaryEn": "Expedition reward preview and entry information (preview)"
     },
     "survivors": {
-      "build": 580,
-      "summary": "自動輪迴與自願任務保護",
-      "summaryEn": "Auto rebirth and optional quest protection"
+      "build": 584,
+      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
+      "summaryEn": "Expedition reward preview and entry information (preview)"
     },
     "wiki": {
-      "build": 583,
-      "summary": "離線世界首領與野外事件",
-      "summaryEn": "Offline world bosses and field events"
+      "build": 584,
+      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
+      "summaryEn": "Expedition reward preview and entry information (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "匯入前封存資料匯出",
-      "summaryEn": "Export pre-import archives"
+      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
+      "summaryEn": "Expedition reward preview and entry information (preview)"
     },
     "career": {
-      "build": 580,
-      "summary": "自動輪迴與自願任務保護",
-      "summaryEn": "Auto rebirth and optional quest protection"
+      "build": 584,
+      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
+      "summaryEn": "Expedition reward preview and entry information (preview)"
     },
     "community": {
-      "build": 580,
-      "summary": "自動輪迴與自願任務保護",
-      "summaryEn": "Auto rebirth and optional quest protection"
+      "build": 584,
+      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
+      "summaryEn": "Expedition reward preview and entry information (preview)"
     }
   },
-  "summaryEn": "Escape navigation, compact sidebars and consistent buttons (preview)",
+  "summaryEn": "Expedition reward preview and entry information (preview)",
   "channel": "preview",
-  "preview": 19
+  "preview": 43
 }

@@ -498,3 +498,99 @@ html[lang="en"] :is(.topbar,.score-tools){flex-wrap:wrap}
 @media(max-width:760px){.topmeta>.overview-entry{display:none!important}.topmeta>.smallbtn,.topmeta>button:not([hidden]){min-height:44px;white-space:normal}.left,.right{align-self:stretch}.left .sideactions>button,.hunt-actions>button,.quest-actions>button,.backup-actions>button,.backup-actions>a,.rightfooter>#saveBtn{min-height:44px}}
 
 .side-core-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}.side-core-stats>div{min-width:0;text-align:center;background:#100f13;border:1px solid #403631;border-radius:4px;padding:4px 2px}.side-core-stats small,.side-core-stats b{display:block;line-height:1.4;overflow-wrap:break-word}.side-core-stats small{font-size:10px;color:var(--muted)}.side-core-stats b{font-size:12px}
+
+/* R584 P20: use wide screens without stretching text, preserve narrow-screen fallback. */
+[hidden]{display:none!important}
+@media(min-width:1700px){.layout{max-width:1840px;grid-template-columns:250px minmax(0,1fr) 250px;gap:14px}}
+.topmeta{gap:6px 8px}
+.sideactions>button,.hunt-actions>button,.quest-actions>button,.backup-actions>button,.backup-actions>a{border-radius:4px;line-height:1.35}
+.sideactions>button:focus,.topmeta>button:focus,.topmeta>a:focus,.overview-row>button:focus{outline:2px solid #e5c17e;outline-offset:1px}
+.side-core-stats small,.barline,.fieldlabel,.resource,.toggleline,.objective small{font-size:12px;line-height:1.4}
+.overview-row small,.setting small,.overview-section .muted{font-size:12px;line-height:1.5}
+.overview-row>button{min-height:34px;font-size:12px;line-height:1.3}
+.overview-blocked{margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+.overview-blocked>summary{color:var(--muted);font-size:12px;line-height:1.5;cursor:pointer}
+@media(max-width:760px){.topbar{gap:4px 8px;padding:6px 8px}.topmeta{gap:4px}.topmeta>.smallbtn,.topmeta>button:not([hidden]){padding:5px 7px;min-height:44px}.overview-row>button{min-height:44px}.right{display:block}.barline{grid-template-columns:44px minmax(0,1fr) auto}}
+
+/* R584 P22: prioritize spending points, use the available workspace width. */
+.growth-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;min-width:0}
+.growth-card{min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+.growth-card>h4:first-child,.growth-card>.batch-panel:first-child{margin-top:0}
+.growth-card>h4{margin-top:8px}
+.growth-card .itemrow{flex-wrap:wrap;gap:6px;min-width:0}
+.growth-card .itemrow button{min-height:34px;min-width:58px;white-space:normal;line-height:1.35}
+.growth-card .itemrow>div:first-child,.growth-card .itemrow>span:first-child{flex:1 1 120px;min-width:0}
+.growth-card .itemrow label{min-width:0;max-width:100%;overflow-wrap:break-word}
+.growth-card .itemrow select{max-width:100%;min-width:0}
+.growth-card .notice,.growth-card .muted,.growth-card .itemrow small{font-size:12px;line-height:1.5;overflow-wrap:break-word}
+.growth-card .batch-panel{min-width:0;margin-bottom:0}
+.growth-card .service-actions{flex-wrap:wrap}
+.growth-card .service-actions>label{min-width:0;max-width:100%}
+.growth-card input,.growth-card select{max-width:100%}
+.growth-shared .notice{margin:0}
+.growth-wide{grid-column:1/-1}
+@media(min-width:1450px){.growth-workspace{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.growth-card{padding:8px}.growth-card .itemrow button{min-height:44px}.growth-card .itemrow>div:first-child{flex-basis:100%}}
+
+/* R584 P23: actionable expedition cards and compact workshop controls. */
+.event-card-grid,.chaos-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch;min-width:0}
+.event-select-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px;min-width:0}
+.event-select-row select{max-width:100%;min-height:34px}.event-select-row small{flex:1 1 180px;min-width:0;overflow-wrap:break-word}
+.event-card{display:flex;flex-direction:column;gap:6px}.event-card>h4,.event-card>p{margin:0}.event-card>small,.event-card-footer>small{display:block;font-size:12px;line-height:1.5;overflow-wrap:break-word}
+.event-card-footer{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}.event-card-footer>small{flex:1;min-width:0}.event-card-footer>button{min-height:34px;min-width:72px;flex-shrink:0}
+.chaos-workspace>.manage-row{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:8px;min-width:0;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+.chaos-workspace .manage-info{min-width:0;flex:0 1 auto;overflow-wrap:break-word}.chaos-workspace .quantity-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}.chaos-workspace .quantity-actions>small{order:3;flex-basis:100%;min-width:0;font-size:12px;line-height:1.5;overflow-wrap:break-word}.chaos-workspace .quantity-actions>button{min-height:34px;margin-left:auto}.chaos-workspace input{max-width:100%}
+@media(min-width:1450px){.event-card-grid,.chaos-workspace{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.event-card-footer>button,.chaos-workspace .quantity-actions>button,.event-select-row select{min-height:44px}}
+.chaos-workspace>.manage-row>.quantity-actions{flex:0 1 auto;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.chaos-workspace>.manage-row>.manage-info{flex:0 1 auto;width:100%;max-width:100%;box-sizing:border-box}
+.chaos-workspace .quantity-actions>label{max-width:100%}.chaos-workspace .quantity-actions input[type=number]{width:5em;min-width:0}
+
+/* R584 P24: compact, accessible content categories and grouped settings. */
+.workspace-section-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.workspace-section-nav>button{flex:1 1 100px;min-width:0;min-height:36px;padding:6px 10px;line-height:1.35;white-space:normal;overflow-wrap:break-word}
+.workspace-section-nav>button.section-active{background:#473825;border-color:var(--gold);color:var(--gold2)}
+.workspace-section-content{min-width:0;overflow-wrap:break-word}.workspace-section-content[hidden]{display:none!important}
+.workspace-card-grid,.settings-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;min-width:0}
+.workspace-card{min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);overflow-wrap:break-word}.workspace-card>h4{margin:0 0 8px;color:var(--gold2)}
+.exploration-detail>small{display:block;margin:4px 0;line-height:1.5}.exploration-detail>b{display:block;color:var(--gold2)}
+.workspace-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}.workspace-metrics>div{min-width:0;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:6px}.workspace-metrics small,.workspace-metrics b{display:block;line-height:1.5;overflow-wrap:break-word}.workspace-metrics b{font-size:16px;color:var(--gold2)}
+.settings-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.settings-service-grid>button,.settings-workspace .modalactions>button{min-width:0;min-height:36px;white-space:normal;overflow-wrap:break-word;line-height:1.4}
+.settings-workspace .modalactions{display:flex;flex-wrap:wrap;gap:6px}.settings-workspace .modalactions>button{flex:1 1 110px;margin:0}.settings-workspace .setting select,.settings-workspace .setting input[type=range]{max-width:100%}
+.settings-danger{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.settings-danger>small{flex:1 1 180px;min-width:0;color:var(--muted)}
+.settings-apply{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel2)}.settings-apply>small{display:block;color:var(--muted);margin-bottom:5px}.settings-wide{grid-column:1/-1}
+@media(min-width:1450px){.workspace-card-grid,.settings-workspace{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.workspace-section-nav>button,.settings-service-grid>button,.settings-workspace .modalactions>button{min-height:44px}.settings-service-grid{grid-template-columns:minmax(0,1fr)}}
+.settings-service-grid>button:last-child:nth-child(odd){grid-column:1/-1}
+
+/* R584 P25: mobile disclosure and a direct route to the existing hunt controls. */
+#mobileHeaderMore,.mobile-hunt-entry{display:none}
+.worldhead-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+@media(max-width:760px){
+ .topmeta[data-mobile-compact="true"] .mobile-header-secondary{display:none!important}
+ .topmeta>#mobileHeaderMore:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+ .topmeta[data-mobile-compact="false"] .mobile-header-secondary{max-width:100%}
+ .mobile-hunt-entry{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 8px;font-size:12px}
+ .worldhead-tools{flex:0 1 auto;max-width:48%;justify-content:flex-end}
+ .worldhead>div:first-child{min-width:0;overflow-wrap:break-word}
+ .mobile-nav button{line-height:1.2;overflow-wrap:break-word}
+}
+@media(max-width:760px){.topmeta[data-mobile-compact="false"] #clock{display:inline}}
+
+/* R584 P27: compact, readable practice status, no animation required. */
+.spar-vitals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}.spar-meter{min-width:0}.spar-meter>div:first-child{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:12px}.spar-meter-track{height:8px;background:#302a30;border-radius:4px;overflow:hidden}.spar-meter-track>span{display:block;height:100%;background:#b95a55}.spar-meter:last-child .spar-meter-track>span{background:#648bb2}.spar-mode>button[aria-pressed="true"]{border-color:#c39c5b;background:#443622;color:#f3d7a0}@media(max-width:600px){.spar-vitals{grid-template-columns:1fr}}
+
+/* P29 regional training workspace */
+.legacy-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.legacy-tabs button{flex:1 1 112px;min-height:34px}.legacy-tabs button[aria-pressed="true"]{border-color:#d5ae69;background:#493920;color:#ffe8b8}.legacy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.legacy-card{display:flex;flex-direction:column;gap:5px;min-width:0;border:1px solid #65583f;border-radius:6px;padding:10px;overflow-wrap:break-word}.legacy-card progress{width:100%;height:8px;accent-color:#b79b58}.legacy-card .quantity-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;align-items:center;min-width:0}.legacy-card .quantity-actions input{width:64px;max-width:100%;min-width:0}.legacy-card .quantity-actions button{flex:1 1 auto;min-width:0;white-space:normal;min-height:32px}@media(max-width:760px){.legacy-grid{grid-template-columns:minmax(0,1fr)}}
+/* P30: distinct cells override old single-button itemrow grid. */
+.refine-row>.quantity-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;min-width:0;max-width:100%;box-sizing:border-box;flex:none}
+.refine-row>.quantity-actions>input[type=number]{grid-column:1;grid-row:1;width:100%;min-width:0}
+.refine-row>.quantity-actions>button[data-refine-max]{grid-column:2;grid-row:1;min-width:0;width:100%}
+.refine-row>.quantity-actions>button[data-refine]{grid-column:3;grid-row:1;min-width:0;width:100%}
+.refine-row>.quantity-actions>small{grid-column:1/-1;grid-row:2;min-width:0;overflow-wrap:break-word}
+.refine-list{display:grid;gap:6px;min-width:0}.refine-list .manage-info{min-width:0;overflow-wrap:break-word}
+@media(max-width:480px){.refine-row>.quantity-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.refine-row>.quantity-actions>input[type=number]{grid-column:1/-1;grid-row:1}.refine-row>.quantity-actions>button[data-refine-max]{grid-column:1;grid-row:2}.refine-row>.quantity-actions>button[data-refine]{grid-column:2;grid-row:2}.refine-row>.quantity-actions>small{grid-row:3}}
+
+/* P43: compact clear reward information; keep entry actions at the card footer. */
+.event-card>.event-reward-gold{font-weight:600;color:var(--text)}
+.event-reward-note{font-size:12px;margin:4px 0 8px;overflow-wrap:anywhere}

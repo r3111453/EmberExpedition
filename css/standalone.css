@@ -1,0 +1,25 @@
+/* R584 P26: standalone pages; no layout JavaScript dependency. */
+body[data-release-page]:not([data-release-page="main"]){box-sizing:border-box;color:#e8dfd1;background-color:#100e12;line-height:1.6;overflow-wrap:break-word;word-wrap:break-word}
+body[data-release-page="career"],body[data-release-page="tavern"],body[data-release-page="community"],body[data-release-page="recovery"]{max-width:1120px;padding:16px 24px}
+body[data-release-page="survivors"]{max-width:800px;padding:16px 20px}
+body[data-release-page="wiki"] .wrap{max-width:1320px}
+.standalone-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid #65583f;padding:0 0 12px;margin:0 0 12px}
+.standalone-header h1{font-size:24px;margin:4px 12px 4px 0;line-height:1.4;color:#e5c17e}
+.standalone-header label{margin:4px 8px 4px 0!important}
+.standalone-header a,.standalone-header button,body[data-release-page="wiki"] .top a,body[data-release-page="career"] nav a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 12px;margin:4px;color:#eee1c9;background:#29232b;border:1px solid #65583f;border-radius:6px;font:inherit;text-decoration:none;touch-action:manipulation;max-width:100%;white-space:normal}
+.standalone-header a:focus,body[data-release-page]:not([data-release-page="main"]) button:focus,body[data-release-page]:not([data-release-page="main"]) select:focus,body[data-release-page]:not([data-release-page="main"]) a:focus,body[data-release-page]:not([data-release-page="main"]) input:focus{outline:2px solid #e5c17e;outline-offset:2px}
+body[data-release-page]:not([data-release-page="main"]) [hidden]{display:none!important}
+body[data-release-page]:not([data-release-page="main"]) button,body[data-release-page]:not([data-release-page="main"]) select,body[data-release-page]:not([data-release-page="main"]) input{box-sizing:border-box;max-width:100%}
+body[data-release-page="career"] .shareCareer{max-width:none;margin:12px 0;border-color:#65583f}
+body[data-release-page="career"] details,body[data-release-page="community"] section{border:1px solid #65583f;border-radius:8px;padding:12px;margin:12px 0}
+body[data-release-page="career"] h2,body[data-release-page="community"] h2{font-size:19px;color:#e5c17e}
+body[data-release-page="tavern"] #hubNav{display:flex;flex-wrap:wrap;margin:8px -3px;gap:0}
+body[data-release-page="tavern"] #hubNav a{box-sizing:border-box;flex:0 1 calc(25% - 6px);margin:3px;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 8px;font-size:14px;touch-action:manipulation}
+body[data-release-page="tavern"] #hubNav a[aria-current="true"]{border-color:#d5ae69;background:#493920;color:#ffe8b8}
+body[data-release-page="recovery"] button{background:#29232b;color:#eee1c9;border:1px solid #65583f;border-radius:6px;min-height:38px;white-space:normal}
+body[data-release-page="wiki"] .searchbar{align-items:stretch;flex-wrap:wrap}
+body[data-release-page="wiki"] .searchbar input{min-width:160px}
+body[data-release-page="wiki"] .searchbar button{background:#29232b;color:#eee1c9;border:1px solid #65583f;border-radius:6px;padding:8px 12px}
+@media(max-width:600px){body[data-release-page="career"],body[data-release-page="tavern"],body[data-release-page="community"],body[data-release-page="recovery"],body[data-release-page="survivors"]{padding:10px 12px}.standalone-header h1{font-size:20px}.standalone-header a{min-height:40px}body[data-release-page="tavern"] #hubNav a{flex-basis:calc(33.333% - 6px)}body[data-release-page="wiki"] .grid{grid-template-columns:minmax(0,1fr)}body[data-release-page="wiki"] table{table-layout:fixed;overflow-wrap:break-word;word-wrap:break-word}}
+@media(max-width:360px){body[data-release-page="tavern"] #hubNav a{flex-basis:calc(50% - 6px)}}
+@media(max-width:600px){body[data-release-page="wiki"] .top{gap:6px;padding:0 0 10px}body[data-release-page="wiki"] .brand{gap:8px;align-items:flex-start;width:100%;min-width:0}body[data-release-page="wiki"] .brand img{width:32px;height:32px;flex:none}body[data-release-page="wiki"] .brand h1{font-size:19px;line-height:1.4}body[data-release-page="wiki"] .brand small{display:none}body[data-release-page="wiki"] .brand div{min-width:0}body[data-release-page="wiki"] .top a{margin:0}}

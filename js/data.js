@@ -117,6 +117,12 @@ DATA.items.sunfang={name:'日蝕之牙',type:'weapon',slot:'武器',rarity:'lege
 DATA.items.sunseal={name:'日蝕護符',type:'armor',slot:'飾品',rarity:'legendary',atk:24,agi:8,crit:5,price:3500};
 DATA.sets.starward={name:'星穹',pieces:['astralFocus','astralSigil'],tiers:{2:{int:10,mastery:8}}};
 DATA.sets.eclipse={name:'日蝕',pieces:['sunfang','sunseal'],tiers:{2:{agi:10,crit:4}}};
+// P32: common style data for combat, gear previews and encyclopedia. Existing six styles unchanged.
+DATA.setStyles={iron:['守護','def',.02,.03],crypt:['堅韌','hp',.02,.03],moon:['疾風','speed',.01,.02],frost:['秘法','magic',.02,.03],astral:['元素','mastery',2,3],solar:['狂戰','atk',.02,.03],starward:['星穹共鳴','mastery',4,0],eclipse:['日蝕鋒芒','atk',.03,0]};
+// P33: the nine single-piece regional boss items have an initial (convertible) signature affix.
+DATA.bossSingleAffix={emberwatchHelm:'vit',mistwalkerBoots:'agi',winterheartPendant:'spi',cryptwardenArmor:'vit',radiantVerdict:'mastery',basaltAegis:'vit',tempestGreaves:'crit',eclipseLens:'mastery',oathguardHelm:'spi'};
+DATA.bossAffixLabels={vit:['體力','Vitality'],agi:['敏捷','Agility'],spi:['精神','Spirit'],mastery:['元素精通','Elemental mastery'],crit:['暴擊','Critical']};
+DATA.setStyleEnglish={iron:'Iron Guard',crypt:'Crypt Guard',moon:'Moonshadow',frost:'Frostmark',astral:'Astral',solar:'Solar',starward:'Starward',eclipse:'Eclipse'};
 DATA.maps.find(m=>m.id==='tower').exclusiveGear=['astralFocus','astralSigil'];
 DATA.maps.find(m=>m.id==='desert').exclusiveGear=['sunfang','sunseal'];
 
@@ -134,7 +140,7 @@ DATA.exclusiveBossGearChance=.05;
 const regionalBossEquipment={
  lorencia:['emberwatchHelm',{name:'餘火守望盔',type:'armor',slot:'頭盔',rarity:'legendary',def:42,hp:92,vit:8,price:3500}],
  elfland:['mistwalkerBoots',{name:'霧林巡行靴',type:'armor',slot:'鞋子',rarity:'legendary',def:36,agi:12,vit:4,price:3500}],
- ice:['winterheartPendant',{name:'永凍之心墜飾',type:'armor',slot:'飾品',rarity:'legendary',def:18,hp:125,spi:10,price:3500}],
+ ice:['winterheartPendant',{name:'永凍之心墜飾',type:'armor',slot:'飾品',rarity:'legendary',def:18,hp:125,mp:35,spi:10,price:3500}],
  dungeon:['cryptwardenArmor',{name:'墓誓鎧甲',type:'armor',slot:'盔甲',rarity:'legendary',def:61,hp:145,vit:9,price:4500}],
  sanctum:['radiantVerdict',{name:'聖庭判令',type:'armor',slot:'飾品',rarity:'legendary',atk:33,mastery:8,spi:7,price:4500}]
 };
@@ -229,7 +235,7 @@ DATA.monsterEnglish={
  ancientGuardian:'Ancient Guardian',elderTreant:'Elder Treant',glacierWyrm:'Glacier Wyrm',cryptLord:'Crypt Lord',
  astralSentinel:'Astral Sentinel',sandColossus:'Sand Colossus'
 };
-DATA.itemEnglish={basaltAegis:'Basalt Aegis',tempestGreaves:'Tempest Greaves',eclipseLens:'Eclipse Lens',oathguardHelm:'Oathguard Helm'};
+DATA.itemEnglish={emberwatchHelm:'Emberwatch Helm',mistwalkerBoots:'Mistwalker Boots',winterheartPendant:'Winterheart Pendant',cryptwardenArmor:'Cryptwarden Armor',basaltAegis:'Basalt Aegis',tempestGreaves:'Tempest Greaves',eclipseLens:'Eclipse Lens',oathguardHelm:'Oathguard Helm'};
 Object.assign(DATA.monsters,{
  basaltGuard:['玄岩哨兵',60,3000,137,96,'普通','♜',2050,'earth'],
  emberRam:['餘火角獸',63,3800,155,110,'強力','♈',2580,'fire'],
@@ -257,7 +263,7 @@ Object.assign(DATA.items,{
  basaltAegis:{name:'玄岩護陣鎧',type:'armor',slot:'盔甲',rarity:'legendary',def:58,hp:160,vit:10,price:4400},
  tempestGreaves:{name:'疾雷長靴',type:'armor',slot:'鞋子',rarity:'legendary',def:40,agi:14,crit:3,price:4400},
  eclipseLens:{name:'蝕星透鏡',type:'armor',slot:'飾品',rarity:'legendary',def:20,int:8,mastery:10,price:4500},
- oathguardHelm:{name:'守誓者戰盔',type:'armor',slot:'頭盔',rarity:'legendary',def:48,hp:130,spi:10,price:4600}
+ oathguardHelm:{name:'守誓者戰盔',type:'armor',slot:'頭盔',rarity:'legendary',def:48,hp:130,mp:45,spi:10,price:4600}
 });
 const sanctumRegion=DATA.maps.find(map=>map.id==='sanctum');
 sanctumRegion.desc='最終狩獵區域。守衛擅長破甲、燃燒和凍結。';
@@ -307,7 +313,7 @@ for(const map of DATA.maps){
  const id='roomSeal_'+map.id;
  DATA.ecologyRoom[map.id]=id;
  DATA.items[id]={name:map.name+'首領印記',type:'material',rarity:'rare',price:1};
- DATA.itemEnglish[id]=(DATA.regionEnglish[map.id]?.[0]||map.id)+' Boss Seal';
+ DATA.itemEnglish[id]=((DATA.regionEnglish[map.id]&&DATA.regionEnglish[map.id][0])||map.id)+' Boss Seal';
 }
 for(const [region,[name,en]] of Object.entries(DATA.ecologyField)){
  const id='fieldSample_'+region;
