@@ -1,12 +1,12 @@
 {
   "series": "2.9",
   "build": 583,
-  "summary": "離線有效擊殺完整掉落判定",
+  "summary": "離線世界首領與野外事件",
   "pages": {
     "main": {
       "build": 583,
-      "summary": "離線有效擊殺完整掉落判定",
-      "summaryEn": "Offline loot rolls for every effective kill"
+      "summary": "離線世界首領與野外事件",
+      "summaryEn": "Offline world bosses and field events"
     },
     "tavern": {
       "build": 580,
@@ -19,9 +19,9 @@
       "summaryEn": "Auto rebirth and optional quest protection"
     },
     "wiki": {
-      "build": 580,
-      "summary": "自動輪迴與自願任務保護",
-      "summaryEn": "Auto rebirth and optional quest protection"
+      "build": 583,
+      "summary": "離線世界首領與野外事件",
+      "summaryEn": "Offline world bosses and field events"
     },
     "recovery": {
       "build": 580,
@@ -39,5 +39,7 @@
       "summaryEn": "Auto rebirth and optional quest protection"
     }
   },
-  "summaryEn": "Offline loot rolls for every effective kill"
+  "summaryEn": "Offline world bosses and field events",
+  "preview": 6,
+  "channel": "preview"
 }

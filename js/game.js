@@ -64,7 +64,8 @@ function adventureSummary(){let c=state.usageStats?.counts||{};return infoFields
 function openUsageStats(){showModal('冒險統計與開發回饋','<div class="info-entry"><b>本期冒險摘要（R215 起）</b><div id="usageSummary">'+adventureSummary()+'</div></div><p>歡迎自願分享統計，協助改善難度、掉落與經濟平衡。</p><p>僅保存在本機角色存檔，不自動上傳。R215 統一重新累計；舊版統計封存於存檔，不混入本期。單純開啟、查看、複製及重新整理不計入使用次數。金幣收支自 R263 獨立累計，包含本期離線結算。以下為開啟時快照，可重新整理。無角色名稱、交易識別碼或存檔內容。</p><textarea id="usageReport" readonly rows="18" style="width:100%;box-sizing:border-box"></textarea><div class="modalactions"><button id="usageCopy">複製完整統計</button><button id="usageDiscord">前往 Discord 分享</button><button id="usageRefresh">重新整理</button><button id="usageBack">返回設定</button></div><p id="usageStatus" role="status"></p>',true);let t=$('usageReport');t.value=usageReport();$('usageRefresh').onclick=()=>{t.value=usageReport();$('usageSummary').innerHTML=adventureSummary();$('usageStatus').textContent='已更新快照'};$('usageBack').onclick=settingsModal;$('usageDiscord').onclick=()=>window.open('https://discord.gg/pMu4SHqDgN','_blank','noopener,noreferrer');$('usageCopy').onclick=async()=>{t.focus();t.select();try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(t.value);else if(!document.execCommand('copy'))throw Error('copy');$('usageStatus').textContent='已複製，可貼至 Discord 的冒險數據分享頻道。'}catch(e){$('usageStatus').textContent='請按 Ctrl+C 或長按選取複製'}}}
 function importantLog(msg){if(!state)return;let a=state.importantCombat||(state.importantCombat=[]);a.unshift({t:now(),msg:String(msg).slice(0,240)});a.length=Math.min(a.length,100)}
 function stopAfterChallenge(dead){return !!(dead&&(dead.explicitChallenge||dead.dungeonBoss)&&!dead.bossRoom&&!expedition&&settings.stopChallenge!==false)}
-function addLog(msg,type){if(type==='rare'&&/神聖裝備|首領限定裝備/.test(msg))importantLog(msg);if(state){let events=state.combatEvents||(state.combatEvents=[]);events.unshift({t:now(),map:state.map,enemy:target?target.name:null,round:target?target.turn:0,msg:String(msg),type:type||''});if(events.length>1000)events.length=1000}let log=$('combatLog');if(!log)return;let p=document.createElement('p');p.className=type||'';p.textContent='['+new Date().toLocaleTimeString()+'] '+msg;log.prepend(p);while(log.children.length>80)log.removeChild(log.lastChild)}
+let offlineLootBatch=false;
+function addLog(msg,type){if(type==='rare'&&/神聖裝備|首領限定裝備/.test(msg))importantLog(msg);if(state){let events=state.combatEvents||(state.combatEvents=[]);events.unshift({t:now(),map:state.map,enemy:target?target.name:null,round:target?target.turn:0,msg:String(msg),type:type||''});if(events.length>1000)events.length=1000}if(offlineLootBatch)return;let log=$('combatLog');if(!log)return;let p=document.createElement('p');p.className=type||'';p.textContent='['+new Date().toLocaleTimeString()+'] '+msg;log.prepend(p);while(log.children.length>80)log.removeChild(log.lastChild)}
 function logHistory(msg){state.history.unshift({t:now(),msg:msg});if(state.history.length>100)state.history.length=100}
 // Gem definitions and shared equipment socket rules.
 ['ruby','sapphire'].forEach(base=>{for(let lv=2;lv<=5;lv++){let d=Object.assign({},DATA.items[base]);d.name=d.name.replace('Lv.1','Lv.'+lv);d.price*=Math.pow(3,lv-1);if(d.atk)d.atk*=lv;if(d.mp)d.mp*=lv;DATA.items[base+lv]=d}});
@@ -481,11 +482,28 @@ function endlessChampionRewards(stage,difficulty){
 function endlessMilestoneBonus(w){return Number.isSafeInteger(w)&&w>=100&&w%100===0?Math.min(10,Math.floor(w/100)):0}
 function advanceEvent(before){if(!expedition)return false;if(expedition.finaleMonth!==undefined)return advanceFinale(expedition,before);if(expedition.recordBuild!==activeRecordBuild())expedition.buildChanged=true;if(eventExpired()){finishEvent(false);return true}expedition.score+=100;if(expedition.mode==='endless'){grantActivitySeal('endless',expedition.stage>=100&&expedition.stage%50===0,'無盡魔潮');recordWeeklyExpedition('endless',null,expedition.stage);const champion=endlessChampionRewards(expedition.stage,expedition.difficulty);for(const id of champion)receiveLoot(id,{source:'無盡魔潮百波強敵',map:currentMap().name});if(champion.length)addLog('百波強敵獎勵：混沌結晶 ×'+champion.length,'rare');if(expedition.stage>0&&expedition.stage%50===0)grantActivityGear('endless',expedition.difficulty||'normal','無盡魔潮第 '+expedition.stage+' 波');for(let id of endlessMaterialRewards(expedition.stage))receiveLoot(id,{source:'無盡魔潮階段首領',map:currentMap().name});eventPersonal(expedition);let d=expedition.difficulty||'normal';if(Object.prototype.hasOwnProperty.call(eventDifficulties,d)){state.endlessRecords=state.endlessRecords||{};let previous=endlessBest(d),waves=Math.floor(expedition.score/100),goal=endlessMilestone(previous).next;state.endlessRecords[d]=Math.max(previous,waves);if(waves>=goal&&previous<goal){let reward=endlessReward(d,goal);goldChange((reward),'event');for(let i=0;i<endlessMilestoneBonus(goal);i++)receiveLoot('tideCore',{source:'無盡魔潮首次突破',map:currentMap().name});usageAdd('endlessMilestoneReward');addLog('無盡魔潮｜'+eventDifficulties[d].name+'：達成 '+goal+' 波里程碑，下一目標 '+endlessMilestone(waves).next+' 波。首次突破獎勵 '+reward+' 金幣。','good');}}}if(expedition.stage>=eventModes[expedition.mode].stages){finishEvent(true);return true}expedition.stage++;if(['abyssExpedition','endless'].includes(expedition.mode)&&!saveGame(false))return true;return false}
 function worldBossProgress(){return Number.isInteger(state.worldBossMisses)&&state.worldBossMisses>=0&&state.worldBossMisses<100?state.worldBossMisses:0}
-function fieldWorldEncounter(t,roll,automatic){if(t.boss||t.rank!=='普通')return t;let eligible=state.hero.level>=30,misses=worldBossProgress(),boss=eligible&&(roll<.005||misses>=99);if(eligible)state.worldBossMisses=boss?0:misses+1;if(boss)return worldEncounter(t,0,state.hero.level);if(!automatic)return worldEncounter(t,roll,state.hero.level);if(roll<.02)goldenMonster(t);return t}
+function fieldEncounterPlan(t,roll,automatic){
+ const misses=worldBossProgress();
+ if(t.boss||t.rank!=='普通')return {enemy:t,misses:null};
+ const eligible=state.hero.level>=30;
+ const boss=eligible&&(roll<.005||misses>=99);
+ if(boss)return {enemy:worldEncounter(t,0,state.hero.level),misses:0};
+ if(!automatic)worldEncounter(t,roll,state.hero.level);
+ else if(roll<.02)goldenMonster(t);
+ else if(roll<.04)worldEncounter(t,.02,state.hero.level);
+ else if(roll<.05)worldEncounter(t,.03,state.hero.level);
+ return {enemy:t,misses:eligible?misses+1:null};
+}
+function fieldWorldEncounter(t,roll,automatic){
+ const plan=fieldEncounterPlan(t,roll,automatic);
+ if(plan.misses!==null)state.worldBossMisses=plan.misses;
+ return plan.enemy;
+}
 function worldEncounter(t,roll,level){if(t.boss||t.rank!=='普通')return t;if(level>=30&&roll<.005){t.world='boss';t.name=localized('世界首領 · ','World Boss - ')+t.name;t.boss=true;t.rank='首領';t.hp=t.maxHp=Math.round(t.maxHp*8);t.atk=Math.round(t.atk*2);t.exp*=5}else if(roll<.025){t.world='riot';t.name=localized('暴動 · ','Rampaging ')+t.name;t.rank='精英';t.hp=t.maxHp=Math.round(t.maxHp*2);t.atk=Math.round(t.atk*1.3);t.exp*=2}else if(roll<.035){t.world='treasure';t.name=localized('藏寶 · ','Treasure ')+t.name}else if(roll<.055)goldenMonster(t);return t}
 function recordWorld(t){if(!["boss","riot","treasure"].includes(t.world))return;let r=state.worldRecord||(state.worldRecord={boss:0,riot:0,treasure:0});r[t.world]++}
 function worldRecordRows(){let r=state.worldRecord||{};return "<h4>世界事件永久紀錄</h4><p>世界首領："+(r.boss||0)+" · 魔物暴動："+(r.riot||0)+" · 特殊藏寶："+(r.treasure||0)+"</p>"}
 function worldRewards(t){return t.world==='boss'?['chaosCrystal','elementScroll','goldenBox']:t.world==='riot'?['chaosCrystal']:t.world==='treasure'?['goldenBox']:[]}
+function grantFieldEncounterRewards(dead){recordWorld(dead);grantActivitySeal("world",!expedition&&!dungeon&&dead.world==='boss',dead.name);for(let id of worldRewards(dead))receiveLoot(id,{source:dead.name,map:currentMap().name});if(dead.world)addLog('世界事件完成：'+dead.name,'rare');if(dead.golden)receiveLoot('goldenBox',{source:dead.name,map:currentMap().name});}
 function difficultyExtras(e){return e.difficulty==='hell'?['chaosCrystal','soulJewel']:e.difficulty==='hard'?['chaosCrystal']:[]}
 function goldenMonster(t){t.golden=true;t.rank='精英';t.name=localized('黃金 ','Golden ')+t.name;t.hp=t.maxHp=Math.round(t.maxHp*1.5);t.atk=Math.round(t.atk*1.2);return t}
 function goldenBoxPool(map){return [...new Set(map.drops)].filter(id=>DATA.items[id]&&DATA.items[id].slot)}
@@ -563,7 +581,7 @@ function recordDailyExport(at=Date.now()){const account=accountRewardGuard(),day
 function reportBackupExport(at){try{recordDailyExport(at)}catch(e){backupExportResult=localized('已觸發下載，獎勵處理失敗。','Download requested; reward processing failed.')}try{const el=$('gold');if(el)el.textContent=state.hero.gold;addLog(backupExportResult,'good')}catch(e){}}
 
 function openDailyReward(){const account=accountRewardGuard();let r=account?.dailyReward||state.dailyReward,done=r&&dailyRewardDay()<=r.day,count=r?r.count:0;showModal('每日登入獎勵','<p>台灣時間 00:00 更新，不需連續登入。背包不足的道具送往待補領。</p><div class="itemrow login-row"><span>300 金幣 · '+loginRewardLabel(...dailyChoice(done?r.day:dailyRewardDay()))+'<br>累計領取 '+count+' 天</span><button id="dailyClaim" '+(done?'disabled':'')+'>'+(done?'今日已領取':'領取')+'</button></div><button id="dailyShuffle" '+(done||(account?.dailyShuffle||state.dailyShuffle)?.day===dailyRewardDay()?'disabled':'')+'>獎勵洗牌（每日一次）</button><strong>累計登入獎勵</strong>'+loginMilestones.map(([d,id,n])=>{let got=r&&(r.claimed||[]).includes(d);return '<div class="itemrow login-row"><span>'+d+' 天 · '+loginRewardLabel(id,n)+'</span><button data-login-days="'+d+'" '+(got||count<d?'disabled':'')+'>'+(got?'已領取':count<d?count+'/'+d:'領取')+'</button></div>'}).join('')+backupDailyPanel()+'<p id="dailyResult"></p><button id="dailyBack">返回遠征活動</button>');$('dailyBackup').onclick=()=>{if(exportSave()){openDailyReward();$('dailyResult').textContent=backupExportResult}};$('dailyAccountBackup').onclick=()=>{if(exportDailyAccount()){openDailyReward();$('dailyResult').textContent=backupExportResult}};$('dailyBack').onclick=openEvents;$('dailyShuffle').onclick=()=>{if(shuffleDailyReward())openDailyReward();else $('dailyResult').textContent='無法洗牌，請先脫離戰鬥。'};let finish=err=>{if(!err){renderAll();openDailyReward()}$('dailyResult').textContent=err||'領取成功；背包不足的道具已送往待補領。'};$('dailyClaim').onclick=()=>finish(claimDailyReward());document.querySelectorAll('[data-login-days]').forEach(b=>b.onclick=()=>finish(claimLoginMilestone(Number(b.dataset.loginDays))))}
-function openEvents(){showModal('遠征活動','<div class="service-actions event-top-actions"><button id="dailyRewardOpen">每日登入獎勵</button><button id="finaleEventsOpen">每月終局挑戰</button><button id="activityCodeOpen">活動序號兌換</button><button id="compensationOpen">補償活動 / Compensation</button></div><p>深淵遠征：神聖領域 Lv.135 起，8 波、600 秒，逐波強化生命、攻擊及防禦；通關另得聖域材料。</p><p>死亡、撤退或重新載入均結束活動；限時活動逾時亦結束。每波一名敵人。深淵：生命 ×4、攻擊 ×3、防禦 ×1.5，每十波額外攻擊成長，最低基礎傷害為攻擊的 35%（仍可防禦及減傷），里程碑金幣 ×3。第51波起每50波額外生命 +15%、防禦 +10%（線性累加）。第101波起每100波額外攻擊 +10%（線性累加）。無盡魔潮無時間與波數限制，每十波提高難度；第101波起額外提高生命、攻擊及防禦。每5波精英、每10波階段首領、每25波破甲打擊（每3回合）；首領半血強化及蓄力可防禦。每波保存進度，退出或重載保留已保存收益，不續接戰鬥。各難度首次突破 10、25、50、100 波及其後每 100 波自動獲得金幣；舊紀錄不補發。</p><details class="info-section"><summary>無盡魔潮個人挑戰</summary>'+endlessMilestoneRows()+'</details>'+personalRows()+bossGuideRows()+rareDropGuideRows()+'<label class="event-difficulty">難度 <select id="eventDifficulty"><option value="normal">普通</option><option value="hard">困難（入場等級 +10、生命 ×1.5、攻擊 ×1.25、通關金幣 ×1.5）</option><option value="hell">地獄（入場等級 +20、生命 ×2.2、攻擊 ×1.6、通關金幣 ×2.5）</option><option value="abyss">深淵（Lv.122、神聖領域、僅無盡魔潮）</option></select></label>'+Object.keys(eventModes).map(k=>{let d=eventModes[k];return '<div class="itemrow"><span>'+d.name+' · Lv.'+d.level+' · '+(k==='endless'?'無限波數 · 無限時間':d.seconds+' 秒 · '+d.stages+' 關')+'<br>入場：'+(k==='castle'?'血色試煉入場券 ×1':k==='kalima'?'卡利瑪封印 ×1':d.fee+' 金幣')+(k==='endless'?'':'<br>普通通關：'+d.gold+' 金幣及材料')+'</span><button data-event="'+k+'">入場</button></div>'}).join('')+'<p>手動與自動狩獵的世界事件不同：手動另有暴動、藏寶；自動不觸發這兩種事件。黃金魔物出現率為手動 2%、自動 Lv.30 以下 2%、Lv.30 起 1.5%（世界首領判定優先）。Lv.30 起世界首領基礎機率 0.5%，連續 99 次未出現後下一次野外普通魔物遭遇必出。困難額外混沌結晶，地獄再加靈魂寶石。</p>'+'<p>黃金寶箱可重複取得：世界首領、黃金魔物、手動藏寶事件必掉。開箱取得目前區域首件專屬裝備，必為卓越。元素卷軸 Lv.30 起擊敗任何首領每次 25% 獨立判定；世界首領固定一張，另有一次 25% 判定。</p><p>目前區域開箱池（每件等機率、必定卓越）：'+goldenBoxPool(currentMap()).map(id=>DATA.items[id].name).join('、')+'</p><div class="quantity-actions"><label>開箱數量（1–100） <input id="goldenQty" type="number" min="1" max="100" value="1" style="width:5em"></label><button id="goldenOpen">開啟黃金寶箱（'+availableMaterial('goldenBox')+'）</button></div>'+(expedition?'<button id="quitEvent">結束活動／返回營地</button>':''));$('eventDifficulty').onchange=refreshReminders;refreshReminders();$('finaleEventsOpen').onclick=()=>openFinale();$('dailyRewardOpen').onclick=openDailyReward;$('activityCodeOpen').onclick=openActivityCode;$('compensationOpen').onclick=openCompensation;document.querySelectorAll('[data-event]').forEach(b=>b.onclick=()=>{if(confirm('確認入場？')&&startEvent(b.dataset.event,$('eventDifficulty').value)){closeModal();renderAll()}else addLog('入場條件不足或取消。','bad')});$('goldenOpen').onclick=()=>{if(openGoldenBox($('goldenQty').value)){refreshInventory();renderAll();openEvents()}else addLog('數量不符、可用寶箱不足或戰鬥中。','bad')};if(expedition)$('quitEvent').onclick=()=>{if(confirm('結束活動並返回營地？')){finishEvent(false);closeModal();renderAll()}}}
+function openEvents(){showModal('遠征活動','<div class="service-actions event-top-actions"><button id="dailyRewardOpen">每日登入獎勵</button><button id="finaleEventsOpen">每月終局挑戰</button><button id="activityCodeOpen">活動序號兌換</button><button id="compensationOpen">補償活動 / Compensation</button></div><p>深淵遠征：神聖領域 Lv.135 起，8 波、600 秒，逐波強化生命、攻擊及防禦；通關另得聖域材料。</p><p>死亡、撤退或重新載入均結束活動；限時活動逾時亦結束。每波一名敵人。深淵：生命 ×4、攻擊 ×3、防禦 ×1.5，每十波額外攻擊成長，最低基礎傷害為攻擊的 35%（仍可防禦及減傷），里程碑金幣 ×3。第51波起每50波額外生命 +15%、防禦 +10%（線性累加）。第101波起每100波額外攻擊 +10%（線性累加）。無盡魔潮無時間與波數限制，每十波提高難度；第101波起額外提高生命、攻擊及防禦。每5波精英、每10波階段首領、每25波破甲打擊（每3回合）；首領半血強化及蓄力可防禦。每波保存進度，退出或重載保留已保存收益，不續接戰鬥。各難度首次突破 10、25、50、100 波及其後每 100 波自動獲得金幣；舊紀錄不補發。</p><details class="info-section"><summary>無盡魔潮個人挑戰</summary>'+endlessMilestoneRows()+'</details>'+personalRows()+bossGuideRows()+rareDropGuideRows()+'<label class="event-difficulty">難度 <select id="eventDifficulty"><option value="normal">普通</option><option value="hard">困難（入場等級 +10、生命 ×1.5、攻擊 ×1.25、通關金幣 ×1.5）</option><option value="hell">地獄（入場等級 +20、生命 ×2.2、攻擊 ×1.6、通關金幣 ×2.5）</option><option value="abyss">深淵（Lv.122、神聖領域、僅無盡魔潮）</option></select></label>'+Object.keys(eventModes).map(k=>{let d=eventModes[k];return '<div class="itemrow"><span>'+d.name+' · Lv.'+d.level+' · '+(k==='endless'?'無限波數 · 無限時間':d.seconds+' 秒 · '+d.stages+' 關')+'<br>入場：'+(k==='castle'?'血色試煉入場券 ×1':k==='kalima'?'卡利瑪封印 ×1':d.fee+' 金幣')+(k==='endless'?'':'<br>普通通關：'+d.gold+' 金幣及材料')+'</span><button data-event="'+k+'">入場</button></div>'}).join('')+'<p>' + localized('野外手動、自動及離線狩獵皆可遇到暴動、藏寶與世界首領。','Rampages, treasure encounters and world bosses can appear in manual, auto and offline field hunts.') + '黃金魔物出現率為手動 2%、自動 Lv.30 以下 2%、Lv.30 起 1.5%（世界首領判定優先）。Lv.30 起世界首領基礎機率 0.5%，連續 99 次未出現後下一次野外普通魔物遭遇必出。困難額外混沌結晶，地獄再加靈魂寶石。</p>'+'<p>黃金寶箱可重複取得：世界首領、黃金魔物、藏寶事件必掉。開箱取得目前區域首件專屬裝備，必為卓越。元素卷軸 Lv.30 起擊敗任何首領每次 25% 獨立判定；世界首領固定一張，另有一次 25% 判定。</p><p>目前區域開箱池（每件等機率、必定卓越）：'+goldenBoxPool(currentMap()).map(id=>DATA.items[id].name).join('、')+'</p><div class="quantity-actions"><label>開箱數量（1–100） <input id="goldenQty" type="number" min="1" max="100" value="1" style="width:5em"></label><button id="goldenOpen">開啟黃金寶箱（'+availableMaterial('goldenBox')+'）</button></div>'+(expedition?'<button id="quitEvent">結束活動／返回營地</button>':''));$('eventDifficulty').onchange=refreshReminders;refreshReminders();$('finaleEventsOpen').onclick=()=>openFinale();$('dailyRewardOpen').onclick=openDailyReward;$('activityCodeOpen').onclick=openActivityCode;$('compensationOpen').onclick=openCompensation;document.querySelectorAll('[data-event]').forEach(b=>b.onclick=()=>{if(confirm('確認入場？')&&startEvent(b.dataset.event,$('eventDifficulty').value)){closeModal();renderAll()}else addLog('入場條件不足或取消。','bad')});$('goldenOpen').onclick=()=>{if(openGoldenBox($('goldenQty').value)){refreshInventory();renderAll();openEvents()}else addLog('數量不符、可用寶箱不足或戰鬥中。','bad')};if(expedition)$('quitEvent').onclick=()=>{if(confirm('結束活動並返回營地？')){finishEvent(false);closeModal();renderAll()}}}
 function endlessPool(m){return m.monsters.filter(id=>DATA.monsters[id][5]==='普通')}
 let bossRoomReadyAt=0;
 function bossRoomMap(s=state){return s&&s.bossRoom===s.map?maps.find(m=>m.id===s.bossRoom):null}
@@ -711,11 +729,15 @@ function offlineSummaryRows(r){
   ['離線時間','Time away',r.huntingSeconds===undefined?localized(Math.floor(Number(r.totalMinutes??r.minutes)/60)+' 小時 '+Number(r.totalMinutes??r.minutes)%60+' 分',time(Number(r.totalMinutes??r.minutes)*60)):time(r.totalSeconds??Number(r.totalMinutes??r.minutes)*60)],
   ['計算時間','Settlement window',r.elapsedSeconds===undefined?localized(r.minutes+' 分鐘',r.minutes+' min'):time(r.elapsedSeconds)],
   ['地圖','Region',r.mapId?regionName(maps.find(m=>m.id===r.mapId)||{name:r.map,id:r.mapId}):r.map],
-  ['時間效率','Time efficiency','40%'],
+  ['時間效率','Time efficiency',Math.round((r.efficiency??.4)*100)+'%'],
   ['擊殺','Kills',Number(r.kills)],['經驗','XP',Number(r.exp)],['金幣','Gold',Number(r.gold)]
  ];
  if(r.huntingSeconds!==undefined)rows.push(['實際狩獵時間','Hunting time',time(r.huntingSeconds)],['休整時間','Rest time',time(r.restSeconds)],['死亡次數','Deaths',r.deaths]);
  if(r.potions!==undefined)rows.push(['生命藥水','Health potions',r.potions.healthPotion||0],['藥草','Herbs',r.potions.herb||0],['結算生命','Final HP',r.hp]);
+ if(r.events&&Object.values(r.events).some(Boolean))rows.push(
+  ['世界首領','World bosses',r.events.boss],['魔物暴動','Rampages',r.events.riot],
+  ['藏寶魔物','Treasure encounters',r.events.treasure],['黃金魔物','Golden monsters',r.events.golden]
+ );
  if(r.lootKills!==undefined)rows.push(['掉落計算擊殺','Loot rolls',r.lootKills+' / '+r.kills],['保留裝備（含待補領）','Gear kept (incl. pending)',r.gear],['新增材料（含分解）','Materials (incl. salvage)',r.materials],['自動出售','Auto-sold',r.sold],['出售金幣','Sale gold',r.saleGold],['自動分解','Auto-salvaged',r.dismantled],['略過裝備','Gear skipped',r.skipped],['新增待補領','Added to pending',r.pending]);
  return infoFields(rows.map(([zh,en,value])=>[localized(zh,en),value]));
 }
@@ -973,7 +995,7 @@ function activityGearChance(mode,tier){if(!Object.prototype.hasOwnProperty.call(
 function activityGearDrop(mode,tier,random=Math.random){let chance=activityGearChance(mode,tier);if(!chance||random()>=chance)return null;let pool=DATA.activityGear[mode];return pool[Math.min(pool.length-1,Math.floor(random()*pool.length))]}
 function grantActivityGear(mode,tier,source){let id=activityGearDrop(mode,tier);if(!id)return null;receiveLoot(id,{source,map:currentMap().name,excellentChance:.25});addLog('玩法專屬裝備：'+DATA.items[id].name,'rare');return id}
 function recordDungeonVictory(dead){if(!dead||dead.dungeonBoss!==true||!Number.isFinite(dead.hp)||dead.hp>0||dead.dungeonSettled)return false;dead.dungeonSettled=true;state.stats.dungeons++;return true}
-function killTarget(){if(eventExpired()){finishEvent(false);return}let dead=target;restedWithoutKill=false;if(wildAutoHunt()&&state.huntDeathCooldown>0)state.huntDeathCooldown--;const finaleBefore=expedition?.finaleMonth!==undefined?JSON.parse(JSON.stringify(state)):undefined;if(!expedition&&!dungeon&&!dead.trial&&!dead.world&&!dead.dungeonBoss){const map=currentMap();if(dead.boss&&dead.id===map.boss)recordWeeklyExpedition('boss',map.id);else if(!dead.boss&&map.monsters.includes(dead.id))recordWeeklyExpedition('hunt',map.id);}if(state.autoMap===true&&auto&&!expedition&&!dungeon&&!state.bossRoom&&!dead.world&&!dead.boss&&!dead.trial)autoMapKills++;if(recordDungeonVictory(dead)){grantActivitySeal("dungeon",true,"隨機遠征副本");addLog("地城守衛擊敗，副本完成！","good");grantActivityGear("dungeon",dead.dungeonTier||"normal","隨機遠征副本")}if(dead.bossRoom)usageAdd("bossRoomKill");if(dead.boss&&!expedition&&!dungeon&&!dead.world&&!dead.trial&&dead.turn>=0&&personalRecord(state,["boss",state.hero.classId,dead.id].join(":"),dead.turn+1,true))addLog("個人最佳首領回合紀錄！","good");usageAdd("kills");usageAdd("kill:"+state.map);if(dead.boss)usageAdd("boss");else if(dead.rank==='精英')usageAdd("elite");if(auto&&!expedition&&!dungeon&&!state.bossRoom)resumeKills=Math.min(20,resumeKills+1);recordWorld(dead);grantActivitySeal("world",!expedition&&!dungeon&&dead.world==='boss',dead.name);for(let id of worldRewards(dead))receiveLoot(id,{source:dead.name,map:currentMap().name});if(dead.world)addLog('世界事件完成：'+dead.name,'rare');if(dead.golden)receiveLoot('goldenBox',{source:dead.name,map:currentMap().name});if(dead.trial){goldChange((200),'event');receiveLoot('chaosCrystal',{source:'血色試煉',map:currentMap().name});addLog('血色試煉完成：額外獲得混沌結晶與 200 金幣。','rare')}if(dead.boss&&!dead.endlessBoss)guildAward(null,20);else if(!dead.endlessBoss&&dead.rank==='精英')guildAward('elite:'+dead.id,10);huntMetric('kills');huntMetric('exp',dead.exp);huntMetric('gold',killGold(dead.exp));state.hero.kills++;recordQuestKill();masterGain(dead.exp);recalc();state.hero.exp+=dead.exp;goldChange((killGold(dead.exp)),expedition?'event':(dungeon||dead.dungeonBoss)?'dungeon':'hunt');state.quests.kills[dead.id]=(state.quests.kills[dead.id]||0)+1;if(dead.boss&&!dead.endlessBoss){state.stats.bosses++;recordQuestMetric("boss");const tokens=dead.masterChallenge?5:2;state.hero.tokens+=tokens;addLog('首領擊破！獲得 '+tokens+' 枚遠征徽記。','rare')}addLog('擊敗 '+dead.name+'，獲得 '+dead.exp+' EXP。','good');if(!dead.endlessBoss&&(dead.rank==='精英'||dead.boss))state.hero.tokens+=1;if(expedition?.flow)expedition.flow.gold+=killGold(dead.exp);let divineReceived=rollLoot(dead);refreshInventory();checkQuest();levelUp();if(state.smartAutoEquip===true&&auto&&commitSmartEquip(true,null,!!finaleBefore))refreshInventory();state.hero.hp=clamp(state.hero.hp+Math.round(state.hero.maxHp*.035),0,state.hero.maxHp);state.hero.mp=clamp(state.hero.mp+Math.round(state.hero.maxMp*.04),0,state.hero.maxMp);logHistory('擊敗 '+dead.name);if(expedition&&advanceEvent(finaleBefore)){refreshInventory();return}if(dead.dungeonBoss||stopAfterChallenge(dead)){auto=false;target=null;state.inCamp=true;combatCounter=0;playerGuard=0;importantLog("挑戰完成："+dead.name);addLog("挑戰完成，已停止自動狩獵。","good");renderCamp();saveGame(false);return}target=null;if(releaseQueued&&!expedition&&!dungeon){performRelease();return}if(dead.bossRoom&&state.bossRoom){bossRoomReadyAt=now()+15000;renderCamp();$("sceneOverlay").textContent="首領重生倒數 15 秒"}else{const reborn=!dead.boss&&!dead.trial&&!dead.explicitChallenge&&autoRebirthAtBoundary();if(!reborn&&!huntBoundary()&&!lastSaveFailure)spawnMonster();}if(divineReceived||!auto||dead.boss||dead.world||dead.golden||now()-lastTimedSave>=30000){lastTimedSave=now();saveGame(false,"戰鬥結算")}}
+function killTarget(){if(eventExpired()){finishEvent(false);return}let dead=target;restedWithoutKill=false;if(wildAutoHunt()&&state.huntDeathCooldown>0)state.huntDeathCooldown--;const finaleBefore=expedition?.finaleMonth!==undefined?JSON.parse(JSON.stringify(state)):undefined;if(!expedition&&!dungeon&&!dead.trial&&!dead.world&&!dead.dungeonBoss){const map=currentMap();if(dead.boss&&dead.id===map.boss)recordWeeklyExpedition('boss',map.id);else if(!dead.boss&&map.monsters.includes(dead.id))recordWeeklyExpedition('hunt',map.id);}if(state.autoMap===true&&auto&&!expedition&&!dungeon&&!state.bossRoom&&!dead.world&&!dead.boss&&!dead.trial)autoMapKills++;if(recordDungeonVictory(dead)){grantActivitySeal("dungeon",true,"隨機遠征副本");addLog("地城守衛擊敗，副本完成！","good");grantActivityGear("dungeon",dead.dungeonTier||"normal","隨機遠征副本")}if(dead.bossRoom)usageAdd("bossRoomKill");if(dead.boss&&!expedition&&!dungeon&&!dead.world&&!dead.trial&&dead.turn>=0&&personalRecord(state,["boss",state.hero.classId,dead.id].join(":"),dead.turn+1,true))addLog("個人最佳首領回合紀錄！","good");usageAdd("kills");usageAdd("kill:"+state.map);if(dead.boss)usageAdd("boss");else if(dead.rank==='精英')usageAdd("elite");if(auto&&!expedition&&!dungeon&&!state.bossRoom)resumeKills=Math.min(20,resumeKills+1);grantFieldEncounterRewards(dead);if(dead.trial){goldChange((200),'event');receiveLoot('chaosCrystal',{source:'血色試煉',map:currentMap().name});addLog('血色試煉完成：額外獲得混沌結晶與 200 金幣。','rare')}if(dead.boss&&!dead.endlessBoss)guildAward(null,20);else if(!dead.endlessBoss&&dead.rank==='精英')guildAward('elite:'+dead.id,10);huntMetric('kills');huntMetric('exp',dead.exp);huntMetric('gold',killGold(dead.exp));state.hero.kills++;recordQuestKill();masterGain(dead.exp);recalc();state.hero.exp+=dead.exp;goldChange((killGold(dead.exp)),expedition?'event':(dungeon||dead.dungeonBoss)?'dungeon':'hunt');state.quests.kills[dead.id]=(state.quests.kills[dead.id]||0)+1;if(dead.boss&&!dead.endlessBoss){state.stats.bosses++;recordQuestMetric("boss");const tokens=dead.masterChallenge?5:2;state.hero.tokens+=tokens;addLog('首領擊破！獲得 '+tokens+' 枚遠征徽記。','rare')}addLog('擊敗 '+dead.name+'，獲得 '+dead.exp+' EXP。','good');if(!dead.endlessBoss&&(dead.rank==='精英'||dead.boss))state.hero.tokens+=1;if(expedition?.flow)expedition.flow.gold+=killGold(dead.exp);let divineReceived=rollLoot(dead);refreshInventory();checkQuest();levelUp();if(state.smartAutoEquip===true&&auto&&commitSmartEquip(true,null,!!finaleBefore))refreshInventory();state.hero.hp=clamp(state.hero.hp+Math.round(state.hero.maxHp*.035),0,state.hero.maxHp);state.hero.mp=clamp(state.hero.mp+Math.round(state.hero.maxMp*.04),0,state.hero.maxMp);logHistory('擊敗 '+dead.name);if(expedition&&advanceEvent(finaleBefore)){refreshInventory();return}if(dead.dungeonBoss||stopAfterChallenge(dead)){auto=false;target=null;state.inCamp=true;combatCounter=0;playerGuard=0;importantLog("挑戰完成："+dead.name);addLog("挑戰完成，已停止自動狩獵。","good");renderCamp();saveGame(false);return}target=null;if(releaseQueued&&!expedition&&!dungeon){performRelease();return}if(dead.bossRoom&&state.bossRoom){bossRoomReadyAt=now()+15000;renderCamp();$("sceneOverlay").textContent="首領重生倒數 15 秒"}else{const reborn=!dead.boss&&!dead.trial&&!dead.explicitChallenge&&autoRebirthAtBoundary();if(!reborn&&!huntBoundary()&&!lastSaveFailure)spawnMonster();}if(divineReceived||!auto||dead.boss||dead.world||dead.golden||now()-lastTimedSave>=30000){lastTimedSave=now();saveGame(false,"戰鬥結算")}}
 const huntMetricKeys=['ticks','kills','exp','gold','sales','supply','potions'];
 let recordHuntWindow=null;
 function recordHuntMetric(key,n){if(!["ticks","kills","exp"].includes(key))return;let cls=state.hero.classId,map=state.map,build=activeRecordBuild();if(!recordHuntWindow||recordHuntWindow.owner!==state||recordHuntWindow.cls!==cls||recordHuntWindow.map!==map||recordHuntWindow.build!==build){recordHuntWindow={owner:state,cls,map,build,ticks:0,kills:0,exp:0}}let w=recordHuntWindow;if(key==='ticks'&&w.ticks>=1200){for(let id of ['kills','exp']){let v=Math.round(w[id]*12);personalRecord(state,['hunt',cls,id,map].join(':'),v);personalRecord(state,['buildhunt',cls,build,id,map].join(':'),v)}w.ticks=w.kills=w.exp=0}if(['ticks','kills','exp'].includes(key))w[key]+=n}
@@ -985,7 +1007,7 @@ function bagFeedback(msg){let el=$('bagFeedback');if(el)el.textContent=msg;addLo
 function selectionSummary(){let entries=selectedEntries(),safe=entries.filter(manualGear).length;return '已勾選 '+entries.length+' 件｜可出售／分解 '+safe+' 件｜鎖定或不可處理 '+(entries.length-safe)+' 件'}
 function updateSelection(){let el=$('selectionSummary');if(el)el.textContent=selectionSummary()}
 function selectedAction(mode){let entries=selectedEntries();if(!entries.length){bagFeedback("尚未勾選裝備。");return}if(mode==='sell'||mode==='dismantle'){disposeGearBatch(entries.map(e=>e.uid),mode);return}if(!['locked','favorite'].includes(mode))return;entries.forEach(e=>e[mode]=true);saveGame(false);renderTab('inventory')}
-function itemSourceRows(id){let out=[];for(const [key,[name,en]] of Object.entries(DATA.ecologyActivity)){if(id==='activitySeal_'+key)out.push(localized(name+'：對應玩法限定，50%（魔潮100波起每50波）',en+' : exclusive activity, 50% (endless every 50 waves from 100)'));}for(const map of maps){if(DATA.ecologyRoom[map.id]===id)out.push(regionName(map)+localized('：首領房間限定，1%',' : Boss room only, 1%'));if(DATA.ecologyField[map.id]&&id==='fieldSample_'+map.id)out.push(regionName(map)+localized('：野外限定，1%（含離線有效掉落判定）',' : Field only, 1% (eligible offline loot rolls)'));}if(id==="bossEmber")out.push("Lv.122 起：區域首領額外 1 個，精銳首領試煉 5 個（不含離線及活動）");for(let [mode,pool] of Object.entries(DATA.activityGear))if(pool.includes(id))out.push(mode==='dungeon'?'隨機遠征守衛擊敗：普通 1.5%／困難 4%／夢魘 8%，抽取一件（兩件等機率）':eventModes[mode].name+(mode==='endless'?'每50波':'成功通關')+'：普通 2.5%／困難 5%／地獄 9%／深淵 12%，無保底');if(id==='tideShard')out.push('無盡魔潮每10波：1件，100波起2件，500波起3件');if(id==='tideCore')out.push('無盡魔潮每50波：1件，500波起2件；百波首次突破額外獎勵');if(DATA.classRelicGear.includes(id))out.push("Lv.100 起區域首領 6%；暮星觀測臺、守誓之門、神聖領域線上野外魔物極低機率（神聖領域普通 0.0002%、強力 0.0005%、精英 0.001%，其餘兩區減半）；18 件等機率，無保底");if(DATA.sanctumDivineGear.includes(id))out.push(DATA.divineGear.includes(id)?"Lv.100 起，失落之塔／死亡沙漠及神聖領域野外魔物，神聖池 0.005%，無保底。":"神聖領域限定，神聖池 0.005%，六件等機率，無保底。");if(id==='elementScroll')out.push('Lv.30 起擊敗任何首領（含野外、副本及活動首領）每次獨立 25%，一般首領無保底；世界首領固定 1 張，並另有 25% 首領掉落判定，因此可能額外再得 1 張');if(id==='goldenBox')out.push('世界首領、黃金魔物、手動藏寶事件固定掉落；可重複取得。黃金魔物出現率：手動 2%、自動 Lv.30 以下 2%、自動 Lv.30 起 1.5%（世界首領判定優先）；限野外普通魔物遭遇');if(id==='kalimaSeal')out.push('Lv.45 以上：擊敗任何區域首領，單次 30% 機率掉落（每次獨立判定；無保底）');for(let m of maps){if((m.exclusiveGear||[]).includes(id)){const percent=DATA.exclusiveBossGearChance*100,pool=m.exclusiveGear,affix=exclusiveBuildAffix[id];out.push(m.name+'：Lv.100 野外區域首領限定，'+percent+'% '+(pool.length===1?'取得此裝備':'抽取一件（每件 '+percent/pool.length+'%）')+'，無保底'+(affix?'。新取得裝備必有'+(affix==='mastery'?'元素精通':'暴擊')+'詞綴':''));}if(regionalBossMaterial(m,{id:m.boss,boss:true})===id)out.push(m.name+'：野外區域首領固定額外 1 件');if(bossRegionalBonus(m).includes(id))out.push(m.name+'：首領額外區域裝備池（35% 抽取一件）');for(let rank of ['普通','強力','精英']){let r=regionalMaterial(m,{id:m.monsters[0],rank});if(r&&r.id===id)out.push(m.name+'：'+rank+'魔物額外材料 '+Math.round(r.chance*100)+'%（精銳 '+Math.round(regionalMaterial(m,{id:m.monsters[0],rank,huntTier:'master'}).chance*100)+'%）')}if(m.drops.includes(id))out.push(m.name+'：強力／精英／首領掉落池'+(m.drops[0]===id?'；首領固定掉落':''))}for(let k of Object.keys(DATA.loot))if(DATA.loot[k].includes(id))out.push('通用掉落池：'+({ordinary:'普通',strong:'強力',elite:'精英',boss:'首領'}[k]||k));for(let r of Object.values(chaosRecipes))if(r.out===id)out.push('混沌工坊：Lv.'+r.level+'，產出 '+(r.qty||1)+' 件，'+r.gold+' 金幣');for(const [key,r] of Object.entries(materialExchangeStock))if((r.target||key)===id)out.push(refinementSourceText(r));if(shopStock.includes(id))out.push('商店：'+DATA.items[id].price+' 金幣');for(let m of maps)if(goldenBoxPool(m).includes(id))out.push(m.name+'：黃金寶箱卓越裝備池');if(Object.prototype.hasOwnProperty.call(tokenStock,id))out.push('遠征徽記兌換：'+tokenStock[id]+' 枚');if(['kalimaBlade','kalimaHelm','kalimaArmor','kalimaBoots'].includes(id))out.push('卡利瑪通關');if(['chaosCrystal'].includes(id))out.push('手動野外世界事件');if(['chaosCrystal','soulJewel'].includes(id))out.push('高難度副本額外獎勵');return out.length?out.join('；'):'未列入此查詢的特殊來源'}
+function itemSourceRows(id){let out=[];for(const [key,[name,en]] of Object.entries(DATA.ecologyActivity)){if(id==='activitySeal_'+key)out.push(localized(name+'：對應玩法限定，50%（魔潮100波起每50波）',en+' : exclusive activity, 50% (endless every 50 waves from 100)'));}for(const map of maps){if(DATA.ecologyRoom[map.id]===id)out.push(regionName(map)+localized('：首領房間限定，1%',' : Boss room only, 1%'));if(DATA.ecologyField[map.id]&&id==='fieldSample_'+map.id)out.push(regionName(map)+localized('：野外限定，1%（含離線有效掉落判定）',' : Field only, 1% (eligible offline loot rolls)'));}if(id==="bossEmber")out.push("Lv.122 起：區域首領額外 1 個，精銳首領試煉 5 個（不含離線及活動）");for(let [mode,pool] of Object.entries(DATA.activityGear))if(pool.includes(id))out.push(mode==='dungeon'?'隨機遠征守衛擊敗：普通 1.5%／困難 4%／夢魘 8%，抽取一件（兩件等機率）':eventModes[mode].name+(mode==='endless'?'每50波':'成功通關')+'：普通 2.5%／困難 5%／地獄 9%／深淵 12%，無保底');if(id==='tideShard')out.push('無盡魔潮每10波：1件，100波起2件，500波起3件');if(id==='tideCore')out.push('無盡魔潮每50波：1件，500波起2件；百波首次突破額外獎勵');if(DATA.classRelicGear.includes(id))out.push("Lv.100 起區域首領 6%；暮星觀測臺、守誓之門、神聖領域野外魔物極低機率（含離線）（神聖領域普通 0.0002%、強力 0.0005%、精英 0.001%，其餘兩區減半）；18 件等機率，無保底");if(DATA.sanctumDivineGear.includes(id))out.push(DATA.divineGear.includes(id)?"Lv.100 起，失落之塔／死亡沙漠及神聖領域野外魔物，神聖池 0.005%，無保底。":"神聖領域限定，神聖池 0.005%，六件等機率，無保底。");if(id==='elementScroll')out.push('Lv.30 起擊敗任何首領（含野外、副本及活動首領）每次獨立 25%，一般首領無保底；世界首領固定 1 張，並另有 25% 首領掉落判定，因此可能額外再得 1 張');if(id==='goldenBox')out.push('世界首領、黃金魔物、藏寶事件固定掉落；可重複取得。黃金魔物出現率：手動 2%、自動 Lv.30 以下 2%、自動 Lv.30 起 1.5%（世界首領判定優先）；限野外普通魔物遭遇');if(id==='kalimaSeal')out.push('Lv.45 以上：擊敗任何區域首領，單次 30% 機率掉落（每次獨立判定；無保底）');for(let m of maps){if((m.exclusiveGear||[]).includes(id)){const percent=DATA.exclusiveBossGearChance*100,pool=m.exclusiveGear,affix=exclusiveBuildAffix[id];out.push(m.name+'：Lv.100 野外區域首領限定，'+percent+'% '+(pool.length===1?'取得此裝備':'抽取一件（每件 '+percent/pool.length+'%）')+'，無保底'+(affix?'。新取得裝備必有'+(affix==='mastery'?'元素精通':'暴擊')+'詞綴':''));}if(regionalBossMaterial(m,{id:m.boss,boss:true})===id)out.push(m.name+'：野外區域首領固定額外 1 件');if(bossRegionalBonus(m).includes(id))out.push(m.name+'：首領額外區域裝備池（35% 抽取一件）');for(let rank of ['普通','強力','精英']){let r=regionalMaterial(m,{id:m.monsters[0],rank});if(r&&r.id===id)out.push(m.name+'：'+rank+'魔物額外材料 '+Math.round(r.chance*100)+'%（精銳 '+Math.round(regionalMaterial(m,{id:m.monsters[0],rank,huntTier:'master'}).chance*100)+'%）')}if(m.drops.includes(id))out.push(m.name+'：強力／精英／首領掉落池'+(m.drops[0]===id?'；首領固定掉落':''))}for(let k of Object.keys(DATA.loot))if(DATA.loot[k].includes(id))out.push('通用掉落池：'+({ordinary:'普通',strong:'強力',elite:'精英',boss:'首領'}[k]||k));for(let r of Object.values(chaosRecipes))if(r.out===id)out.push('混沌工坊：Lv.'+r.level+'，產出 '+(r.qty||1)+' 件，'+r.gold+' 金幣');for(const [key,r] of Object.entries(materialExchangeStock))if((r.target||key)===id)out.push(refinementSourceText(r));if(shopStock.includes(id))out.push('商店：'+DATA.items[id].price+' 金幣');for(let m of maps)if(goldenBoxPool(m).includes(id))out.push(m.name+'：黃金寶箱卓越裝備池');if(Object.prototype.hasOwnProperty.call(tokenStock,id))out.push('遠征徽記兌換：'+tokenStock[id]+' 枚');if(['kalimaBlade','kalimaHelm','kalimaArmor','kalimaBoots'].includes(id))out.push('卡利瑪通關');if(['chaosCrystal'].includes(id))out.push('手動野外世界事件');if(['chaosCrystal','soulJewel'].includes(id))out.push('高難度副本額外獎勵');return out.length?out.join('；'):'未列入此查詢的特殊來源'}
 function itemRecipeUses(id){return Object.values(chaosRecipes).filter(r=>Object.prototype.hasOwnProperty.call(r.materials,id)).map(r=>DATA.items[r.out].name+' ×'+(r.qty||1)+'（需 '+r.materials[id]+' 件，Lv.'+r.level+'，'+r.gold+' 金幣）').join('；')||'未列入混沌工坊材料配方（不代表沒有其他用途）'}
 function itemOtherUses(id){let out=[];for(let [target,r] of Object.entries(materialExchangeStock))if(r.item===id)out.push(refinementSourceText(r)+' → '+itemName({item:r.target||target}));if(id==='survivorBadge')out.push('快捷服務 → 試煉徽記兌換');for(let d of Object.values(legacyTrainingDefs))if(d.item===id)out.push(localized("遠征研修：","Expedition training: ")+localized(d.name,d.english||d.name)+"（Lv."+(d.level||100)+"）");for(let [tier,r] of Object.entries(wingRecipes)){if(Object.prototype.hasOwnProperty.call(r.materials,id))out.push('翅膀 '+tier+' → '+(Number(tier)+1)+' 階：需 '+r.materials[id]+' 件，角色 Lv.'+r.level+'，培養 Lv.'+r.training+'，'+r.gold+' 金幣')}let jewel={blessingJewel:'祝福強化：+0 至 +5 裝備，每次 1 顆，必成',soulJewel:'靈魂強化：+6 至 +11 裝備，每次 1 顆，失敗保留裝備',lifeJewel:'生命強化：每件裝備最多 5 次，每次 1 顆',elementScroll:'元素精通：角色 Lv.30，每階 1 張，最高 10 階',goldenBox:'開啟黃金寶箱：依當前區域裝備池取得卓越裝備',trialSeal:'血色城堡：每次入場 1 張，基礎 Lv.'+eventModes.castle.level,kalimaSeal:'卡利瑪：每次入場 1 張，基礎 Lv.'+eventModes.kalima.level};if(Object.prototype.hasOwnProperty.call(jewel,id))out.push(jewel[id]);let item=DATA.items[id];if(item&&item.type==='gem'){let lv=Number(item.name.slice(-1));out.push('裝備鑲嵌：每次 1 顆');if(lv>=1&&lv<5)out.push('寶石合成：3 顆換 1 顆下一階寶石')}return out.join('；')||'未列入其他養成用途（不代表無用途）'}
 function openItemSources(){showModal('物品來源與配方查詢','<p>選擇物品查看已知來源、混沌配方及其他養成用途。</p><select id="sourceItem">'+Object.keys(DATA.items).map(id=>'<option value="'+id+'">'+DATA.items[id].name+'</option>').join('')+'</select><p id="sourceResult"></p>');let q=$('sourceItem');let update=()=>$('sourceResult').textContent='來源：'+itemSourceRows(q.value)+'｜混沌配方用途：'+itemRecipeUses(q.value)+'｜其他養成用途：'+itemOtherUses(q.value);q.onchange=update;update()}
@@ -1028,7 +1050,48 @@ function compactPending(list){list=mergeMaterialStacks(list);let out=[],byKey=ne
 let pendingPage=0,pendingFilter="all",pendingSearch="";const PENDING_PAGE_SIZE=40;
 function pendingPageSlice(rows,page){let pages=Math.max(1,Math.ceil(rows.length/PENDING_PAGE_SIZE));let index=Math.max(0,Math.min(pages-1,Number.isInteger(page)?page:0));return {pages,index,rows:rows.slice(index*PENDING_PAGE_SIZE,(index+1)*PENDING_PAGE_SIZE)}}
 function originKey(value){if(value===undefined||value===null)return '{}';if(Array.isArray(value))return '['+value.map(originKey).join(',')+']';if(typeof value==='object'){return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+originKey(value[k])).join(',')+'}'}return JSON.stringify(value)}
-function queuePending(e){let list=state.pendingLoot||(state.pendingLoot=[]),it=DATA.items[e.item];if(it&&!it.slot&&!e.locked&&!e.favorite){if(unifiedStack(e.item)){let qty=e.qty;for(let x of list){if(!stackMatch(x,e))continue;let n=Math.min(qty,Math.max(0,stackLimit(e.item)-x.qty));x.qty+=n;qty-=n;if(!qty)return}while(qty>0){let n=Math.min(qty,stackLimit(e.item));list.push({...e,uid:qty===n?e.uid:uid(),qty:n});qty-=n}return}let old=list.find(x=>x.item===e.item&&!x.locked&&!x.favorite&&stackMatch(x,e));if(old&&Number.isSafeInteger(old.qty+e.qty)){old.qty+=e.qty;return}}list.push(e)}
+// The synchronous settlement only appends or increments pending items until save.
+let settlementPendingStacks=null;
+function indexPendingStacks(list){
+ const groups=new Map();
+ for(const entry of list||[]){
+  if(!DATA.items[entry.item]||DATA.items[entry.item].slot||entry.locked||entry.favorite)continue;
+  const group=groups.get(entry.item)||[];
+  group.push(entry);
+  groups.set(entry.item,group);
+ }
+ return groups;
+}
+function queuePending(e){
+ const list=state.pendingLoot||(state.pendingLoot=[]),it=DATA.items[e.item];
+ if(!it||it.slot||e.locked||e.favorite){list.push(e);return}
+ const group=settlementPendingStacks?(settlementPendingStacks.get(e.item)||[]):list;
+ const append=entry=>{
+  list.push(entry);
+  if(settlementPendingStacks){
+   group.push(entry);
+   settlementPendingStacks.set(e.item,group);
+  }
+ };
+ if(unifiedStack(e.item)){
+  let qty=e.qty;
+  for(const old of group){
+   if(!stackMatch(old,e))continue;
+   const n=Math.min(qty,Math.max(0,stackLimit(e.item)-old.qty));
+   old.qty+=n;qty-=n;
+   if(!qty)return;
+  }
+  while(qty>0){
+   const n=Math.min(qty,stackLimit(e.item));
+   append({...e,uid:qty===n?e.uid:uid(),qty:n});
+   qty-=n;
+  }
+  return;
+ }
+ const old=group.find(x=>stackMatch(x,e));
+ if(old&&Number.isSafeInteger(old.qty+e.qty)){old.qty+=e.qty;return}
+ append(e);
+}
 function receiveLoot(id,origin){if(expedition?.flow){const f=expedition.flow;f.loot++;const item=DATA.items[id];const key=item?.slot?"gear":item?.type==="material"?"materials":"other";f[key]=(f[key]||0)+1;}if(target&&(target.explicitChallenge||target.dungeonBoss||target.bossRoom||expedition))importantLog("挑戰掉落："+DATA.items[id].name);if(canReceive(id,1))return giveItem(id,1,origin);let e={uid:uid(),item:id,qty:1,enhance:0,origin:origin,created:now(),history:[]};if(DATA.items[id].slot){rollGear(e);rollExcellent(e,origin)}queuePending(e);addLog('背包已滿，'+itemName(e)+' 已暫存，請至背包補領。','rare');return false}
 function movePending(e,reserve=0){let it=DATA.items[e.item];if(!it)return 0;let room=it.slot?Math.max(0,bagCapacity()-reserve-state.inventory.length):stackRoom(e.item)+Math.max(0,bagCapacity()-reserve-state.inventory.length)*stackLimit(e.item);let n=Math.min(e.qty,room);if(n<=0)return 0;if(it.slot){if(e.qty!==1)return 0;state.inventory.push(e);state.registry[e.uid]={uid:e.uid,item:e.item,created:e.created,origin:e.origin,owner:state.hero.name,status:'valid',history:['補領：'+(e.origin&&e.origin.source||'未知來源')]}}else if(e.locked||e.favorite){n=Math.min(e.qty,Math.max(0,bagCapacity()-reserve-state.inventory.length)*stackLimit(e.item));if(!n)return 0;let left=n;while(left){let q=Math.min(left,stackLimit(e.item));state.inventory.push({...e,uid:left===q&&n===e.qty?e.uid:uid(),qty:q});left-=q}}else if(!giveItem(e.item,n,e.origin))return 0;return n}
 function collectPending(uidValue,itemId,reserve=0){let list=state.pendingLoot||[],remaining=[],count=0;for(let e of list){let n=(itemId!==undefined?e.item===itemId:uidValue===undefined||e.uid===uidValue)?movePending(e,reserve):0;count+=n;if(n<e.qty)remaining.push(n?{...e,qty:e.qty-n}:e)}state.pendingLoot=remaining;usageAdd("pendingCollect",count);return count}
@@ -1097,7 +1160,7 @@ function ecologyReward(map,m,room,offline,random=Math.random){
  return null;
 }
 function ecologyFieldRows(map){const spec=DATA.ecologyField[map.id];if(!spec)return '';return '<p>'+localized('區域限定材料：','Regional material: ')+escapeLog(itemName({item:'fieldSample_'+map.id}))+localized(' · 野外 1%（含離線有效掉落判定） · Lv.100 專屬永久研修',' · Field 1% (including eligible offline loot rolls) · Lv.100 exclusive permanent training')+'</p>'; }
-function rollLoot(m,offline=false){if(!offline&&!expedition&&!dungeon){let n=endgameEmberReward(currentMap(),m,state.hero.level);let bonus=recordBossMastery(state,currentMap(),m,state.hero.level);n+=bonus;if(bonus)addLog("首領精熟里程碑：額外首領餘燼 ×"+bonus,"rare");for(let i=0;i<n;i++)receiveLoot("bossEmber",{source:"終局首領精熟",map:currentMap().name});if(n)addLog("終局首領精熟：首領餘燼 ×"+n,"rare");}let divineReceived=false;if(!expedition&&!dungeon&&divineDrop(currentMap(),m,state.hero.level)){let id=pick(currentMap().id==='sanctum'?DATA.sanctumDivineGear:DATA.divineGear);receiveLoot(id,{source:m.name,map:currentMap().name});divineReceived=true;addLog("神聖裝備："+DATA.items[id].name,"rare")}let exclusive=!expedition&&!dungeon?exclusiveBossGear(currentMap(),m,state.hero.level):[];if(exclusive.length&&Math.random()<exclusiveTrialChance(m)){let id=pick(exclusive);receiveLoot(id,{source:m.name,map:currentMap().name,excellentChance:.25});addLog("首領限定裝備："+DATA.items[id].name,"rare")}let regionalBoss=!expedition&&!dungeon&&regionalBossMaterial(currentMap(),m);if(regionalBoss){receiveLoot(regionalBoss,{source:m.name,map:currentMap().name});usageAdd("regionalBossMaterial:"+currentMap().id);addLog("區域首領材料："+DATA.items[regionalBoss].name,"good")}if(m.boss&&state.hero.level>=30&&Math.random()<.25)receiveLoot('elementScroll',{source:m.name,map:currentMap().name});if(m.boss&&state.hero.level>=45&&Math.random()<.3)receiveLoot('kalimaSeal',{source:m.name,map:currentMap().name});let tier=m.boss?'boss':m.rank==='精英'?'elite':m.rank==='強力'?'strong':'ordinary';let pool=DATA.loot[tier].slice();let map=currentMap();let regional=!expedition&&!dungeon&&regionalMaterial(map,m);if(regional&&Math.random()<regional.chance){receiveLoot(regional.id,{source:m.name,map:map.name});if(offline||auto&&!state.bossRoom)trackMaterialHunt(map.id,offline?'offline':'online',1,regional.id);addLog('區域材料掉落：'+DATA.items[regional.id].name,'good')}if(m.boss||m.rank==='精英'||m.rank==='強力')pool=pool.concat(map.drops);else pool=pool.concat(map.regionalGear||[]);let chance=m.boss?.98:m.rank==='精英'?.72:m.rank==='強力'?.48:.27;if(Math.random()<chance){let id=pick(pool);let received=fieldLoot(id,{source:m.name,map:map.name,excellentChance:m.boss?.25:m.rank==='精英'?.10:0},offline);let item=DATA.items[id];if(received)addLog('取得 '+item.name+'！'+((m.boss||m.rank==='精英')?'（稀有掉落）':''),(m.boss||m.rank==='精英')?'rare':'good')}if(m.boss){let id=map.drops[0];let bonus=bossRegionalBonus(map);if(bonus.length&&Math.random()<.35){let extra=pick(bonus);receiveLoot(extra,{source:m.name,map:map.name,excellentChance:.25});addLog('首領額外區域裝備：'+DATA.items[extra].name,'rare')}if(receiveLoot(id,{source:m.name,map:map.name,excellentChance:m.boss?.25:m.rank==='精英'?.10:0}))addLog('首領專屬掉落：'+DATA.items[id].name+'！','rare')}let relic=!expedition&&!dungeon?classRelicPool(currentMap(),m,state.hero.level):[];if(!expedition&&!dungeon&&!relic.length){let chance=fieldRelicChance(map,m,state.hero.level);if(chance>0&&Math.random()<chance)relic=DATA.classRelicGear;else relic=[];}else if(relic.length&&Math.random()>=.06)relic=[];if(relic.length){let id=pick(relic);receiveLoot(id,{source:m.name,map:currentMap().name});addLog("職業套裝："+DATA.items[id].name,"rare");}if(!expedition&&!dungeon){const reward=ecologyReward(map,m,state.bossRoom===map.id,offline);if(reward){receiveLoot(reward,{source:m.name,map:map.name});if(!state.bossRoom&&(offline||auto))trackMaterialHunt(map.id,offline?"offline":"online",1,reward);}}return divineReceived}
+function rollLoot(m,offline=false,materialMode=offline?"offline":"online"){if(!offline&&!expedition&&!dungeon){let n=endgameEmberReward(currentMap(),m,state.hero.level);let bonus=recordBossMastery(state,currentMap(),m,state.hero.level);n+=bonus;if(bonus)addLog("首領精熟里程碑：額外首領餘燼 ×"+bonus,"rare");for(let i=0;i<n;i++)receiveLoot("bossEmber",{source:"終局首領精熟",map:currentMap().name});if(n)addLog("終局首領精熟：首領餘燼 ×"+n,"rare");}let divineReceived=false;if(!expedition&&!dungeon&&divineDrop(currentMap(),m,state.hero.level)){let id=pick(currentMap().id==='sanctum'?DATA.sanctumDivineGear:DATA.divineGear);receiveLoot(id,{source:m.name,map:currentMap().name});divineReceived=true;addLog("神聖裝備："+DATA.items[id].name,"rare")}let exclusive=!expedition&&!dungeon?exclusiveBossGear(currentMap(),m,state.hero.level):[];if(exclusive.length&&Math.random()<exclusiveTrialChance(m)){let id=pick(exclusive);receiveLoot(id,{source:m.name,map:currentMap().name,excellentChance:.25});addLog("首領限定裝備："+DATA.items[id].name,"rare")}let regionalBoss=!expedition&&!dungeon&&regionalBossMaterial(currentMap(),m);if(regionalBoss){receiveLoot(regionalBoss,{source:m.name,map:currentMap().name});usageAdd("regionalBossMaterial:"+currentMap().id);addLog("區域首領材料："+DATA.items[regionalBoss].name,"good")}if(m.boss&&state.hero.level>=30&&Math.random()<.25)receiveLoot('elementScroll',{source:m.name,map:currentMap().name});if(m.boss&&state.hero.level>=45&&Math.random()<.3)receiveLoot('kalimaSeal',{source:m.name,map:currentMap().name});let tier=m.boss?'boss':m.rank==='精英'?'elite':m.rank==='強力'?'strong':'ordinary';let pool=DATA.loot[tier].slice();let map=currentMap();let regional=!expedition&&!dungeon&&regionalMaterial(map,m);if(regional&&Math.random()<regional.chance){receiveLoot(regional.id,{source:m.name,map:map.name});if(offline||auto&&!state.bossRoom)trackMaterialHunt(map.id,materialMode,1,regional.id);addLog('區域材料掉落：'+DATA.items[regional.id].name,'good')}if(m.boss||m.rank==='精英'||m.rank==='強力')pool=pool.concat(map.drops);else pool=pool.concat(map.regionalGear||[]);let chance=m.boss?.98:m.rank==='精英'?.72:m.rank==='強力'?.48:.27;if(Math.random()<chance){let id=pick(pool);let received=fieldLoot(id,{source:m.name,map:map.name,excellentChance:m.boss?.25:m.rank==='精英'?.10:0},offline);let item=DATA.items[id];if(received)addLog('取得 '+item.name+'！'+((m.boss||m.rank==='精英')?'（稀有掉落）':''),(m.boss||m.rank==='精英')?'rare':'good')}if(m.boss){let id=map.drops[0];let bonus=bossRegionalBonus(map);if(bonus.length&&Math.random()<.35){let extra=pick(bonus);receiveLoot(extra,{source:m.name,map:map.name,excellentChance:.25});addLog('首領額外區域裝備：'+DATA.items[extra].name,'rare')}if(receiveLoot(id,{source:m.name,map:map.name,excellentChance:m.boss?.25:m.rank==='精英'?.10:0}))addLog('首領專屬掉落：'+DATA.items[id].name+'！','rare')}let relic=!expedition&&!dungeon?classRelicPool(currentMap(),m,state.hero.level):[];if(!expedition&&!dungeon&&!relic.length){let chance=fieldRelicChance(map,m,state.hero.level);if(chance>0&&Math.random()<chance)relic=DATA.classRelicGear;else relic=[];}else if(relic.length&&Math.random()>=.06)relic=[];if(relic.length){let id=pick(relic);receiveLoot(id,{source:m.name,map:currentMap().name});addLog("職業套裝："+DATA.items[id].name,"rare");}if(!expedition&&!dungeon){const reward=ecologyReward(map,m,state.bossRoom===map.id,offline);if(reward){receiveLoot(reward,{source:m.name,map:map.name});if(!state.bossRoom&&(offline||auto))trackMaterialHunt(map.id,materialMode,1,reward);}}return divineReceived}
 function isPotion(id){return ['healthPotion','manaPotion','herb'].includes(id)}
 function stackLimit(id){return ['material','gem'].includes(DATA.items[id]?.type)||isPotion(id)?999999:99}
 function stackRoom(id){return state.inventory.reduce((n,e)=>n+(e.item===id&&!e.locked&&!e.favorite?Math.max(0,stackLimit(e.item)-e.qty):0),0)}
@@ -1994,8 +2057,8 @@ function showDungeonRoom(){let d=dungeon;if(!d)return;let fee=dungeonRefreshFee(
 function explorationProgress(m){let q=expeditionQuests().filter(x=>['explore:','hunt:','boss:'].some(k=>x.id===k+m.id));return {percent:Math.round(100*q.filter(x=>x.progress>=x.need).length/q.length),rows:q}}
 function explorationRows(m){let p=explorationProgress(m);return '<b>'+m.name+' · 探索里程碑 '+p.percent+'%</b>'+p.rows.map(q=>'<small>'+q.name+' '+Math.min(q.progress,q.need)+'/'+q.need+(state.quests.done.includes(q.id)?' · 已領獎':q.progress>=q.need?' · 可領獎':'')+'</small>').join('')}
 function chanceAtLeastOne(rate,attempts){if(!Number.isFinite(rate)||rate<0||rate>1||!Number.isInteger(attempts)||attempts<0)return 0;return 1-Math.pow(1-rate,attempts)}
-function rareDropGuideRows(){let lv=state.hero.level,misses=worldBossProgress(),bossP=[4,8,12].map(n=>n+' 次首領至少取得一張：'+(chanceAtLeastOne(.25,n)*100).toFixed(1)+'%');return '<details class="info-section"><summary>稀有掉落機率與目前進度</summary>'+infoFields([['元素卷軸','Lv.30 起，擊敗任何野外／副本／活動首領，每次獨立 25%；一般首領沒有保底。'+(lv>=30?'四／八／十二次首領至少取得一張的機率：'+bossP.join('；')+'。':'目前尚未達 Lv.30，首領掉落尚未解鎖。')],['世界首領元素卷軸','擊敗世界首領固定取得 1 張，並另外進行一次 25% 首領掉落判定；因此有機會額外取得第 2 張。'],['黃金寶箱','世界首領、黃金魔物及手動藏寶事件固定掉落，可重複取得。黃金魔物出現率：手動 2%；自動 Lv.30 以下 2%、Lv.30 起 1.5%（世界首領判定優先）。'],['世界首領保底','Lv.30 起，每次野外普通魔物遭遇累積一次；基礎機率 0.5%，連續未出現達 99 次後，下一次符合條件的遭遇必出。目前 '+misses+'/100。']])+'</details>'}
-function bossGuideRows(){return '<details class="info-section"><summary>首領出現條件</summary>'+infoFields([['首領戰鬥','第二階段蓄力間隔縮短（最少 3 回合）；防禦蓄力攻擊並存活可施加 3 回合弱化標記。'],['世界首領','Lv.30 起，手動及自動狩獵生成普通魔物時有 0.5% 機率，第 100 次符合條件的遭遇必出。當前保底進度：'+worldBossProgress()+'/100。'],['卡利瑪封印','角色 Lv.45 以上，擊敗任何區域首領時有 30% 機率掉落；每次獨立判定，沒有保底。普通、強力及精英魔物不會掉落。'],['血色試煉','混沌工坊：Lv.8，血色試煉入場券 ×1。'],...['castle','arena','kalima'].map(k=>{let d=eventModes[k];return [d.name,'普通難度 Lv.'+d.level+'，'+(k==='castle'?'血色試煉入場券 ×1':k==='kalima'?'卡利瑪封印 ×1':d.fee+' 金幣')+'，第 '+d.stages+' 階段出現首領。']}),['隨機地城','探索至最後一個房間。'],['無盡魔潮','不出現首領。']])+'</details>'}
+function rareDropGuideRows(){let lv=state.hero.level,misses=worldBossProgress(),bossP=[4,8,12].map(n=>n+' 次首領至少取得一張：'+(chanceAtLeastOne(.25,n)*100).toFixed(1)+'%');return '<details class="info-section"><summary>稀有掉落機率與目前進度</summary>'+infoFields([['元素卷軸','Lv.30 起，擊敗任何野外／副本／活動首領，每次獨立 25%；一般首領沒有保底。'+(lv>=30?'四／八／十二次首領至少取得一張的機率：'+bossP.join('；')+'。':'目前尚未達 Lv.30，首領掉落尚未解鎖。')],['世界首領元素卷軸','擊敗世界首領固定取得 1 張，並另外進行一次 25% 首領掉落判定；因此有機會額外取得第 2 張。'],['黃金寶箱','世界首領、黃金魔物及藏寶事件固定掉落，可重複取得。黃金魔物出現率：手動 2%；自動 Lv.30 以下 2%、Lv.30 起 1.5%（世界首領判定優先）。'],['世界首領保底','Lv.30 起，每次野外普通魔物遭遇累積一次；基礎機率 0.5%，連續未出現達 99 次後，下一次符合條件的遭遇必出。目前 '+misses+'/100。']])+'</details>'}
+function bossGuideRows(){return '<details class="info-section"><summary>首領出現條件</summary>'+infoFields([['首領戰鬥','第二階段蓄力間隔縮短（最少 3 回合）；防禦蓄力攻擊並存活可施加 3 回合弱化標記。'],['世界首領','Lv.30 起，手動、自動及離線狩獵生成普通魔物時有 0.5% 機率，第 100 次符合條件的遭遇必出。當前保底進度：'+worldBossProgress()+'/100。'],['卡利瑪封印','角色 Lv.45 以上，擊敗任何區域首領時有 30% 機率掉落；每次獨立判定，沒有保底。普通、強力及精英魔物不會掉落。'],['血色試煉','混沌工坊：Lv.8，血色試煉入場券 ×1。'],...['castle','arena','kalima'].map(k=>{let d=eventModes[k];return [d.name,'普通難度 Lv.'+d.level+'，'+(k==='castle'?'血色試煉入場券 ×1':k==='kalima'?'卡利瑪封印 ×1':d.fee+' 金幣')+'，第 '+d.stages+' 階段出現首領。']}),['隨機地城','探索至最後一個房間。'],['無盡魔潮','不出現首領。']])+'</details>'}
 function regionMonsterRows(m){let labels=localized({fire:'火',ice:'冰',dark:'暗',holy:'神聖',earth:'土',nature:'自然',arcane:'秘能',poison:'毒'},
  {fire:'Fire',ice:'Ice',dark:'Dark',holy:'Holy',earth:'Earth',nature:'Nature',arcane:'Arcane',poison:'Poison'});return '<p class="muted">'+localized('基礎等級與數值。實戰可能隨角色等級調整。','Base levels and stats. Encounters can scale with character level.')+'</p><p>'+localized('區域天候：','Regional weather: ')+weatherPool(m).map(name=>weatherLabel({name})).join('；')+'</p>'+ecologyFieldRows(m)+bossGuideRows()+m.monsters.concat(m.boss).map(id=>{let d=DATA.monsters[id],weak=labels[({ice:'fire',fire:'ice',dark:'holy'})[d[8]]],skill=fieldSkills[id];return '<div class="itemrow"><div><b>'+monsterName(id)+' · Lv.'+d[1]+' · '+rankName(d[5])+'</b><small>'+localized('生命 ','HP ')+d[2]+localized(' · 攻擊 ',' · ATK ')+d[3]+localized(' · 防禦 ',' · DEF ')+d[4]+localized(' · 元素 ',' · Element ')+(labels[d[8]]||localized('無','None'))+'</small><small>'+localized('弱點：','Weakness: ')+(weak?weak+' ×1.35':localized('無已定義弱點','None'))+localized(' · 抗性：',' · Resistance: ')+(labels[d[8]]?labels[d[8]]+' ×0.75':localized('無','None'))+'</small>'+(skill?'<small>'+fieldSkillName(skill)+localized(' · 每 ',' · Every ')+skill[2]+localized(' 回合',' turns')+'</small>':'')+(id===m.boss&&bossBuildLabels[bossBuildTraits[id]]?'<small>'+bossBuildLabels[bossBuildTraits[id]]+'；第三階段蓄力可附加狀態，防禦可免除。</small>':'')+'</div></div>'}).join('')}
 function guildAchievementRows(){let keys=state.guild.achievements||[],quests=expeditionQuests();return maps.map(m=>{let rows=[];if(m.id!=='lorencia')rows.push(['map:'+m.id,localized('首次探索 ','First exploration: ')+regionName(m),25]);m.monsters.filter(id=>DATA.monsters[id][5]==='精英').forEach(id=>rows.push(['elite:'+id,localized('首次擊敗 ','First defeat: ')+monsterName(id),10]));for(const q of quests.filter(q=>q.rep&&q.id.split(':').includes(m.id)))rows.push(['quest:'+q.id,q.name,q.rep]);let done=rows.filter(r=>keys.includes(r[0])).length;return '<details'+(m.id===state.map?' open':'')+'><summary>'+regionName(m)+' · '+done+'/'+rows.length+'</summary>'+rows.map(r=>'<div class="itemrow"><span>'+r[1]+' · '+localized('聲望','Reputation')+' +'+r[2]+'</span><b>'+localized(keys.includes(r[0])?'已取得':'未取得',keys.includes(r[0])?'Earned':'Pending')+'</b></div>').join('')+'</details>'}).join('')}
@@ -2943,7 +3006,7 @@ function offlineSettingsModal(back=settingsModal){
  if(typeof back!=='function')back=settingsModal;
  const policy=offlinePolicy();
  showModal(localized('狩獵與離線設定','Hunt and offline settings'),
- '<div class="setting">'+huntModeOptions()+'<label><input type="checkbox" id="offlineEnabled"> '+localized('啟用離線狩獵','Enable offline hunting')+'</label><p>'+localized('最長 24 小時，離線效率 40%。休整計入離線時間。','Up to 24 hours at 40% offline efficiency. Rest counts toward offline time.')+'</p></div>'+
+ '<div class="setting">'+huntModeOptions()+'<label><input type="checkbox" id="offlineEnabled"> '+localized('啟用離線狩獵','Enable offline hunting')+'</label><p>'+localized('最長 24 小時，離線效率 80%。休整計入離線時間。','Up to 24 hours at 80% offline efficiency. Rest counts toward offline time.')+'</p></div>'+
  '<div class="modalactions"><button id="offlineCancel">'+localized('返回','Back')+'</button><button id="offlineApply" class="goldbtn">'+localized('保存設定','Save settings')+'</button></div>');
  $('huntMode').value=policy.safe?'safe':'adventure';
  $('offlineEnabled').checked=policy.enabled;
@@ -2992,6 +3055,31 @@ function offlineEncounterEstimate(row,profile,stats,hero,weather={power:1,hit:1,
  const risk=Math.max(1,row[3]*profile.atk-stats.def);
  return {seconds,damage:Math.ceil(risk*weather.risk*seconds/2)};
 }
+function offlineFieldEncounter(row,map,growth,stats,hero,average,worst,existing){
+ const d=row.d;
+ const hp=Math.round(d[2]*growth.hp);
+ const plan=existing?{enemy:existing,misses:null}:fieldEncounterPlan({
+  id:row.id,name:monsterName(row.id),rank:d[5],boss:false,maxHp:hp,hp,
+  atk:Math.round(d[3]*growth.atk),def:d[4],exp:d[7],element:d[8],phase:1
+ },Math.random(),true);
+ const enemy=plan.enemy;
+ if(!existing)applyFieldHuntProfile(enemy,map,growth,d);
+ if(!enemy.world&&!enemy.golden&&!enemy.trait&&!existing)return {...row,...plan};
+ const base=[d[0],d[1],enemy.hp,enemy.atk,enemy.def,enemy.rank,d[6],enemy.exp,d[8]];
+ const scale={hp:1,atk:1};
+ const estimate=weather=>{
+  const result=offlineEncounterEstimate(base,scale,stats,hero,weather);
+  if(enemy.boss){
+   const pattern=bossPattern({...enemy,phase:2});
+   const charges=Math.floor(result.seconds/2/pattern.period);
+   result.damage+=charges*Math.max(0,Math.round(enemy.atk*pattern.mult-stats.def))*weather.risk;
+   result.damage=Math.ceil(result.damage);
+  }
+  return result;
+ };
+ return {...row,...plan,...estimate(average),worst:estimate(worst).damage};
+}
+
 const huntPauseText={
  rest:['正在休整，下次結算可繼續。','Resting. Hunting can resume in the next session.'],
  risk:['風險過高，狩獵已暫停。','Hunting paused because the risk is too high.'],
@@ -3010,7 +3098,8 @@ function offlineHuntRows(map,stats,h,elapsed,at){
    worst:offlineEncounterEstimate(d,scale,stats,h,worst).damage};
  });
 }
-function simulateHuntRest(rows,h,elapsed,policy,used){
+const OFFLINE_EFFICIENCY=.8;
+function simulateHuntRest(rows,h,elapsed,policy,used,efficiency=OFFLINE_EFFICIENCY){
  let hunting=0,resting=0,deaths=0,pause='',rest=state.huntRest||0;
  let safetyKills=state.huntDeathCooldown||0;
  if(policy.safe&&rows.every(row=>row.worst>h.maxHp*.65))pause='risk';
@@ -3018,7 +3107,7 @@ function simulateHuntRest(rows,h,elapsed,policy,used){
  const share=elapsed/rows.length;
  for(const row of rows){
   let remaining=share;
-  const encounterTime=row.seconds/.4;
+  const encounterTime=row.seconds/efficiency;
   while(remaining>0){
    if(rest>0){
     const spent=Math.min(rest,remaining);
@@ -3069,72 +3158,178 @@ function simulateHuntRest(rows,h,elapsed,policy,used){
  if(safetyKills||state.huntDeathCooldown!==undefined)state.huntDeathCooldown=safetyKills;
  return {hunting,resting,deaths,pause};
 }
-function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){if(!state)return;if(state.bossRoom){const snapshot=JSON.parse(JSON.stringify(state)),ready=bossRoomReadyAt;delete state.bossRoom;state.inCamp=true;bossRoomReadyAt=0;if(!saveGame(false)){restoreStateSnapshot(snapshot);bossRoomReadyAt=ready;}return false}if(backgroundSeconds===null&&activeSlot!==1&&!offlineSlotEligible(localStorage,activeSlot,state,now()))return;let policy=offlinePolicy();if(!policy.enabled)return;let totalElapsed=backgroundSeconds===null?Math.max(0,(now()-offlineStart(state,now(),onlineMarkers()))/1000):Math.max(0,backgroundSeconds),elapsed=Math.min(policy.hours*3600,totalElapsed);if(elapsed<60&&!(state.huntRest>0&&elapsed>0))return;const h=state.hero,p=playerStats(),before=JSON.stringify(state),runtimeBefore={auto,target};
- const legacy=legacyHuntRules(),at=now(),used={},wasResting=state.huntRest>0;
- let m=currentMap(),lootRows=offlineHuntRows(m,p,h,elapsed,at),stats;
- let kills=0,exp=0,gold=0,stopped=false,died=false,eligibleRows=0,legacyHunting=0;
- if(legacy){
-  for(const row of lootRows){
-   if(h.hp<=0||(policy.safe&&(row.worst>h.maxHp*.65||row.damage>h.maxHp*.65)))continue;
-   eligibleRows++;
-   const planned=Math.floor(elapsed*.4/lootRows.length/row.seconds);
-   row.n=offlineSurvival(h,row.damage,planned,used,policy.safe);
-   died=h.hp===0;
-   legacyHunting+=(row.n+Number(died))*row.seconds/.4;
-   stopped=row.n<planned;
-   if(stopped)break;
+function offlineLootTotals(){
+ let gear=0,materials=0,pending=0;
+ for(const list of [state.inventory,state.pendingLoot||[],state.materialVault||[]]){
+  for(const e of list){
+   const item=DATA.items[e.item];
+   if(item.slot)gear+=e.qty;
+   else if(item.type==='material')materials+=e.qty;
+   if(list===state.pendingLoot)pending+=e.qty;
   }
- }else{
-  if(policy.safe&&state.autoMap===true&&(lootRows.some(row=>row.worst>h.maxHp*.65)||!huntMapEstimate(m,p,h.maxHp).safe)){
+ }
+ return {gear,materials,pending};
+}
+function simulateFieldSettlement(map,rows,h,stats,elapsed,at,policy,efficiency,legacy,existing){
+ const used={},events={boss:0,riot:0,treasure:0,golden:0};
+ const growth=fieldMonsterScale(h.level,map.level);
+ const element=basicAttackElement(h.classId);
+ const average=weatherAverage(map,element,at-elapsed*1000,at),worst=weatherWorst(map,element);
+ let remaining=elapsed,rest=state.huntRest||0,deathCooldown=state.huntDeathCooldown||0;
+ let kills=0,fieldKills=0,exp=0,gold=0,hunting=0,resting=0,deaths=0,pause='',reason='';
+ let encounter=null,existingResolved=false;
+ const safeRows=policy.safe?rows.filter(row=>row.worst<=h.maxHp*.65&&row.damage<=h.maxHp*.65):rows;
+ while(remaining>0){
+  if(rest>0){
+   const spent=Math.min(remaining,rest);
+   remaining-=spent;rest-=spent;resting+=spent;
+   if(rest>0)break;
+   h.hp=h.maxHp;h.mp=h.maxMp;
+  }
+  if(!encounter){
+   const row=existing&&!existingResolved?rows.find(r=>r.id===existing.id):pick(safeRows);
+   if(!row){pause='risk';break}
+   if(remaining<8/efficiency)break;
+   encounter=offlineFieldEncounter(row,map,growth,stats,h,average,worst,existingResolved?null:existing);
+  }
+  const seconds=encounter.seconds/efficiency;
+  if(remaining<seconds)break;
+  const floor=Math.ceil(h.maxHp*.25);
+  if(h.hp<=0||(policy.safe&&(encounter.worst>h.maxHp-floor||encounter.damage>h.maxHp-floor))){
+   pause='risk';break;
+  }
+  const protectedAttempt=!policy.safe&&deathCooldown>0;
+  if(!offlineSurvival(h,encounter.damage,1,used,policy.safe||protectedAttempt,protectedAttempt?1:policy.safe?floor:1)){
+   if(policy.safe){
+    if(legacy){reason='補給不足，已停止狩獵。';break}
+    rest=HUNT_REST_SECONDS;
+    continue;
+   }
+   if(protectedAttempt){pause='death';break}
+   deaths++;remaining-=seconds;hunting+=seconds;
+   if(encounter.misses!==null)state.worldBossMisses=encounter.misses;
+   if(existing)existingResolved=true;
+   encounter=null;
+   if(legacy)break;
+   usageAdd('death');
+   h.hp=Math.max(1,Math.round(h.maxHp*.35));h.mp=Math.round(h.maxMp*.3);
+   deathCooldown=20;rest=HUNT_REST_SECONDS;
+   continue;
+  }
+  const enemy=encounter.enemy;
+  if(encounter.misses!==null)state.worldBossMisses=encounter.misses;
+  if(existing)existingResolved=true;
+  remaining-=seconds;hunting+=seconds;kills++;
+  deathCooldown=Math.max(0,deathCooldown-1);
+  if(enemy.world)events[enemy.world]++;
+  else fieldKills++;
+  if(enemy.golden)events.golden++;
+  usageAdd('kills');usageAdd('kill:'+map.id);
+  if(enemy.boss){
+   usageAdd('boss');state.stats.bosses++;recordQuestMetric('boss');
+   h.tokens+=2;guildAward(null,20);
+  }else if(enemy.rank==='精英'){
+   usageAdd('elite');guildAward('elite:'+enemy.id,10);
+  }
+  if(enemy.boss||enemy.rank==='精英')h.tokens++;
+  grantFieldEncounterRewards(enemy);
+  rollLoot(enemy,true,efficiency===1?"online":"offline");
+  exp+=enemy.exp;gold+=killGold(enemy.exp);masterGain(enemy.exp);
+  h.exp+=enemy.exp;h.kills++;
+  state.quests.kills[enemy.id]=(state.quests.kills[enemy.id]||0)+1;
+  if(h.exp>=expNeed())levelUp();
+  encounter=null;
+ }
+ if(rest>0){state.huntRest=rest;state.inCamp=true;pause='rest'}
+ else if(state.huntRest>0||deaths||pause==='death'||pause==='risk'){
+  delete state.huntRest;state.inCamp=pause==='death'||pause==='risk';
+ }
+ if(deathCooldown||state.huntDeathCooldown!==undefined)state.huntDeathCooldown=deathCooldown;
+ return {kills,fieldKills,exp,gold,hunting,resting,deaths,pause,reason,used,events,existingResolved};
+}
+function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
+ if(!state)return;
+ if(state.bossRoom){
+  const snapshot=JSON.parse(JSON.stringify(state)),ready=bossRoomReadyAt;
+  delete state.bossRoom;state.inCamp=true;bossRoomReadyAt=0;
+  if(!saveGame(false)){restoreStateSnapshot(snapshot);bossRoomReadyAt=ready}
+  return false;
+ }
+ const at=now(),background=backgroundSeconds!==null;
+ if(!background&&activeSlot!==1&&!offlineSlotEligible(localStorage,activeSlot,state,at))return;
+ const policy=offlinePolicy();
+ if(!policy.enabled)return;
+ const start=background?at-Math.max(0,backgroundSeconds)*1000:offlineStart(state,at,onlineMarkers());
+ const totalElapsed=(at-start)/1000,elapsed=Math.min(policy.hours*3600,totalElapsed);
+ if(elapsed<60&&!(state.huntRest>0&&elapsed>0))return;
+ const snapshot=JSON.parse(JSON.stringify(state)),runtimeBefore={auto,target};
+ const rollback=()=>{restoreStateSnapshot(snapshot);auto=runtimeBefore.auto;target=runtimeBefore.target};
+ const efficiency=background?1:OFFLINE_EFFICIENCY;
+ const legacy=legacyHuntRules(),wasResting=state.huntRest>0;
+ const h=state.hero,p=playerStats();
+ let m=currentMap(),rows=offlineHuntRows(m,p,h,elapsed,at);
+ offlineLootBatch=true;
+ try{
+  if(!legacy&&policy.safe&&state.autoMap===true&&(rows.some(row=>row.worst>h.maxHp*.65)||!huntMapEstimate(m,p,h.maxHp).safe)){
    const candidate=maps.filter(map=>map.level<=h.level&&huntMapEstimate(map,p,h.maxHp).safe)
     .map(map=>({map,rows:offlineHuntRows(map,p,h,elapsed,at)}))
     .filter(entry=>entry.rows.every(row=>row.worst<=h.maxHp*.65))
     .sort((a,b)=>huntMapEstimate(b.map,p,h.maxHp).efficiency-huntMapEstimate(a.map,p,h.maxHp).efficiency)[0];
-   if(candidate&&candidate.map!==m){
-    m=candidate.map;
-    lootRows=candidate.rows;
-    commitHuntMap(m,false);
-    if(runtimeBefore.auto)target=null;
-   }
+   if(candidate&&candidate.map!==m){m=candidate.map;rows=candidate.rows;commitHuntMap(m,false);target=null}
   }
-  stats=simulateHuntRest(lootRows,h,elapsed,policy,used);
-  if(runtimeBefore.auto&&(stats.resting>0||stats.deaths||stats.pause==='rest'||stats.pause==='death'))target=null;
- }
- const scale=fieldHuntProfile(m,fieldMonsterScale(h.level,m.level));
- for(const {id,d,n} of lootRows){
-  if(!n)continue;
-  kills+=n;
-  const rewardExp=fieldHuntExperience(d[7],scale);
-  exp+=n*rewardExp;
-  gold+=n*killGold(rewardExp);
-  state.quests.kills[id]=(state.quests.kills[id]||0)+n;
- }
- if(backgroundSeconds!==null&&!kills&&(legacy?!stopped&&!died&&eligibleRows>0:!stats.resting&&!stats.hunting&&!stats.pause)){
-  restoreStateSnapshot(JSON.parse(before));
-  auto=runtimeBefore.auto;
-  target=runtimeBefore.target;
-  return 'deferred';
- }
- trackMaterialHunt(m.id,'offlineSeconds',Math.floor(legacy?elapsed:stats.hunting));
- const details=legacy?{huntingSeconds:Math.floor(legacyHunting),restSeconds:0,deaths:Number(died)}:{huntingSeconds:Math.floor(stats.hunting),restSeconds:Math.floor(stats.resting),deaths:stats.deaths,pause:stats.pause||(totalElapsed>elapsed?'cap':!kills?'time':'')};
- const reason=legacy?(died?'冒險狩獵死亡，已返回營地。':stopped?'補給不足，已停止狩獵。':!kills?(eligibleRows===0?'沒有符合安全條件的怪物。':'時間不足以完成擊殺。'):''):'';
- const resumeHunt=!legacy&&(wasResting||stats.deaths>0)&&!['death','risk','rest'].includes(stats.pause);
- const summary={resumeHunt,totalSeconds:Math.floor(totalElapsed),elapsedSeconds:Math.floor(elapsed),background:backgroundSeconds!==null,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,map:m.name,mapId:m.id,kills,exp,gold,potions:used,died,reason,...details};
- const commit=lootSummary=>{
+  migrateUsage(state);
+  const initial=offlineLootTotals(),beforeHunt={...huntStats()};
+  const dismantled=state.usageStats?.counts?.autoDismantleGear||0;
+  const existing=background&&target?.hp>0&&!target.explicitChallenge&&rows.some(r=>r.id===target.id)?target:null;
+  settlementPendingStacks=indexPendingStacks(state.pendingLoot);
+  const stats=simulateFieldSettlement(m,rows,h,p,elapsed,at,policy,efficiency,legacy,existing);
+  settlementPendingStacks=null;
+  const {kills,fieldKills,exp,gold,hunting,resting,deaths,pause,used,events}=stats;
+  if(background&&!kills&&!resting&&!hunting&&!pause&&!stats.reason){rollback();return 'deferred'}
+  if(background&&(stats.existingResolved||resting||deaths||pause==='rest'||pause==='death'||pause==='risk'))target=null;
+  const died=legacy&&deaths>0;
   if(died)applyOfflineDeath(h);
-  state.offlineSummary={...summary,hp:h.hp,...lootSummary};
+  const reason=legacy?(died?'冒險狩獵死亡，已返回營地。':stats.reason||(!kills?(pause==='risk'?'沒有符合安全條件的怪物。':'時間不足以完成擊殺。'):'')):'';
+  if(!background)trackMaterialHunt(m.id,'offlineSeconds',Math.floor(hunting));
+  const end=offlineLootTotals(),afterHunt=huntStats();
+  const lootSummary=kills?{
+   lootKills:kills,gear:end.gear-initial.gear,materials:end.materials-initial.materials,pending:end.pending-initial.pending,
+   sold:afterHunt.sold-beforeHunt.sold,skipped:afterHunt.skipped-beforeHunt.skipped,
+   saleGold:afterHunt.gold-beforeHunt.gold,dismantled:(state.usageStats?.counts?.autoDismantleGear||0)-dismantled
+  }:{};
+  if(kills){
+   goldChange(gold,background?'hunt':'offline');
+   if(fieldKills)recordWeeklyExpedition('hunt',m.id,fieldKills);
+   recordQuestKill(kills);checkQuest();usageAdd('offlineClaim');
+  }
+  state.offlineSummary={
+   efficiency,resumeHunt:!legacy&&(wasResting||deaths>0)&&!['death','risk','rest'].includes(pause),
+   totalSeconds:Math.floor(totalElapsed),elapsedSeconds:Math.floor(elapsed),
+   rules:"r583-preview6",windowStart:start,windowEnd:start+elapsed*1000,
+   background,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,
+   map:m.name,mapId:m.id,kills,exp,gold,potions:used,died,reason,hp:h.hp,events,
+   huntingSeconds:Math.floor(hunting),restSeconds:Math.floor(resting),deaths,
+   pause:pause||(totalElapsed>elapsed?'cap':!kills?'time':''),...lootSummary
+  };
   if(legacy&&migrateAtCommit)setHuntMigration();
-  if(saveGame(false))return true;
-  restoreStateSnapshot(JSON.parse(before));
-  auto=runtimeBefore.auto;
-  target=runtimeBefore.target;
+  if(!saveGame(false)){rollback();return}
+ }catch(error){
+  rollback();
+  lastSaveFailure='HuntSettlementError';
+  addLog(localized('狩獵結算中斷，收益與進度已回復。','Hunt settlement interrupted. Rewards and progress were rolled back.'),'bad');
   return false;
- };
- if(!kills)return commit({})||undefined;
- let totals=()=>{let gear=0,materials=0,pending=0;for(let e of [...state.inventory,...(state.pendingLoot||[]),...(state.materialVault||[])]){if(DATA.items[e.item].slot)gear+=e.qty;else if(DATA.items[e.item].type==='material')materials+=e.qty}for(let e of state.pendingLoot||[])pending+=e.qty;return {gear,materials,pending}};migrateUsage(state);let initial=totals(),sold=huntStats().sold,skipped=huntStats().skipped,saleGold=huntStats().gold,dismantled=(state.usageStats?.counts?.autoDismantleGear||0),lootKills=0;let allocation=offlineLootAllocation(lootRows,kills);for(let [idx,{id,d,n}] of lootRows.entries()){let count=allocation[idx];for(let i=0;i<count;i++){rollLoot({id,name:d[0],rank:d[5],boss:false,huntTier:scale.tier},true);lootKills++}}let end=totals(),lootSummary={lootKills,gear:end.gear-initial.gear,materials:end.materials-initial.materials,pending:end.pending-initial.pending,sold:huntStats().sold-sold,skipped:huntStats().skipped-skipped,saleGold:huntStats().gold-saleGold,dismantled:(state.usageStats?.counts?.autoDismantleGear||0)-dismantled};h.exp+=exp;goldChange((gold),'offline');h.kills+=kills;recordWeeklyExpedition('hunt',m.id,kills);recordQuestKill(kills);levelUp();usageAdd('offlineClaim');if(!commit(lootSummary))return;addLog((backgroundSeconds===null?'離線狩獵 ':'背景狩獵補算 ')+state.offlineSummary.minutes+' 分鐘：'+m.name+'，擊殺 '+kills+'，獲得 '+exp+' EXP、'+gold+' 金幣。','good');return true}
+ }finally{offlineLootBatch=false;settlementPendingStacks=null}
+ if(state.offlineSummary.kills)addLog((background?'背景狩獵補算 ':'離線狩獵 ')+state.offlineSummary.minutes+' 分鐘：'+m.name+'，擊殺 '+state.offlineSummary.kills+'，獲得 '+state.offlineSummary.exp+' EXP、'+state.offlineSummary.gold+' 金幣。','good');
+ return true;
+}
 
 const RELEASE_BUILD=583;
-function newerRelease(v){return !!(v&&v.series==='2.9'&&Number.isInteger(v.build)&&v.build>RELEASE_BUILD&&v.build<=100000)}
+const RELEASE_PREVIEW=6;
+function newerRelease(v){
+ if(!v||v.series!=='2.9'||!Number.isInteger(v.build)||v.build>100000)return false;
+ if(v.build!==RELEASE_BUILD)return v.build>RELEASE_BUILD;
+ return v.channel==='release'||(Number.isInteger(v.preview)&&v.preview>RELEASE_PREVIEW);
+}
 function releaseSummary(v){return v&&typeof v.summary==='string'?v.summary.replace(/\s+/g,' ').trim().slice(0,80):''}
 function releaseNoticeText(build,summary){return typeof document!=='undefined'&&document.documentElement&&document.documentElement.lang==='en'?'New version v2.9 R'+build+'｜'+(latestSummaryEn||'Update when safe.'):'新版本 v2.9 R'+build+'｜'+(summary||'請在安全時更新遊戲。')}
 let updateBusy=false,latestBuild=0,latestSummary='',latestSummaryEn='',releaseQueued=false;
