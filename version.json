@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "大型存檔解碼與任務面板效能改善（預覽）",
+  "summary": "大量待補領保存與備份效能改善（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
-      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
+      "summary": "大量待補領保存與備份效能改善（預覽）",
+      "summaryEn": "Large pending-loot save and backup performance (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
-      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
+      "summary": "大量待補領保存與備份效能改善（預覽）",
+      "summaryEn": "Large pending-loot save and backup performance (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
-      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
+      "summary": "大量待補領保存與備份效能改善（預覽）",
+      "summaryEn": "Large pending-loot save and backup performance (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
-      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
+      "summary": "大量待補領保存與備份效能改善（預覽）",
+      "summaryEn": "Large pending-loot save and backup performance (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
-      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
+      "summary": "大量待補領保存與備份效能改善（預覽）",
+      "summaryEn": "Large pending-loot save and backup performance (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
-      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
+      "summary": "大量待補領保存與備份效能改善（預覽）",
+      "summaryEn": "Large pending-loot save and backup performance (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
-      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
+      "summary": "大量待補領保存與備份效能改善（預覽）",
+      "summaryEn": "Large pending-loot save and backup performance (preview)"
     }
   },
-  "summaryEn": "Large-save decoding and quest panel optimization (preview)",
+  "summaryEn": "Large pending-loot save and backup performance (preview)",
   "channel": "preview",
-  "preview": 57
+  "preview": 58
 }
