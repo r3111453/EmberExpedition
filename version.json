@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "大型存檔編解碼優化（預覽）",
+  "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "大型存檔編解碼優化（預覽）",
-      "summaryEn": "Large-save encoding and decoding optimization (preview)"
+      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
+      "summaryEn": "Golden box and special reward stacking improvements (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "大型存檔編解碼優化（預覽）",
-      "summaryEn": "Large-save encoding and decoding optimization (preview)"
+      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
+      "summaryEn": "Golden box and special reward stacking improvements (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "大型存檔編解碼優化（預覽）",
-      "summaryEn": "Large-save encoding and decoding optimization (preview)"
+      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
+      "summaryEn": "Golden box and special reward stacking improvements (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "大型存檔編解碼優化（預覽）",
-      "summaryEn": "Large-save encoding and decoding optimization (preview)"
+      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
+      "summaryEn": "Golden box and special reward stacking improvements (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "大型存檔編解碼優化（預覽）",
-      "summaryEn": "Large-save encoding and decoding optimization (preview)"
+      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
+      "summaryEn": "Golden box and special reward stacking improvements (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "大型存檔編解碼優化（預覽）",
-      "summaryEn": "Large-save encoding and decoding optimization (preview)"
+      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
+      "summaryEn": "Golden box and special reward stacking improvements (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "大型存檔編解碼優化（預覽）",
-      "summaryEn": "Large-save encoding and decoding optimization (preview)"
+      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
+      "summaryEn": "Golden box and special reward stacking improvements (preview)"
     }
   },
-  "summaryEn": "Large-save encoding and decoding optimization (preview)",
+  "summaryEn": "Golden box and special reward stacking improvements (preview)",
   "channel": "preview",
-  "preview": 62
+  "preview": 70
 }

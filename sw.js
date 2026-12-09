@@ -1,18 +1,18 @@
 /* Ember Expedition R584 service worker. */
 'use strict';
-const CACHE_NAME = 'ember-expedition-static-r584-preview62';
+const CACHE_NAME = 'ember-expedition-static-r584-preview70';
 const APP_SHELL = ["./recovery.html","./js/recovery.js?v=6bf60dbba09777dc","./index.html","./wiki.html","./survivors.html","./tavern.html","./career.html","./community.html","./assets/favicon.png",
 "./css/standalone.css?v=ffc522877d250c1a",
 "./css/bilingual.css?v=a51ddd7cdc7da744",
-"./css/game.css?v=b162753fced5b076",
+"./css/game.css?v=9488ffd395930594",
 "./js/data.js?v=1a4821073b72bd83",
-"./js/game.js?v=b2c402b3f9d8a358",
+"./js/game.js?v=9333ef7985cd5719",
 "./js/i18n.js?v=482e4a3b488ccceb",
 "./js/register-sw.js?v=0982048cc595b65a",
 "./js/survivors.js?v=17721c18921bb626",
 "./js/wiki.js?v=729d76d84fb058eb",
 "./js/minigames.js?v=0cc2a75bfa456513",
-"./js/page-update.js?v=ee960a3eb1c037d4",
+"./js/page-update.js?v=82ce508ca551c55c",
 "./js/share-card.js?v=c50878c013051f36","./assets/emblem.jpg","./js/visitor-stats.js?v=ac3a668b912ad149"];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL.map(path=>new Request(path,{cache: "reload"})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('ember-expedition-static-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});

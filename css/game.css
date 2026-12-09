@@ -599,3 +599,8 @@ html[lang="en"] :is(.topbar,.score-tools){flex-wrap:wrap}
 .ultra-low .scene .actor{animation:none!important;filter:none!important;text-shadow:none!important}
 .ultra-low #weatherLayer{display:none!important}
 .ultra-low button,.ultra-low .bar i{transition:none!important}
+/* P68: local buyback modal, compact rows and aligned controls; no animation. */
+.pending-buyback{min-width:0;overflow-wrap:anywhere}.pending-buyback-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}.pending-buyback-nav button,.pending-buyback-row button{min-height:36px;min-width:0;white-space:normal}.pending-buyback-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,auto);align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #59483b}.pending-buyback-row small{display:block;overflow-wrap:anywhere}.pending-buyback-row>div{min-width:0}.pending-buyback-row button{width:100%}.pending-buyback [role=status]{display:block;min-height:1.2em}@media(max-width:480px){.pending-buyback-nav button,.pending-buyback-row button{min-height:44px}.pending-buyback-nav{gap:4px}}
+
+/* P69: compact reserve actions, no animation */
+.pending-hold-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px;min-width:0}.pending-hold-actions button{min-height:36px;white-space:nowrap}
