@@ -1,5 +1,5 @@
 (function(){'use strict';
-const BUILD=584,PREVIEW=82;
+const BUILD=584,PREVIEW=91;
 function pageRelease(v,page,build=BUILD,preview=PREVIEW){if(!v||v.series!=='2.9'||!Number.isInteger(v.build)||v.build<build||v.build>100000)return null;const same=v.build===build,release=v.channel==='release',p=v.pages&&v.pages[page];if(!p||!Number.isInteger(p.build)||p.build>v.build||p.build<1)return null;if(same&&!(preview>0&&(release||(v.channel==='preview'&&Number.isInteger(v.preview)&&v.preview>preview))))return null;const info=same?v:(p.build>build?p:v);return {build:v.build,preview:v.channel==='preview'&&Number.isInteger(v.preview)?v.preview:0,channel:release?'release':v.channel,summaryEn:typeof info.summaryEn==='string'?info.summaryEn.slice(0,80):undefined,summary:typeof info.summary==='string'?info.summary.replace(/\s+/g,' ').trim().slice(0,80):'功能改善'};}
 function releaseLabel(v){return 'v2.9 R'+v.build+(v.preview>0?' P'+v.preview:'')}
 function releaseKey(v){return v.build+':'+(v.channel==='release'?'release':v.preview)}

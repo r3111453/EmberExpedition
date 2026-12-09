@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
+  "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
-      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
+      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
+      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
-      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
+      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
+      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
-      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
+      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
+      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
-      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
+      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
+      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
-      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
+      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
+      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
-      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
+      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
+      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
-      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
+      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
+      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
     }
   },
-  "summaryEn": "Companion and wing localization, game guide improvements (preview)",
+  "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)",
   "channel": "preview",
-  "preview": 82
+  "preview": 91
 }

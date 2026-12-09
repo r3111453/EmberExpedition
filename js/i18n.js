@@ -1,7 +1,7 @@
 (function(){'use strict';
 const key='ember_ui_language_v1';
 // Public languages only. Add zh-CN / ja-JP after their translation audits.
-const files={'zh-Hant':'zh-TW.js?v=0c9d605f94550ef1',en:'en-US.js?v=eaa3389f3b05754b'};
+const files={'zh-Hant':'zh-TW.js?v=f52d9520e9710891',en:'en-US.js?v=0cd25d6c60bc6727'};
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function normalize(v){return v==='en'||v==='en-US'?'en':'zh-Hant'}
 function read(storage){try{return normalize(storage.getItem(key))}catch(e){return 'zh-Hant'}}
