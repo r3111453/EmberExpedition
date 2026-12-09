@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "離線狩獵避戰與風險複檢（預覽）",
+  "summary": "活動擊殺及通關結算交易安全（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "離線狩獵避戰與風險複檢（預覽）",
-      "summaryEn": "Offline hunt risk review and avoidance (preview)"
+      "summary": "活動擊殺及通關結算交易安全（預覽）",
+      "summaryEn": "Atomic activity wave and clear settlement (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "離線狩獵避戰與風險複檢（預覽）",
-      "summaryEn": "Offline hunt risk review and avoidance (preview)"
+      "summary": "活動擊殺及通關結算交易安全（預覽）",
+      "summaryEn": "Atomic activity wave and clear settlement (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "離線狩獵避戰與風險複檢（預覽）",
-      "summaryEn": "Offline hunt risk review and avoidance (preview)"
+      "summary": "活動擊殺及通關結算交易安全（預覽）",
+      "summaryEn": "Atomic activity wave and clear settlement (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "離線狩獵避戰與風險複檢（預覽）",
-      "summaryEn": "Offline hunt risk review and avoidance (preview)"
+      "summary": "活動擊殺及通關結算交易安全（預覽）",
+      "summaryEn": "Atomic activity wave and clear settlement (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "離線狩獵避戰與風險複檢（預覽）",
-      "summaryEn": "Offline hunt risk review and avoidance (preview)"
+      "summary": "活動擊殺及通關結算交易安全（預覽）",
+      "summaryEn": "Atomic activity wave and clear settlement (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "離線狩獵避戰與風險複檢（預覽）",
-      "summaryEn": "Offline hunt risk review and avoidance (preview)"
+      "summary": "活動擊殺及通關結算交易安全（預覽）",
+      "summaryEn": "Atomic activity wave and clear settlement (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "離線狩獵避戰與風險複檢（預覽）",
-      "summaryEn": "Offline hunt risk review and avoidance (preview)"
+      "summary": "活動擊殺及通關結算交易安全（預覽）",
+      "summaryEn": "Atomic activity wave and clear settlement (preview)"
     }
   },
-  "summaryEn": "Offline hunt risk review and avoidance (preview)",
+  "summaryEn": "Atomic activity wave and clear settlement (preview)",
   "channel": "preview",
-  "preview": 46
+  "preview": 54
 }
