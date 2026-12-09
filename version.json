@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "極低負載掛機模式與天候更新優化（預覽）",
+  "summary": "自願訪客統計與隱私控制（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "極低負載掛機模式與天候更新優化（預覽）",
-      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
+      "summary": "自願訪客統計與隱私控制（預覽）",
+      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "極低負載掛機模式與天候更新優化（預覽）",
-      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
+      "summary": "自願訪客統計與隱私控制（預覽）",
+      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "極低負載掛機模式與天候更新優化（預覽）",
-      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
+      "summary": "自願訪客統計與隱私控制（預覽）",
+      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "極低負載掛機模式與天候更新優化（預覽）",
-      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
+      "summary": "自願訪客統計與隱私控制（預覽）",
+      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "極低負載掛機模式與天候更新優化（預覽）",
-      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
+      "summary": "自願訪客統計與隱私控制（預覽）",
+      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "極低負載掛機模式與天候更新優化（預覽）",
-      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
+      "summary": "自願訪客統計與隱私控制（預覽）",
+      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "極低負載掛機模式與天候更新優化（預覽）",
-      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
+      "summary": "自願訪客統計與隱私控制（預覽）",
+      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
     }
   },
-  "summaryEn": "Ultra-low load mode and weather update optimization (preview)",
+  "summaryEn": "Optional visitor analytics and privacy controls (preview)",
   "channel": "preview",
-  "preview": 60
+  "preview": 61
 }
