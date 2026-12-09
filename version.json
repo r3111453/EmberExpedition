@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "活動擊殺及通關結算交易安全（預覽）",
+  "summary": "大型存檔解碼與任務面板效能改善（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "活動擊殺及通關結算交易安全（預覽）",
-      "summaryEn": "Atomic activity wave and clear settlement (preview)"
+      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
+      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "活動擊殺及通關結算交易安全（預覽）",
-      "summaryEn": "Atomic activity wave and clear settlement (preview)"
+      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
+      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "活動擊殺及通關結算交易安全（預覽）",
-      "summaryEn": "Atomic activity wave and clear settlement (preview)"
+      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
+      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "活動擊殺及通關結算交易安全（預覽）",
-      "summaryEn": "Atomic activity wave and clear settlement (preview)"
+      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
+      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "活動擊殺及通關結算交易安全（預覽）",
-      "summaryEn": "Atomic activity wave and clear settlement (preview)"
+      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
+      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "活動擊殺及通關結算交易安全（預覽）",
-      "summaryEn": "Atomic activity wave and clear settlement (preview)"
+      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
+      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "活動擊殺及通關結算交易安全（預覽）",
-      "summaryEn": "Atomic activity wave and clear settlement (preview)"
+      "summary": "大型存檔解碼與任務面板效能改善（預覽）",
+      "summaryEn": "Large-save decoding and quest panel optimization (preview)"
     }
   },
-  "summaryEn": "Atomic activity wave and clear settlement (preview)",
+  "summaryEn": "Large-save decoding and quest panel optimization (preview)",
   "channel": "preview",
-  "preview": 54
+  "preview": 57
 }
