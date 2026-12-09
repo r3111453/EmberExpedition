@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
+  "summary": "離線狩獵暫停異常補償（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
-      "summaryEn": "Expedition reward preview and entry information (preview)"
+      "summary": "離線狩獵暫停異常補償（預覽）",
+      "summaryEn": "Offline hunting interruption compensation (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
-      "summaryEn": "Expedition reward preview and entry information (preview)"
+      "summary": "離線狩獵暫停異常補償（預覽）",
+      "summaryEn": "Offline hunting interruption compensation (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
-      "summaryEn": "Expedition reward preview and entry information (preview)"
+      "summary": "離線狩獵暫停異常補償（預覽）",
+      "summaryEn": "Offline hunting interruption compensation (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
-      "summaryEn": "Expedition reward preview and entry information (preview)"
+      "summary": "離線狩獵暫停異常補償（預覽）",
+      "summaryEn": "Offline hunting interruption compensation (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
-      "summaryEn": "Expedition reward preview and entry information (preview)"
+      "summary": "離線狩獵暫停異常補償（預覽）",
+      "summaryEn": "Offline hunting interruption compensation (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
-      "summaryEn": "Expedition reward preview and entry information (preview)"
+      "summary": "離線狩獵暫停異常補償（預覽）",
+      "summaryEn": "Offline hunting interruption compensation (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "遠征活動獎勵預覽與入場資訊改善（預覽）",
-      "summaryEn": "Expedition reward preview and entry information (preview)"
+      "summary": "離線狩獵暫停異常補償（預覽）",
+      "summaryEn": "Offline hunting interruption compensation (preview)"
     }
   },
-  "summaryEn": "Expedition reward preview and entry information (preview)",
+  "summaryEn": "Offline hunting interruption compensation (preview)",
   "channel": "preview",
-  "preview": 43
+  "preview": 45
 }
