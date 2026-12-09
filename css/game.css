@@ -594,3 +594,8 @@ html[lang="en"] :is(.topbar,.score-tools){flex-wrap:wrap}
 /* P43: compact clear reward information; keep entry actions at the card footer. */
 .event-card>.event-reward-gold{font-weight:600;color:var(--text)}
 .event-reward-note{font-size:12px;margin:4px 0 8px;overflow-wrap:anywhere}
+
+/* P60 opt-in: decorative only; keep danger and rare-drop text visible. */
+.ultra-low .scene .actor{animation:none!important;filter:none!important;text-shadow:none!important}
+.ultra-low #weatherLayer{display:none!important}
+.ultra-low button,.ultra-low .bar i{transition:none!important}

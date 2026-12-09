@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "大量待補領保存與備份效能改善（預覽）",
+  "summary": "極低負載掛機模式與天候更新優化（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "大量待補領保存與備份效能改善（預覽）",
-      "summaryEn": "Large pending-loot save and backup performance (preview)"
+      "summary": "極低負載掛機模式與天候更新優化（預覽）",
+      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "大量待補領保存與備份效能改善（預覽）",
-      "summaryEn": "Large pending-loot save and backup performance (preview)"
+      "summary": "極低負載掛機模式與天候更新優化（預覽）",
+      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "大量待補領保存與備份效能改善（預覽）",
-      "summaryEn": "Large pending-loot save and backup performance (preview)"
+      "summary": "極低負載掛機模式與天候更新優化（預覽）",
+      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "大量待補領保存與備份效能改善（預覽）",
-      "summaryEn": "Large pending-loot save and backup performance (preview)"
+      "summary": "極低負載掛機模式與天候更新優化（預覽）",
+      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "大量待補領保存與備份效能改善（預覽）",
-      "summaryEn": "Large pending-loot save and backup performance (preview)"
+      "summary": "極低負載掛機模式與天候更新優化（預覽）",
+      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "大量待補領保存與備份效能改善（預覽）",
-      "summaryEn": "Large pending-loot save and backup performance (preview)"
+      "summary": "極低負載掛機模式與天候更新優化（預覽）",
+      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "大量待補領保存與備份效能改善（預覽）",
-      "summaryEn": "Large pending-loot save and backup performance (preview)"
+      "summary": "極低負載掛機模式與天候更新優化（預覽）",
+      "summaryEn": "Ultra-low load mode and weather update optimization (preview)"
     }
   },
-  "summaryEn": "Large pending-loot save and backup performance (preview)",
+  "summaryEn": "Ultra-low load mode and weather update optimization (preview)",
   "channel": "preview",
-  "preview": 58
+  "preview": 60
 }
