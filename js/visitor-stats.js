@@ -16,7 +16,7 @@
   function start(){
     if(!eligible()||attempted)return;
     attempted=true;
-    const body=JSON.stringify({type:'event',payload:{website:ID,hostname:HOST,url:PATH,title:'Ember Expedition'}});
+    const body=JSON.stringify({type:'event',payload:{website:ID,hostname:HOST,url:PATH,title:'Ashenpath Chronicles'}});
     try{fetch('https://gateway.umami.is/api/send',{method:'POST',headers:{'Content-Type':'application/json'},body,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});}catch(e){}
   }
   function choose(value){try{localStorage.setItem(KEY,value);if(preference()!==value)throw Error('storage');}catch(e){render(true);return;}render(false);panel.open=false;if(value==='yes')start()}

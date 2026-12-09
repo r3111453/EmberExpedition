@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
+  "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
-      "summaryEn": "Golden box and special reward stacking improvements (preview)"
+      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
+      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
-      "summaryEn": "Golden box and special reward stacking improvements (preview)"
+      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
+      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
-      "summaryEn": "Golden box and special reward stacking improvements (preview)"
+      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
+      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
-      "summaryEn": "Golden box and special reward stacking improvements (preview)"
+      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
+      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
-      "summaryEn": "Golden box and special reward stacking improvements (preview)"
+      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
+      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
-      "summaryEn": "Golden box and special reward stacking improvements (preview)"
+      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
+      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "黃金寶箱與特殊道具堆疊改善（預覽）",
-      "summaryEn": "Golden box and special reward stacking improvements (preview)"
+      "summary": "夥伴培養與翅膀進階語言化、遊戲介紹改善（預覽）",
+      "summaryEn": "Companion and wing localization, game guide improvements (preview)"
     }
   },
-  "summaryEn": "Golden box and special reward stacking improvements (preview)",
+  "summaryEn": "Companion and wing localization, game guide improvements (preview)",
   "channel": "preview",
-  "preview": 70
+  "preview": 82
 }

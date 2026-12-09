@@ -1,4 +1,4 @@
-/* 餘燼遠征：離線遊戲資料 */
+/* 燼途紀元：離線遊戲資料 */
 const DATA={
  maps:[
  {id:'lorencia',name:'勇者大陸',level:1,desc:'被餘燼與古老誓約守護的邊境。',terrain:'grass',monsters:['slime','goblin','wolf','orc','ashKnight'],boss:'ancientGuardian',drops:['woodSword','leatherArmor','herb','ironOre']},
