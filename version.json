@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "離線狩獵暫停異常補償（預覽）",
+  "summary": "離線狩獵避戰與風險複檢（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "離線狩獵暫停異常補償（預覽）",
-      "summaryEn": "Offline hunting interruption compensation (preview)"
+      "summary": "離線狩獵避戰與風險複檢（預覽）",
+      "summaryEn": "Offline hunt risk review and avoidance (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "離線狩獵暫停異常補償（預覽）",
-      "summaryEn": "Offline hunting interruption compensation (preview)"
+      "summary": "離線狩獵避戰與風險複檢（預覽）",
+      "summaryEn": "Offline hunt risk review and avoidance (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "離線狩獵暫停異常補償（預覽）",
-      "summaryEn": "Offline hunting interruption compensation (preview)"
+      "summary": "離線狩獵避戰與風險複檢（預覽）",
+      "summaryEn": "Offline hunt risk review and avoidance (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "離線狩獵暫停異常補償（預覽）",
-      "summaryEn": "Offline hunting interruption compensation (preview)"
+      "summary": "離線狩獵避戰與風險複檢（預覽）",
+      "summaryEn": "Offline hunt risk review and avoidance (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "離線狩獵暫停異常補償（預覽）",
-      "summaryEn": "Offline hunting interruption compensation (preview)"
+      "summary": "離線狩獵避戰與風險複檢（預覽）",
+      "summaryEn": "Offline hunt risk review and avoidance (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "離線狩獵暫停異常補償（預覽）",
-      "summaryEn": "Offline hunting interruption compensation (preview)"
+      "summary": "離線狩獵避戰與風險複檢（預覽）",
+      "summaryEn": "Offline hunt risk review and avoidance (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "離線狩獵暫停異常補償（預覽）",
-      "summaryEn": "Offline hunting interruption compensation (preview)"
+      "summary": "離線狩獵避戰與風險複檢（預覽）",
+      "summaryEn": "Offline hunt risk review and avoidance (preview)"
     }
   },
-  "summaryEn": "Offline hunting interruption compensation (preview)",
+  "summaryEn": "Offline hunt risk review and avoidance (preview)",
   "channel": "preview",
-  "preview": 45
+  "preview": 46
 }

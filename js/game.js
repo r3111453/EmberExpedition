@@ -583,7 +583,7 @@ function commitActivityReward(r){if(combatLocked()||!Number.isSafeInteger(state?
 function openActivityCode(){showModal('活動序號','<p>輸入 Discord 公布的活動序號（不分大小寫）。同一瀏覽器的帳號限領一次。</p><textarea id="activityCode" maxlength="4096" rows="4" style="width:100%"></textarea><button id="redeemActivity">兌換</button><p id="activityResult"></p>');$('redeemActivity').onclick=async()=>{if(redeemBusy)return;let original=state,button=$('redeemActivity'),result=$('activityResult');redeemBusy=true;button.disabled=true;try{let r=await resolveActivityCode($('activityCode').value);if(state!==original||combatLocked())throw Error('請在非戰鬥狀態兌換');let account=accountRewardGuard();if(!account)throw Error('帳號存檔異常，請先救援');if(account.activityClaims.includes(r.id)||(state.activityClaims||[]).includes(r.id))throw Error('此序號已領取');if(!Number.isSafeInteger(state.hero.gold+r.gold))throw Error('金幣超出上限');if(r.box&&!canReceive('goldenBox',r.box))throw Error('背包空間不足，請整理後重試');if(!commitActivityReward(r))throw Error('存檔失敗，未完成兌換');result.textContent='兌換成功：金幣 '+r.gold+'、黃金寶箱 '+r.box;renderAll()}catch(e){result.textContent=e.message}finally{redeemBusy=false;button.disabled=false}}}
 
 // Permanent compensation campaigns: never reuse an issued ID. Amounts are immutable after release.
-const compensationCampaigns=[{"id":"2026-12-09-offline-pause","startBuild":584,"expires":null,"choose":1,"incidentDay":20795,"throughIncidentDay":true,"title":["離線狩獵暫停異常補償","Offline hunting interruption compensation"],"message":["先前離線狩獵異常暫停問題已於 P44 修正。2026/12/8（含）以前曾登入的玩家皆可領取，感謝回報與支持。","The earlier offline hunting interruption issue was addressed in P44. Players who logged in on or before Dec 8, 2026 (UTC+8) are eligible. Thank you for your reports and support."],"rewards":[["blessingJewel",150,"祝福寶石","Blessing Jewels"],["soulJewel",150,"靈魂寶石","Soul Jewels"],["lifeJewel",75,"生命寶石","Life Jewels"],["chaosCrystal",150,"混沌結晶","Chaos Crystals"],["elementScroll",15,"元素卷軸","Element Scrolls"]]},{"id":"2026-12-08-save-import","startBuild":584,"expires":null,"choose":1,"incidentDay":20795,"throughIncidentDay":true,"title":["存檔匯入異常補償","Save import issue compensation"],"message":["2026/12/8（含）前曾登入的玩家皆可領取，感謝回報與支持。","Players who logged in on or before Dec 8, 2026 (UTC+8) are eligible. Thank you for your support."],"rewards":[["elementScroll",20,"元素卷軸","Element Scrolls"],["lifeJewel",100,"生命寶石","Life Jewels"],["chaosCrystal",100,"混沌結晶","Chaos Crystals"],["activitySeal_world",10,"界域魂印","World Soul Seals"],["kalimaSeal",30,"卡利瑪封印","Kalima Seals"]]},{"id":"2026-12-07-backup-reward","startBuild":577,"expires":null,"choose":1,"title":["每日備份任務異常補償","Daily backup reward compensation"],"message":["每日備份任務獎勵發放異常，造成不便敬請見諒。感謝各位冒險者的回報與支持。","We apologize for the daily backup reward issue. Thank you for your reports and support."],"rewards":[["gold",100000,"金幣","Gold"],["blessingJewel",30,"祝福寶石","Blessing Jewels"],["soulJewel",30,"靈魂寶石","Soul Jewels"],["lifeJewel",15,"生命寶石","Life Jewels"],["elementScroll",3,"元素卷軸","Element Scrolls"]]},{id:"2026-12-06-background",startBuild:516,expires:null,choose:2,title:["R514 背景狩獵異常補償","R514 background hunting compensation"],message:["背景狩獵可能提前停止，造成不便敬請見諒。","We apologize for premature background hunting stops."],rewards:[["gold",1000000,"金幣","Gold"],["tokens",100,"遠征徽記","Expedition Tokens"]]},{id:"2026-12-06-quota",startBuild:484,expires:null,choose:2,title:["存檔容量異常補償","Save capacity compensation"],message:["存檔容量異常造成不便，請先確認存檔正常。","Please verify saving before claiming compensation."],rewards:[["gold",1000000,"金幣","Gold"],["tokens",100,"遠征徽記","Expedition Tokens"]]},{id:'2026-12-05-fixes',startBuild:392,expires:null,choose:2,title:['異常修正補償','Issue compensation'],message:['怪物潮試煉及存檔異常造成不便，感謝各位冒險者的回報與支持。','We apologize for the trial and save issues. Thank you for your reports and support.'],rewards:[['gold',1000000,'金幣','Gold'],['blessingJewel',100,'祝福寶石','Blessing Jewels'],['soulJewel',100,'靈魂寶石','Soul Jewels'],['chaosCrystal',50,'混沌結晶','Chaos Crystals'],['lifeJewel',50,'生命寶石','Life Jewels'],['tokens',100,'遠征徽記','Expedition Tokens']]}];
+const compensationCampaigns=[{"id":"2026-12-09-offline-pause","startBuild":584,"expires":null,"choose":1,"incidentDay":20795,"throughIncidentDay":true,"title":["離線狩獵暫停異常補償","Offline hunting interruption compensation"],"message":["先前離線狩獵異常暫停已於 P44 改善部分判定，目前仍持續複檢及玩家測試。2026/12/8（含）以前曾登入的玩家皆可領取，感謝回報與支持。","P44 improved part of the offline hunting risk calculation; further review and player testing are ongoing. Players who logged in on or before Dec 8, 2026 (UTC+8) are eligible. Thank you for your reports and support."],"rewards":[["blessingJewel",150,"祝福寶石","Blessing Jewels"],["soulJewel",150,"靈魂寶石","Soul Jewels"],["lifeJewel",75,"生命寶石","Life Jewels"],["chaosCrystal",150,"混沌結晶","Chaos Crystals"],["elementScroll",15,"元素卷軸","Element Scrolls"]]},{"id":"2026-12-08-save-import","startBuild":584,"expires":null,"choose":1,"incidentDay":20795,"throughIncidentDay":true,"title":["存檔匯入異常補償","Save import issue compensation"],"message":["2026/12/8（含）前曾登入的玩家皆可領取，感謝回報與支持。","Players who logged in on or before Dec 8, 2026 (UTC+8) are eligible. Thank you for your support."],"rewards":[["elementScroll",20,"元素卷軸","Element Scrolls"],["lifeJewel",100,"生命寶石","Life Jewels"],["chaosCrystal",100,"混沌結晶","Chaos Crystals"],["activitySeal_world",10,"界域魂印","World Soul Seals"],["kalimaSeal",30,"卡利瑪封印","Kalima Seals"]]},{"id":"2026-12-07-backup-reward","startBuild":577,"expires":null,"choose":1,"title":["每日備份任務異常補償","Daily backup reward compensation"],"message":["每日備份任務獎勵發放異常，造成不便敬請見諒。感謝各位冒險者的回報與支持。","We apologize for the daily backup reward issue. Thank you for your reports and support."],"rewards":[["gold",100000,"金幣","Gold"],["blessingJewel",30,"祝福寶石","Blessing Jewels"],["soulJewel",30,"靈魂寶石","Soul Jewels"],["lifeJewel",15,"生命寶石","Life Jewels"],["elementScroll",3,"元素卷軸","Element Scrolls"]]},{id:"2026-12-06-background",startBuild:516,expires:null,choose:2,title:["R514 背景狩獵異常補償","R514 background hunting compensation"],message:["背景狩獵可能提前停止，造成不便敬請見諒。","We apologize for premature background hunting stops."],rewards:[["gold",1000000,"金幣","Gold"],["tokens",100,"遠征徽記","Expedition Tokens"]]},{id:"2026-12-06-quota",startBuild:484,expires:null,choose:2,title:["存檔容量異常補償","Save capacity compensation"],message:["存檔容量異常造成不便，請先確認存檔正常。","Please verify saving before claiming compensation."],rewards:[["gold",1000000,"金幣","Gold"],["tokens",100,"遠征徽記","Expedition Tokens"]]},{id:'2026-12-05-fixes',startBuild:392,expires:null,choose:2,title:['異常修正補償','Issue compensation'],message:['怪物潮試煉及存檔異常造成不便，感謝各位冒險者的回報與支持。','We apologize for the trial and save issues. Thank you for your reports and support.'],rewards:[['gold',1000000,'金幣','Gold'],['blessingJewel',100,'祝福寶石','Blessing Jewels'],['soulJewel',100,'靈魂寶石','Soul Jewels'],['chaosCrystal',50,'混沌結晶','Chaos Crystals'],['lifeJewel',50,'生命寶石','Life Jewels'],['tokens',100,'遠征徽記','Expedition Tokens']]}];
 // New campaigns require an explicitly reviewed reward allowlist; compensation is an exception to source exclusivity.
 // Empty until a real incident is published; never silently approve ordinary loot.
 const compensationReviewedRewards=Object.freeze({"2026-12-09-offline-pause":["blessingJewel","soulJewel","lifeJewel","chaosCrystal","elementScroll"],"2026-12-08-save-import":["elementScroll","lifeJewel","chaosCrystal","activitySeal_world","kalimaSeal"]});
@@ -847,6 +847,7 @@ function offlineSummaryRows(r){
   ['擊殺','Kills',Number(r.kills)],['經驗','XP',Number(r.exp)],['金幣','Gold',Number(r.gold)]
  ];
  if(r.huntingSeconds!==undefined)rows.push(['實際狩獵時間','Hunting time',time(r.huntingSeconds)],['休整時間','Rest time',time(r.restSeconds)],['死亡次數','Deaths',r.deaths]);
+ if(r.avoided>0)rows.push(['避開高風險遭遇','Risky encounters avoided',r.avoided],['搜尋耗時（無收益）','Search time (no rewards)',time(r.avoidSeconds||0)]);
  if(r.potions!==undefined)rows.push(['生命藥水','Health potions',r.potions.healthPotion||0],['藥草','Herbs',r.potions.herb||0],['結算生命','Final HP',r.hp]);
  if(r.skillCasts!==undefined)rows.push(['估算攻擊技能','Estimated attack skills',r.skillCasts],['消耗魔力','Mana spent',r.manaSpent],['魔力藥水','Mana potions',r.potions?.manaPotion||0],['結算魔力','Final MP',r.finalMp]);
  if(r.leechHealed!==undefined)rows.push(['估算吸血恢復','Estimated life leech',r.leechHealed]);
@@ -884,7 +885,7 @@ function openOfflineSummary(startup=false){
  };
  const reason=report.pause?offlinePauseText(report.pause):localized(report.reason,legacyReasons[report.reason]||report.reason);
  showModal(report.background?localized('背景狩獵結算','Background hunt summary'):localized('離線狩獵結算','Offline hunt summary'),
- offlineSummaryRows(report)+(report.skillCasts!==undefined?'<p class="muted">'+(report.rules==='r584-preview44'?localized('普通魔物依估算戰鬥回合判定風險，特殊遭遇保留較嚴格預算。攻擊、吸血、治療與共用 3 秒補給冷卻沿用原規則。','Ordinary encounters use estimated combat turns for risk; special encounters keep a stricter budget. Existing attack, leech, healing and shared 3-second supply cooldown rules remain.'):report.rules==='r584-preview41'?localized('一般遭遇最多估算一次攻擊或治療技能；普通魔物成功擊殺後估算少量吸血及治療，不折減安全預算。生命與魔力補給共用 3 秒冷卻；安全預算仍含週期技能。','At most one estimated attack or healing skill; ordinary kills grant conservative life leech and healing without reducing the safety budget. HP and MP supplies share a 3-second cooldown; the safety budget still includes periodic attacks.'):report.rules==='r584-preview40'?localized('一般遭遇最多估算一次攻擊技能；普通魔物成功擊殺後估算少量吸血，不折減安全預算。生命與魔力補給共用 3 秒冷卻；安全預算仍含週期技能。','At most one estimated attack skill; ordinary kills grant conservative life leech without reducing the safety budget. HP and MP supplies share a 3-second cooldown; the safety budget still includes periodic attacks.'):report.rules==='r584-preview39'?localized('一般遭遇最多估算一次攻擊技能；承傷按估算回合分配，生命與魔力補給共用 3 秒冷卻，安全預算仍含週期技能。','At most one estimated attack skill; damage is budgeted by estimated turn. HP and MP supplies share a 3-second cooldown; the safety budget still includes periodic attacks.'):report.rules==='r584-preview38'?localized('一般遭遇最多估算一次攻擊技能；承傷含防禦、元素減傷及週期技能，技能不折減安全預算。','At most one estimated attack skill per ordinary encounter; the damage budget includes defense, elemental reduction and periodic attacks. Skill credit does not reduce it.'):localized('一般遭遇最多估算一次攻擊技能；不降低安全傷害估算，不含完整技能效果。','At most one estimated attack skill per ordinary encounter; safety damage is unchanged and full skill effects are not simulated.'))+'</p>':'')+(reason?'<p>'+escapeLog(reason)+'</p>':'')+offlineRiskExplanation(report)+
+ offlineSummaryRows(report)+(report.skillCasts!==undefined?'<p class="muted">'+(report.rules==='r584-preview46'?localized('安全補算可避開新出現的高風險特殊魔物，扣除搜尋時間且無獎勵。沒有安全普通魔物、既有危險戰鬥及補給不足仍可暫停。','Safe settlement may avoid fresh risky special encounters, spending search time without rewards. No safe ordinary monster, dangerous existing combat or insufficient supplies may still pause hunting.'):report.rules==='r584-preview44'?localized('普通魔物依估算戰鬥回合判定風險，特殊遭遇保留較嚴格預算。攻擊、吸血、治療與共用 3 秒補給冷卻沿用原規則。','Ordinary encounters use estimated combat turns for risk; special encounters keep a stricter budget. Existing attack, leech, healing and shared 3-second supply cooldown rules remain.'):report.rules==='r584-preview41'?localized('一般遭遇最多估算一次攻擊或治療技能；普通魔物成功擊殺後估算少量吸血及治療，不折減安全預算。生命與魔力補給共用 3 秒冷卻；安全預算仍含週期技能。','At most one estimated attack or healing skill; ordinary kills grant conservative life leech and healing without reducing the safety budget. HP and MP supplies share a 3-second cooldown; the safety budget still includes periodic attacks.'):report.rules==='r584-preview40'?localized('一般遭遇最多估算一次攻擊技能；普通魔物成功擊殺後估算少量吸血，不折減安全預算。生命與魔力補給共用 3 秒冷卻；安全預算仍含週期技能。','At most one estimated attack skill; ordinary kills grant conservative life leech without reducing the safety budget. HP and MP supplies share a 3-second cooldown; the safety budget still includes periodic attacks.'):report.rules==='r584-preview39'?localized('一般遭遇最多估算一次攻擊技能；承傷按估算回合分配，生命與魔力補給共用 3 秒冷卻，安全預算仍含週期技能。','At most one estimated attack skill; damage is budgeted by estimated turn. HP and MP supplies share a 3-second cooldown; the safety budget still includes periodic attacks.'):report.rules==='r584-preview38'?localized('一般遭遇最多估算一次攻擊技能；承傷含防禦、元素減傷及週期技能，技能不折減安全預算。','At most one estimated attack skill per ordinary encounter; the damage budget includes defense, elemental reduction and periodic attacks. Skill credit does not reduce it.'):localized('一般遭遇最多估算一次攻擊技能；不降低安全傷害估算，不含完整技能效果。','At most one estimated attack skill per ordinary encounter; safety damage is unchanged and full skill effects are not simulated.'))+'</p>':'')+(reason?'<p>'+escapeLog(reason)+'</p>':'')+offlineRiskExplanation(report)+
  '<p class="notice">'+localized('收益已入帳，補給已扣除。','Rewards credited and supplies deducted.')+'</p>'+
  '<div class="service-actions"><button id="offlineConfirm">'+localized('確認','Confirm')+'</button>'+
  (report.pause==='risk'?'<button id="offlineRiskSettings">'+localized('狩獵設定','Hunt settings')+'</button>':'')+
@@ -3357,7 +3358,7 @@ function offlineSettingsModal(back=settingsModal){
  if(typeof back!=='function')back=settingsModal;
  const policy=offlinePolicy();
  showModal(localized('狩獵與離線設定','Hunt and offline settings'),
- '<div class="setting"><p>'+localized('安全狩獵：低血量時自動休整；若沒有符合安全預算的魔物或遇到高風險特殊遭遇，將暫停。','Safe hunting rests at low HP; it pauses if no monster meets the safety budget or a risky special encounter occurs.')+'</p><label><input type="checkbox" id="offlineEnabled"> '+localized('啟用離線狩獵','Enable offline hunting')+'</label><p>'+localized('最長 24 小時，離線效率 80%。在線背景補算不受此開關影響。休整計入離線時間。','Up to 24 hours at 80% offline efficiency. This toggle does not affect online background hunting. Rest counts toward offline time.')+'</p><p>'+localized('補算遵守自動技能設定：一般較長遭遇估算攻擊技能及魔力補給；魔力不足改用普攻。承傷按估算回合分配，包含週期重擊、破甲及持續傷害；生命與魔力補給共用 3 秒冷卻。普通魔物成功擊殺後估算少量吸血；未使用攻擊技能時可估算治療，消耗魔力，不降低安全門檻。','Settlement respects auto-skill settings: longer ordinary encounters estimate attack skills and mana supplies; low mana falls back to basic attacks. Damage estimates include periodic hits, armor break and damage over time; HP and MP supplies share a 3-second cooldown. Ordinary kills grant conservative life leech; when no attack skill was used, healing may spend mana without lowering safety thresholds.')+'</p><details class="info-section"'+(policy.safe?'':' open')+'><summary>'+localized('進階狩獵設定','Advanced hunt settings')+'</summary><label><input type="checkbox" id="adventureHunt"> '+localized('啟用冒險狩獵','Enable adventure hunting')+'</label><p>'+localized('冒險狩獵適用於在線及離線自動狩獵。可能死亡並承受原有處置，回營休整後嘗試續戰。','Adventure mode applies to online and offline auto hunts. Death carries the existing penalty, followed by camp recovery and an attempt to resume.')+'</p></details></div>'+
+ '<div class="setting"><p>'+localized('安全狩獵：低血量時自動休整；離線及背景補算可避開新出現的高風險特殊魔物（扣搜尋時間、無獎勵）。無安全魔物或既有戰鬥過危險仍會暫停。','Safe hunting rests at low HP. Offline and background settlement can avoid new risky special encounters (search time, no rewards). No safe monster or dangerous existing combat can still pause hunting.')+'</p><label><input type="checkbox" id="offlineEnabled"> '+localized('啟用離線狩獵','Enable offline hunting')+'</label><p>'+localized('最長 24 小時，離線效率 80%。在線背景補算不受此開關影響。休整計入離線時間。','Up to 24 hours at 80% offline efficiency. This toggle does not affect online background hunting. Rest counts toward offline time.')+'</p><p>'+localized('補算遵守自動技能設定：一般較長遭遇估算攻擊技能及魔力補給；魔力不足改用普攻。承傷按估算回合分配，包含週期重擊、破甲及持續傷害；生命與魔力補給共用 3 秒冷卻。普通魔物成功擊殺後估算少量吸血；未使用攻擊技能時可估算治療，消耗魔力，不降低安全門檻。','Settlement respects auto-skill settings: longer ordinary encounters estimate attack skills and mana supplies; low mana falls back to basic attacks. Damage estimates include periodic hits, armor break and damage over time; HP and MP supplies share a 3-second cooldown. Ordinary kills grant conservative life leech; when no attack skill was used, healing may spend mana without lowering safety thresholds.')+'</p><details class="info-section"'+(policy.safe?'':' open')+'><summary>'+localized('進階狩獵設定','Advanced hunt settings')+'</summary><label><input type="checkbox" id="adventureHunt"> '+localized('啟用冒險狩獵','Enable adventure hunting')+'</label><p>'+localized('冒險狩獵適用於在線及離線自動狩獵。可能死亡並承受原有處置，回營休整後嘗試續戰。','Adventure mode applies to online and offline auto hunts. Death carries the existing penalty, followed by camp recovery and an attempt to resume.')+'</p></details></div>'+
  '<div class="modalactions"><button id="offlineCancel">'+localized('返回','Back')+'</button><button id="offlineApply" class="goldbtn">'+localized('保存設定','Save settings')+'</button></div>');
  $('offlineEnabled').checked=policy.enabled;
  $('adventureHunt').checked=!policy.safe;
@@ -3466,6 +3467,7 @@ const huntPauseText={
  rest:['正在休整，下次結算可繼續。','Resting. Hunting can resume in the next session.'],
  risk:['風險過高，狩獵已暫停。','Hunting paused because the risk is too high.'],
  death:['再次遇到致命風險，狩獵已暫停。','Hunting paused after another lethal risk.'],
+ avoid:['已避開高風險遭遇，本次未完成擊殺。','Risky encounters were avoided; no kills were completed.'],
  time:['剩餘時間不足以完成擊殺。','Remaining time was too short to finish an encounter.'],
  cap:['已達 24 小時結算上限。','The 24-hour settlement cap was reached.']
 };
@@ -3646,7 +3648,7 @@ function simulateFieldSettlement(map,rows,h,stats,elapsed,at,efficiency,safe,exi
  const average=weatherAverage(map,element,at-elapsed*1000,at),worst=weatherWorst(map,element);
  let remaining=elapsed,rest=state.huntRest||0,deaths=0,deathCooldown=state.huntDeathCooldown||0;
  let kills=0,fieldKills=0,exp=0,gold=0,hunting=0,resting=0,pause='';
- let riskDetail=null;
+ let riskDetail=null,avoided=0,avoidSeconds=0;
  let encounter=null,existingResolved=false,skillCasts=0,manaSpent=0,leechHealed=0,healCasts=0,skillHealed=0;
  const leechRate=gearSpecialStats().lifesteal;
  let potionReady=Math.max(0,(lastPotion+3000-(at-elapsed*1000))/1000);
@@ -3671,13 +3673,23 @@ function simulateFieldSettlement(map,rows,h,stats,elapsed,at,efficiency,safe,exi
    encounter=offlineFieldEncounter(row,map,growth,stats,h,average,worst,existingResolved?null:existing);
   }
   const baselineSeconds=encounter.seconds/efficiency;
+  // P46: a fresh unsafe special encounter may be avoided in safe mode.
+  // Consume search time, not combat time; an encounter roll still advances pity
+  // exactly as a sighting does online. Never award loot, XP or kills for avoidance.
+  const floor=Math.ceil(h.maxHp*.25),enemySpecial=encounter.enemy;
+  const fresh=!existing||existingResolved;
+  if(safe&&h.hp>0&&fresh&&safeRows.length&&(enemySpecial.world||enemySpecial.golden||enemySpecial.boss||enemySpecial.trait)&&(encounter.worst>h.maxHp-floor||encounter.damage>h.maxHp-floor)){
+   const cost=8/efficiency;
+   if(remaining<cost)break;
+   if(encounter.misses!==null)state.worldBossMisses=encounter.misses;
+   remaining-=cost;avoidSeconds+=cost;avoided++;encounter=null;continue;
+  }
   // Require the original window to fit even if the encounter might use a skill.
   if(remaining<baselineSeconds)break;
   if(encounter.misses!==null){
    state.worldBossMisses=encounter.misses;
    encounter.misses=null;
   }
-  const floor=Math.ceil(h.maxHp*.25);
   if(h.hp<=0||(safe&&(encounter.worst>h.maxHp-floor||encounter.damage>h.maxHp-floor))){
    riskDetail={kind:h.hp<=0?'noHp':'encounter',monster:encounter.enemy.id,variant:encounter.enemy.world|| (encounter.enemy.golden?'golden':encounter.enemy.boss?'boss':encounter.enemy.trait?'trait':''),damage:Math.max(encounter.worst,encounter.damage),limit:h.maxHp-floor,maxHp:h.maxHp};
    pause='risk';break;
@@ -3740,7 +3752,7 @@ function simulateFieldSettlement(map,rows,h,stats,elapsed,at,efficiency,safe,exi
   delete state.huntRest;state.inCamp=pause==='risk'||pause==='death';
  }
  if(!safe)state.huntDeathCooldown=deathCooldown;
- return {kills,fieldKills,exp,gold,hunting,resting,deaths,pause,used,events,existingResolved,skillCasts,manaSpent,potionReady,leechHealed,healCasts,skillHealed,riskDetail};
+ return {kills,fieldKills,exp,gold,hunting,resting,deaths,pause,used,events,existingResolved,skillCasts,manaSpent,potionReady,leechHealed,healCasts,skillHealed,riskDetail,avoided,avoidSeconds};
 }
 function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
  if(!state||backgroundSeconds!==null&&(!Number.isFinite(backgroundSeconds)||backgroundSeconds<0))return;
@@ -3780,7 +3792,7 @@ function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
   const stats=simulateFieldSettlement(m,rows,h,p,elapsed,at,efficiency,policy.safe,existing);
   settlementPendingStacks=null;
   const {kills,fieldKills,exp,gold,hunting,resting,deaths,pause,used,events}=stats;
-  if(background&&!kills&&!resting&&!hunting&&!pause){rollback();return 'deferred'}
+  if(background&&!kills&&!resting&&!hunting&&!stats.avoided&&!pause){rollback();return 'deferred'}
   if(background&&(stats.existingResolved||resting||pause==='rest'||pause==='risk'||pause==='death'))target=null;
   // Background catch-up uses online material rolls; count the same effective time.
   if(background)trackMaterialHunt(m.id,'ticks',Math.floor(hunting*4));
@@ -3799,11 +3811,11 @@ function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
   state.offlineSummary={
    efficiency,resumeHunt:(wasResting||deaths>0)&&!['risk','rest','death'].includes(pause),
    totalSeconds:Math.floor(totalElapsed),elapsedSeconds:Math.floor(elapsed),
-   rules:"r584-preview44",...(pause==='risk'&&stats.riskDetail?{riskDetail:stats.riskDetail}:{}),leechHealed:stats.leechHealed,healCasts:stats.healCasts,skillHealed:stats.skillHealed,skillCasts:stats.skillCasts,manaSpent:stats.manaSpent,finalMp:h.mp,windowStart:start,windowEnd:start+elapsed*1000,
+   rules:"r584-preview46",avoided:stats.avoided,avoidSeconds:Math.floor(stats.avoidSeconds),...(pause==='risk'&&stats.riskDetail?{riskDetail:stats.riskDetail}:{}),leechHealed:stats.leechHealed,healCasts:stats.healCasts,skillHealed:stats.skillHealed,skillCasts:stats.skillCasts,manaSpent:stats.manaSpent,finalMp:h.mp,windowStart:start,windowEnd:start+elapsed*1000,
    background,totalMinutes:Math.floor(totalElapsed/60),minutes:Math.floor(elapsed/60),capHours:policy.hours,
    map:m.name,mapId:m.id,kills,exp,gold,potions:used,died:deaths>0,reason:'',hp:h.hp,events,
    huntingSeconds:Math.floor(hunting),restSeconds:Math.floor(resting),deaths,
-   pause:pause||(totalElapsed>elapsed?'cap':!kills?'time':''),...lootSummary
+   pause:pause||(totalElapsed>elapsed?'cap':!kills?(stats.avoided?'avoid':'time'):''),...lootSummary
   };
   if(migrateAtCommit)setHuntMigration();
   if(!saveGame(false)){rollback();return}
@@ -3820,7 +3832,7 @@ function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
 }
 
 const RELEASE_BUILD=584;
-const RELEASE_PREVIEW=45;
+const RELEASE_PREVIEW=46;
 function newerRelease(v){
  if(!v||v.series!=='2.9'||!Number.isInteger(v.build)||v.build>100000)return false;
  if(v.build!==RELEASE_BUILD)return v.build>RELEASE_BUILD;
