@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "自願訪客統計與隱私控制（預覽）",
+  "summary": "大型存檔編解碼優化（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "自願訪客統計與隱私控制（預覽）",
-      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
+      "summary": "大型存檔編解碼優化（預覽）",
+      "summaryEn": "Large-save encoding and decoding optimization (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "自願訪客統計與隱私控制（預覽）",
-      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
+      "summary": "大型存檔編解碼優化（預覽）",
+      "summaryEn": "Large-save encoding and decoding optimization (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "自願訪客統計與隱私控制（預覽）",
-      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
+      "summary": "大型存檔編解碼優化（預覽）",
+      "summaryEn": "Large-save encoding and decoding optimization (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "自願訪客統計與隱私控制（預覽）",
-      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
+      "summary": "大型存檔編解碼優化（預覽）",
+      "summaryEn": "Large-save encoding and decoding optimization (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "自願訪客統計與隱私控制（預覽）",
-      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
+      "summary": "大型存檔編解碼優化（預覽）",
+      "summaryEn": "Large-save encoding and decoding optimization (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "自願訪客統計與隱私控制（預覽）",
-      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
+      "summary": "大型存檔編解碼優化（預覽）",
+      "summaryEn": "Large-save encoding and decoding optimization (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "自願訪客統計與隱私控制（預覽）",
-      "summaryEn": "Optional visitor analytics and privacy controls (preview)"
+      "summary": "大型存檔編解碼優化（預覽）",
+      "summaryEn": "Large-save encoding and decoding optimization (preview)"
     }
   },
-  "summaryEn": "Optional visitor analytics and privacy controls (preview)",
+  "summaryEn": "Large-save encoding and decoding optimization (preview)",
   "channel": "preview",
-  "preview": 61
+  "preview": 62
 }

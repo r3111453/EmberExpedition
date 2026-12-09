@@ -2725,7 +2725,9 @@ function packDictionaryKeys(rows,offset,minLength){
  const dict=[],lookup=new Map();for(const [raw,count] of counts)if(count>=4){lookup.set(raw,dict.length);dict.push(JSON.parse(raw));}
  return {keys,dict,lookup};
 }
-function packPendingSave(core){let plain=JSON.stringify(core);if(!Array.isArray(core.pendingLoot)||!core.pendingLoot.length)return plain;if(core.pendingLoot.some(e=>!e||Object.getPrototypeOf(e)!==Object.prototype||typeof e.toJSON==='function'))core=JSON.parse(plain);let shapes=[],ids=new Map(),rows=core.pendingLoot.map(e=>{let keys=Object.keys(e).filter(k=>e[k]!==undefined&&typeof e[k]!=='function'&&typeof e[k]!=='symbol'),key=JSON.stringify(keys),i=ids.get(key);if(i===undefined){i=shapes.length;ids.set(key,i);shapes.push(keys)}return [i,...keys.map(k=>e[k])]});let packed={...core,saveSchema:2,pendingLoot:{shapes,rows}};let raw=JSON.stringify(packed);let best=raw.length<plain.length?raw:plain;if(rows.length<8000)return best;
+// Reuse the most recent shape within a single encoding pass. Exact key order is required.
+function packedShapeIndex(keys,shapes,ids,last){const prior=shapes[last.index];if(prior&&prior.length===keys.length&&keys.every((k,i)=>k===prior[i]))return last.index;const key=JSON.stringify(keys);let i=ids.get(key);if(i===undefined){i=shapes.length;ids.set(key,i);shapes.push(keys)}last.index=i;return i;}
+function packPendingSave(core){let plain=JSON.stringify(core);if(!Array.isArray(core.pendingLoot)||!core.pendingLoot.length)return plain;if(core.pendingLoot.some(e=>!e||Object.getPrototypeOf(e)!==Object.prototype||typeof e.toJSON==='function'))core=JSON.parse(plain);let shapes=[],ids=new Map(),last={index:-1},rows=core.pendingLoot.map(e=>{let keys=Object.keys(e).filter(k=>e[k]!==undefined&&typeof e[k]!=='function'&&typeof e[k]!=='symbol'),i=packedShapeIndex(keys,shapes,ids,last);return [i,...keys.map(k=>e[k])]});let packed={...core,saveSchema:2,pendingLoot:{shapes,rows}};let raw=JSON.stringify(packed);let best=raw.length<plain.length?raw:plain;if(rows.length<8000)return best;
  const {keys,dict,lookup}=packDictionaryKeys(rows,1,12);if(!dict.length)return best;
  // Sparse schema 4 removes brackets from unmatched non-number/non-array fields.
  // It is strictly smaller than schema 3 iff at least one such field exists; otherwise retain schema 3 on ties.
@@ -2733,17 +2735,17 @@ function packPendingSave(core){let plain=JSON.stringify(core);if(!Array.isArray(
  const candidate=JSON.stringify({...packed,saveSchema:sparse?4:3,pendingLoot:{shapes,rows:encoded,dict}});return candidate.length<best.length?candidate:best;
 }
 // P57: reuse serialized dictionary values within one decode; never share mutable decoded objects.
-function dictionaryDecoder(dict){const serialized=new Map();let chars=0;return i=>{if(serialized.has(i))return JSON.parse(serialized.get(i));const raw=JSON.stringify(dict[i]);if(typeof raw==='string'&&serialized.size<2048&&chars+raw.length<=1048576){serialized.set(i,raw);chars+=raw.length;}return JSON.parse(raw);};}
-function unpackPendingSave(s){if(!s||![2,3,4].includes(s.saveSchema))return s;const p=s.pendingLoot,dictMode=s.saveSchema===3||s.saveSchema===4,sparseMode=s.saveSchema===4;if(!p||!Array.isArray(p.shapes)||!Array.isArray(p.rows)||p.shapes.some(k=>!Array.isArray(k)||k.some(x=>typeof x!=='string')||new Set(k).size!==k.length))throw Error('invalid packed pending');if(dictMode&&!Array.isArray(p.dict))throw Error('invalid pending dictionary');const cloneEntry=dictMode?dictionaryDecoder(p.dict):null;const decode=v=>{if(!dictMode)return v;if(Array.isArray(v)&&v.length===1)return v[0];if(sparseMode&&!Array.isArray(v)&&typeof v!=='number')return v;if(!Number.isInteger(v)||v<0||v>=p.dict.length)throw Error('invalid dictionary index');return cloneEntry(v)};const pending=p.rows.map(r=>{if(!Array.isArray(r)||!Number.isInteger(r[0])||r[0]<0||r[0]>=p.shapes.length||r.length!==p.shapes[r[0]].length+1)throw Error('invalid packed row');return Object.fromEntries(p.shapes[r[0]].map((k,i)=>[k,decode(r[i+1])]))});return {...s,saveSchema:1,pendingLoot:pending}}
+function dictionaryDecoder(dict){const serialized=new Map();let chars=0;return i=>{const v=dict[i];if(v===null||typeof v==='string'||typeof v==='boolean')return v;if(typeof v==='number')return Number.isFinite(v)?(v===0?0:v):null;if(serialized.has(i))return JSON.parse(serialized.get(i));const raw=JSON.stringify(dict[i]);if(typeof raw==='string'&&serialized.size<2048&&chars+raw.length<=1048576){serialized.set(i,raw);chars+=raw.length;}return JSON.parse(raw);};}
+function unpackShapeRow(keys,row,offset,decode,uid){const result={};for(let i=0;i<keys.length;i++){const key=keys[i],v=decode(row[i+offset]);const value=uid!==undefined&&key==='uid'&&v===null?uid:v;if(key==='__proto__')Object.defineProperty(result,key,{value,writable:true,enumerable:true,configurable:true});else result[key]=value;}return result;}
+function unpackPendingSave(s){if(!s||![2,3,4].includes(s.saveSchema))return s;const p=s.pendingLoot,dictMode=s.saveSchema===3||s.saveSchema===4,sparseMode=s.saveSchema===4;if(!p||!Array.isArray(p.shapes)||!Array.isArray(p.rows)||p.shapes.some(k=>!Array.isArray(k)||k.some(x=>typeof x!=='string')||new Set(k).size!==k.length))throw Error('invalid packed pending');if(dictMode&&!Array.isArray(p.dict))throw Error('invalid pending dictionary');const cloneEntry=dictMode?dictionaryDecoder(p.dict):null;const decode=v=>{if(!dictMode)return v;if(Array.isArray(v)&&v.length===1)return v[0];if(sparseMode&&!Array.isArray(v)&&typeof v!=='number')return v;if(!Number.isInteger(v)||v<0||v>=p.dict.length)throw Error('invalid dictionary index');return cloneEntry(v)};const pending=p.rows.map(r=>{if(!Array.isArray(r)||!Number.isInteger(r[0])||r[0]<0||r[0]>=p.shapes.length||r.length!==p.shapes[r[0]].length+1)throw Error('invalid packed row');return unpackShapeRow(p.shapes[r[0]],r,1,decode)});return {...s,saveSchema:1,pendingLoot:pending}}
 // R584 P10: compact the growing equipment registry without deleting any record.
 function packSave(core){
  const pendingRaw=packPendingSave(core), registry=core.registry;
  if(!registry||Array.isArray(registry)||Object.keys(registry).length<512)return pendingRaw;
- const base=JSON.parse(pendingRaw),shapes=[],shapeIds=new Map(),rows=[];
+ const base=JSON.parse(pendingRaw),shapes=[],shapeIds=new Map(),rows=[],last={index:-1};
  for(const key of Object.keys(registry)){
   const record=registry[key];if(!record||typeof record!=='object'||Array.isArray(record))return pendingRaw;
-  const keys=Object.keys(record).filter(k=>record[k]!==undefined&&typeof record[k]!=='function'&&typeof record[k]!=='symbol'),shape=JSON.stringify(keys);
-  let i=shapeIds.get(shape);if(i===undefined){i=shapes.length;shapeIds.set(shape,i);shapes.push(keys);}
+  const keys=Object.keys(record).filter(k=>record[k]!==undefined&&typeof record[k]!=='function'&&typeof record[k]!=='symbol'),i=packedShapeIndex(keys,shapes,shapeIds,last);
   const values=keys.map(k=>k==='uid'&&record[k]===key?null:record[k]);
   rows.push([key,i,...values]);
  }
@@ -2758,7 +2760,7 @@ function unpackSave(s){
  const p=s.registry;if(![1,2,3,4].includes(s.pendingSchema)||!p||!Array.isArray(p.shapes)||!Array.isArray(p.rows)||!Array.isArray(p.dict)||p.shapes.some(a=>!Array.isArray(a)||a.some(k=>typeof k!=='string')||new Set(a).size!==a.length))throw Error('invalid packed registry');
  const cloneEntry=dictionaryDecoder(p.dict),seen=new Set(),entries=p.rows.map(r=>{
   if(!Array.isArray(r)||typeof r[0]!=='string'||seen.has(r[0])||!Number.isInteger(r[1])||r[1]<0||r[1]>=p.shapes.length||r.length!==p.shapes[r[1]].length+2)throw Error('invalid registry row');seen.add(r[0]);
-  return [r[0],Object.fromEntries(p.shapes[r[1]].map((k,i)=>{const v=r[i+2];let value;if(typeof v==='number'){if(!Number.isInteger(v)||v<0||v>=p.dict.length)throw Error('invalid registry dictionary');value=cloneEntry(v);}else if(Array.isArray(v)){if(v.length!==1)throw Error('invalid registry value');value=v[0];}else value=v;return [k,k==='uid'&&value===null?r[0]:value];}))];
+  return [r[0],unpackShapeRow(p.shapes[r[1]],r,2,v=>{let value;if(typeof v==='number'){if(!Number.isInteger(v)||v<0||v>=p.dict.length)throw Error('invalid registry dictionary');value=cloneEntry(v);}else if(Array.isArray(v)){if(v.length!==1)throw Error('invalid registry value');value=v[0];}else value=v;return value;},r[0])];
  });
  const out={...s,saveSchema:s.pendingSchema,registry:Object.fromEntries(entries)};delete out.pendingSchema;return unpackPendingSave(out);
 }
@@ -4103,7 +4105,7 @@ function offlineProgress(backgroundSeconds=null,migrateAtCommit=false){
 }
 
 const RELEASE_BUILD=584;
-const RELEASE_PREVIEW=61;
+const RELEASE_PREVIEW=62;
 function newerRelease(v){
  if(!v||v.series!=='2.9'||!Number.isInteger(v.build)||v.build>100000)return false;
  if(v.build!==RELEASE_BUILD)return v.build>RELEASE_BUILD;
