@@ -617,3 +617,6 @@ a.discord-button:hover,.topmeta > a.discord-button:hover{background:#4752c4;colo
 a.discord-button:focus-visible{outline:2px solid #e5c17e;outline-offset:2px;}
 .discord-button .discord-mark{display:block;flex:0 0 18px;width:18px;height:18px;}
 .discord-button span{min-width:0;overflow-wrap:anywhere;}
+
+/* P132: only idle decorative actors, not combat feedback or UI transitions. */
+.scene.fx-scene-idle .actor{animation:none!important}

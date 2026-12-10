@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
+  "summary": "敵方回合及裝備特殊效果按需運算（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
-      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
+      "summary": "敵方回合及裝備特殊效果按需運算（預覽）",
+      "summaryEn": "On-demand enemy turns and equipment special effects (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
-      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
+      "summary": "敵方回合及裝備特殊效果按需運算（預覽）",
+      "summaryEn": "On-demand enemy turns and equipment special effects (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
-      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
+      "summary": "敵方回合及裝備特殊效果按需運算（預覽）",
+      "summaryEn": "On-demand enemy turns and equipment special effects (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
-      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
+      "summary": "敵方回合及裝備特殊效果按需運算（預覽）",
+      "summaryEn": "On-demand enemy turns and equipment special effects (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
-      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
+      "summary": "敵方回合及裝備特殊效果按需運算（預覽）",
+      "summaryEn": "On-demand enemy turns and equipment special effects (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
-      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
+      "summary": "敵方回合及裝備特殊效果按需運算（預覽）",
+      "summaryEn": "On-demand enemy turns and equipment special effects (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
-      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
+      "summary": "敵方回合及裝備特殊效果按需運算（預覽）",
+      "summaryEn": "On-demand enemy turns and equipment special effects (preview)"
     }
   },
-  "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)",
+  "summaryEn": "On-demand enemy turns and equipment special effects (preview)",
   "channel": "preview",
-  "preview": 118
+  "preview": 136
 }
