@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
+  "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
-      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
+      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
+      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
-      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
+      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
+      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
-      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
+      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
+      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
-      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
+      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
+      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
-      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
+      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
+      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
-      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
+      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
+      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
-      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
+      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
+      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
     }
   },
-  "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)",
+  "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)",
   "channel": "preview",
-  "preview": 107
+  "preview": 110
 }

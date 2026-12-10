@@ -604,3 +604,9 @@ html[lang="en"] :is(.topbar,.score-tools){flex-wrap:wrap}
 
 /* P69: compact reserve actions, no animation */
 .pending-hold-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px;min-width:0}.pending-hold-actions button{min-height:36px;white-space:nowrap}
+
+/* P108: static, view-local growth and character visuals. */
+.growth-visual-progress{margin:6px 0 9px;min-width:0;overflow-wrap:anywhere}.growth-visual-progress label{display:block;font-size:12px}.growth-visual-progress label b{float:right;margin-left:6px}.growth-visual-progress progress{display:block;clear:both;width:100%;height:9px;margin-top:4px;accent-color:#bc9b64}.character-portrait{display:block;width:128px;max-width:100%;height:auto;margin:0 auto 8px;border-radius:8px;background:linear-gradient(#262c38,#342b29)}.character-portrait[hidden]{display:none}
+
+/* P109: master opt-out stops decorative motion; keep warning and functional text visible. */
+.visual-all-off *, .visual-all-off *::before, .visual-all-off *::after{animation:none!important;transition:none!important}.visual-all-off .actor,.visual-all-off button,.visual-all-off .smallbtn{filter:none!important;text-shadow:none!important}.visual-all-off #weatherLayer,.fx-scene-decor-off .moon,.fx-scene-decor-off .mountains,.fx-scene-decor-off .ground{display:none!important}.fx-motion-off .actor{animation:none!important}.visual-all-off .scene .actor{filter:none!important}#explorationRoute[hidden]{display:none!important}

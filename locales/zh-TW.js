@@ -1733,5 +1733,13 @@
   "visualNews.summary": "P103–P106：真實傷害數字、敵我模型、接敵移動、區域地形、探索路線圖與裝備外觀。全部由程式繪製，不新增圖檔。",
   "visualNews.settings": "極低負載模式保留靜態模型與數字；關閉分類特效「戰鬥」可回到原圖示，關閉「環境」可停用新增地形。",
   "visualNews.route": "在戰鬥區的區域切換列下展開「探索路線圖」，查看位置、探索進度與前往條件。",
-  "visualNews.announcement": "版本公告｜視覺更新"
+  "visualNews.announcement": "版本公告｜視覺更新",
+  "visual109.master": "關閉全部裝飾視覺效果",
+  "visual109.masterHint": "停止繪圖及動畫，保留重要提示、原有功能與個別偏好。",
+  "visual109.minimum": "最低負載預設",
+  "visual109.minimumHint": "全部效果關閉、極低負載、低畫質、30 FPS；套用後生效。",
+  "visual109.damage": "戰鬥飄字與靜態傷害數字",
+  "visual109.motion": "戰鬥與接敵動態",
+  "visual109.growth": "養成與收藏進度圖",
+  "visual109.route": "探索路線圖"
 });

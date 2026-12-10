@@ -1733,5 +1733,13 @@
   "visualNews.summary": "P103–P106: actual damage numbers, character and enemy models, approach motion, terrain, exploration map and equipped gear appearance. Drawn in code, with no new image files.",
   "visualNews.settings": "Ultra-low load keeps static models and numbers. Turn off Combat effects for the original icons, or Environment effects to disable the new terrain.",
   "visualNews.route": "Expand the exploration map below the region selector to view your location, exploration status and travel requirements.",
-  "visualNews.announcement": "Update news | Visual refresh"
+  "visualNews.announcement": "Update news | Visual refresh",
+  "visual109.master": "Disable all decorative visuals",
+  "visual109.masterHint": "Stops drawing and animations; keeps important notices, functions and category preferences.",
+  "visual109.minimum": "Minimum-load preset",
+  "visual109.minimumHint": "All visuals off, ultra-low load, low quality, 30 FPS; takes effect after Apply.",
+  "visual109.damage": "Combat floating and static damage numbers",
+  "visual109.motion": "Combat and approach motion",
+  "visual109.growth": "Growth and collection graphics",
+  "visual109.route": "Exploration route map"
 });
