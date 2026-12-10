@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
+  "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
-      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
+      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
+      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
-      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
+      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
+      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
-      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
+      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
+      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
-      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
+      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
+      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
-      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
+      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
+      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
-      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
+      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
+      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "遠征控制與存檔導覽修正、共用倉庫語言化（預覽）",
-      "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)"
+      "summary": "新版戰鬥視覺、裝備外觀與探索路線圖公告（預覽）",
+      "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)"
     }
   },
-  "summaryEn": "Hunt and save navigation, shared warehouse localization (preview)",
+  "summaryEn": "Visual refresh: combat, gear appearance and exploration map (preview)",
   "channel": "preview",
-  "preview": 91
+  "preview": 107
 }
