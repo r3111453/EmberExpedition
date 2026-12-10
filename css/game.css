@@ -610,3 +610,10 @@ html[lang="en"] :is(.topbar,.score-tools){flex-wrap:wrap}
 
 /* P109: master opt-out stops decorative motion; keep warning and functional text visible. */
 .visual-all-off *, .visual-all-off *::before, .visual-all-off *::after{animation:none!important;transition:none!important}.visual-all-off .actor,.visual-all-off button,.visual-all-off .smallbtn{filter:none!important;text-shadow:none!important}.visual-all-off #weatherLayer,.fx-scene-decor-off .moon,.fx-scene-decor-off .mountains,.fx-scene-decor-off .ground{display:none!important}.fx-motion-off .actor{animation:none!important}.visual-all-off .scene .actor{filter:none!important}#explorationRoute[hidden]{display:none!important}
+
+/* P117 Discord: inline vector, no external requests or animations. */
+a.discord-button,.topmeta > a.discord-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;background:#5865f2;border:1px solid #8790ff;color:#fff;text-decoration:none;font-weight:600;line-height:1.3;border-radius:6px;min-height:32px;max-width:100%;vertical-align:middle;padding:6px 10px;}
+a.discord-button:hover,.topmeta > a.discord-button:hover{background:#4752c4;color:#fff;border-color:#a5adff;}
+a.discord-button:focus-visible{outline:2px solid #e5c17e;outline-offset:2px;}
+.discord-button .discord-mark{display:block;flex:0 0 18px;width:18px;height:18px;}
+.discord-button span{min-width:0;overflow-wrap:anywhere;}

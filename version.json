@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
+  "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
-      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
+      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
+      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
-      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
+      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
+      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
-      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
+      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
+      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
-      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
+      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
+      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
-      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
+      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
+      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
-      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
+      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
+      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "主遊戲減少非必要程式載入、酒館按需繪製（預覽）",
-      "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)"
+      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
+      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
     }
   },
-  "summaryEn": "Less unused code on the main page, on-demand tavern rendering (preview)",
+  "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)",
   "channel": "preview",
-  "preview": 110
+  "preview": 117
 }
