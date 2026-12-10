@@ -1,45 +1,45 @@
 {
   "series": "2.9",
   "build": 584,
-  "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
+  "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
   "pages": {
     "main": {
       "build": 584,
-      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
-      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
+      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
+      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
     },
     "tavern": {
       "build": 584,
-      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
-      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
+      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
+      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
     },
     "survivors": {
       "build": 584,
-      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
-      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
+      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
+      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
     },
     "wiki": {
       "build": 584,
-      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
-      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
+      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
+      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
     },
     "recovery": {
       "build": 584,
-      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
-      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
+      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
+      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
     },
     "career": {
       "build": 584,
-      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
-      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
+      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
+      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
     },
     "community": {
       "build": 584,
-      "summary": "移除外部訪客統計、Discord 圖示按鈕、裝備評分按需計算（預覽）",
-      "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)"
+      "summary": "背包按需評分與排序，修正設定及語言切換自行開啟角色頁（預覽）",
+      "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)"
     }
   },
-  "summaryEn": "Remove external analytics; Discord icon buttons; on-demand gear scoring (preview)",
+  "summaryEn": "On-demand bag sorting; fix unintended character tab opening on settings or language refresh (preview)",
   "channel": "preview",
-  "preview": 117
+  "preview": 118
 }
